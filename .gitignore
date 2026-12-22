@@ -1,0 +1,6 @@
+# Exportação antiga do WordPress (fica só no computador)
+Backup - GET/
+node_modules/
+.vercel
+.DS_Store
+Thumbs.db

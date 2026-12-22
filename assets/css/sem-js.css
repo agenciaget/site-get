@@ -1,0 +1,3 @@
+.iniciar2b { display: none !important; }
+[class*="scroll-"] { opacity: 1 !important; filter: none !important; transform: none !important; }
+.e-progress-bar { width: var(--fim); }
