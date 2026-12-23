@@ -3,6 +3,7 @@
   "cleanUrls": true,
   "redirects": [
     { "source": "/nova", "destination": "/", "permanent": false },
+    { "source": "/nova/", "destination": "/", "permanent": false },
     { "source": "/nova/:path*", "destination": "/", "permanent": false },
     { "source": "/agencia-get-v1", "destination": "/", "permanent": false },
     { "source": "/agencia-get-v1/", "destination": "/", "permanent": false }
