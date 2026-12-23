@@ -72,21 +72,29 @@ void main(){vec2 p=(v-.5)*vec2(res.x/res.y,1.);float y=v.y+sobe*.10;
  vec4 e=texture(T,(v*res/1024.)*.85+off);c+=e.rgb*(1.-smoothstep(.12,.55,v.y));
  c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;o=vec4(c,1.);}`));
 const pImg = prog(V, F(`uniform sampler2D T;uniform float op;void main(){o=texture(T,v)*op;}`));
-// cordilheira do fundo: M = montanhas; F = névoa dos vales (em cima, quanto se vê através dela; embaixo, a luz)
-const pVale = prog(V, F(`uniform sampler2D M,F,N;uniform float t,ext;const float HZ=.24;
-void main(){vec2 u=vec2(v.x,min(v.y*ext,.997));float pr=max(u.y-HZ,0.)/(1.-HZ);
- vec2 c=vec2(u.x-.5,.30)/(pr+.10);                                             // chão da névoa em perspectiva
- float n=texture(N,c*vec2(.35,.5)-vec2(t*.0050,0.)).r*.62+texture(N,c*vec2(.9,1.2)-vec2(t*.0095,t*.0022)+.3).g*.38;
- float am=smoothstep(0.,.16,pr),k=exp2((n-.5)*4.2*mix(.35,1.,am));             // mais ou menos densa, sem borrar a montanha
- float a=fract(t/20.),b=fract(t/20.+.5),d=.070*pr+.004,y=.5+u.y*.5;            // a luz desliza em duas fases que se revezam
- float s=mix(texture(F,vec2(u.x-d*(a-.5),y)).r,texture(F,vec2(u.x-d*(b-.5),y)).r,abs(2.*a-1.));s=clamp(s+(n-.5)*.24*am,0.,1.);
- float T=pow(min(1.,texture(F,vec2(u.x,u.y*.5)).r*1.008),k);vec4 m=texture(M,u);
- o=vec4(m.rgb*T+mix(vec3(.25,.195,.60),vec3(.85,.815,1.),s)*(1.-T),1.-(1.-m.a)*T);}`));
+// cordilheira ao longe: a câmera está acima de todos os picos, então nenhum passa da linha do horizonte.
+// M = montanhas; D = distância de cada ponto; F = quatro faixas do mar de névoa (quanto se vê através dela e, embaixo, a luz)
+// cada faixa desliza na sua velocidade (perto rápido, longe devagar) e só cobre a montanha que está atrás dela
+const pVale = prog(V, F(`uniform sampler2D M,D,F,N;uniform float t;const vec3 AR=vec3(.47,.39,.84);const float K=4.396;
+vec4 faixa(vec4 c,float x,float y,float d,float i,vec2 ys,vec2 zz,float zc){
+ float w=t*.52/zc,wy=(y-ys.x)/(ys.y-ys.x);if(wy<0.)return c;
+ vec2 g=texture(N,vec2(x*1.3-w*.7+i*.31,wy*.30+t*.0045+i*.17)).rg-.5;                  // a névoa também muda de forma enquanto anda
+ vec2 q=vec2(x/1.5-w+i*.37+g.x*.020,clamp(wy+g.y*.13*smoothstep(0.,.12,wy),.012,.988));
+ float T=texture(F,vec2(q.x,(i*2.+q.y)/8.)).r,s=texture(F,vec2(q.x,(i*2.+1.+q.y)/8.)).r;
+ float k=smoothstep(.90,1.20,d/clamp(K/max(y,1e-4),zz.x,zz.y)+(texture(N,vec2(x*2.6-w*2.2,y*9.+t*.006)).b-.5)*.55);
+ float a=(1.-pow(max(T,.004),k))*smoothstep(0.,.07+i*.05,wy),h=1.-exp(-max(zc-12.,0.)/46.);
+ vec3 l=mix(mix(vec3(.385,.32,.755),vec3(.885,.855,1.),s),AR+(s-.6)*.16,h);
+ return vec4(l*a,a)+c*(1.-a);}
+void main(){float y=v.y*.70-.10,x=v.x-.5;vec2 u=vec2(v.x,(y*3.+.16-RY0)/(RY1-RY0));
+ float g=exp(-pow(max(-y,0.)/.040,1.5));vec4 c=vec4(AR,1.)*g;float d=400.;                // luz do horizonte
+ if(u.y>0.&&u.y<1.){vec4 m=texture(M,u);c=m+c*(1.-m.a);d=12.*exp2(texture(D,u).r*5.0589);}
+ c=faixa(c,x,y,d,3.,vec2(.0112,.0561),vec2(70.,230.),126.9);c=faixa(c,x,y,d,2.,vec2(.0279,.1061),vec2(37.,92.),58.3);
+ c=faixa(c,x,y,d,1.,vec2(.0535,.1784),vec2(22.,48.),32.5);o=faixa(c,x,y,d,0.,vec2(.0886,.2804),vec2(14.,29.),20.1);}`.replace(/RY0/g, '.1292').replace(/RY1/g, '.6896')));
 // névoa da frente
 const pNev = prog(V, F(`uniform sampler2D F,N;uniform vec4 k,fa;uniform vec3 c0,c1;uniform float op,lado,t;
-void main(){vec2 u=v*k.xy+k.zw;vec2 g=vec2(texture(N,u*vec2(1.0,.5)+vec2(t*.0030,0.)).r,texture(N,u*vec2(.9,.45)+vec2(.4,t*.0040)).g)-.5;
- vec2 q=vec2(u.x+g.x*.07,clamp(u.y+g.y*.11,.004,.985));float n=texture(N,u*vec2(2.6,1.2)-vec2(t*.006,t*.002)).b;
- float a=1.-pow(texture(F,vec2(q.x,q.y*.5)).r,exp2((n-.5)*2.2)),s=texture(F,vec2(q.x,.5+q.y*.5)).r;
+void main(){vec2 u=v*k.xy+k.zw;vec2 g=vec2(texture(N,u*vec2(1.0,.5)-vec2(t*.0060,0.)).r,texture(N,u*vec2(.9,.45)+vec2(.4,t*.0090)).g)-.5;
+ vec2 q=vec2(u.x+g.x*.07,clamp(u.y+g.y*.11,.004,.985));float n=texture(N,u*vec2(2.6,1.2)-vec2(t*.016,t*.006)).b;
+ float a=1.-pow(texture(F,vec2(q.x,q.y*.5)).r,exp2((n-.5)*3.0+.30)),s=texture(F,vec2(q.x,.5+q.y*.5)).r;
  float m=op*smoothstep(fa.x,fa.y,v.y)*smoothstep(fa.w,fa.z,v.y);m*=mix(1.,smoothstep(0.,.32,v.x)*smoothstep(1.,.68,v.x),lado);
  o=vec4(mix(c0,c1,s),1.)*a*m;}`));
 const pMont = prog(V, F(`uniform sampler2D T,P,C,N;uniform vec4 cr;uniform vec2 c0,dl;uniform float vw,cz,ar,t,nev;uniform vec2 pe;const float K=.30,D0=.178,AL=.65;
@@ -96,9 +104,9 @@ void main(){float d=D0;vec2 w=mundo(d);for(int i=0;i<4;i++){d=mix(d,texture(P,w/
  vec2 g=w-pe;float mo=exp(-g.x*g.x/.00011)*exp(-max(0.,g.y)*42.);vec2 q=uv+vec2(0.,mo*.0036/AL),qc=(q-cr.xy)/cr.zw,bo=smoothstep(vec2(0.),vec2(.07),qc)*smoothstep(vec2(0.),vec2(.07),1.-qc);if(cr.y<=0.)bo.y=smoothstep(0.,.07,1.-qc.y);
  vec4 m=mix(texture(T,q),texture(C,qc),bo.x*bo.y);
  m.rgb=mix(m.rgb,vec3(.86,.845,.98)*m.a,mo*.80*smoothstep(.017,.003,abs(g.x))*smoothstep(.012,.002,g.y));float gy=g.y+.0045;m.rgb*=mix(vec3(1.),vec3(.60,.56,.82),exp(-pow((g.x-gy*.72)/(.0008+max(gy,0.)*.06),2.))*smoothstep(.017,.0,gy)*smoothstep(-.0005,.0008,gy));
- float f=clamp((texture(N,vec2(w.x*1.9+t*.0035,w.y*3.)).b*.62+texture(N,vec2(w.x*4.3-t*.005+.4,w.y*6.5+.2)).a*.38-.5)*2.1+.55,0.,1.3);
+ float f=clamp((texture(N,vec2(w.x*1.9-t*.022,w.y*3.+t*.002)).b*.62+texture(N,vec2(w.x*4.3-t*.070+.4,w.y*6.5+.2+t*.004)).a*.38-.5)*2.3+.42,0.,1.3);
  float h=smoothstep(.17,.40,w.y),lon=1.-smoothstep(.30,.47,d);
- float a=clamp(h*(.18+f*1.15)*lon+smoothstep(.30,.62,w.y)*.45,0.,.94)*nev;
+ float a=clamp(h*(.05+f*1.05)*lon+smoothstep(.34,.66,w.y)*.38,0.,.94)*nev;
  vec3 c=mix(m.rgb,mix(vec3(.34,.28,.68),vec3(.76,.71,.99),clamp(f,0.,1.))*m.a,a);
  o=vec4(c,m.a);}`));
 const pPan = prog(`#version 300 es
@@ -162,7 +170,7 @@ const aParte = bin => new Promise((q, x) => {
 /* ---------- arquivos ---------- */
 const url = n => (window.ATIVOS && window.ATIVOS[n]) || BASE + 'img/' + n;
 const pequeno = Math.min(screen.width, screen.height) < 700 || gl.getParameter(gl.MAX_TEXTURE_SIZE) < 4096, suf = pequeno ? '_m' : '';
-const total = pequeno ? 631080 : 1272478; let veio = 0; // bytes esperados, só para o enchimento da logo
+const total = pequeno ? 708212 : 1377910; let veio = 0; // bytes esperados, só para o enchimento da logo
 async function baixa(n) {
   const r = await fetch(url(n)); if (!r.ok) throw Error(n + ' ' + r.status); if (!r.body) return r.blob();
   const l = r.body.getReader(), P = []; for (;;) { const { done, value } = await l.read(); if (done) return new Blob(P, { type: n.endsWith('bin') ? '' : 'image/webp' }); P.push(value); veio += value.length; carga.chegou(lim(veio / total)); }
@@ -170,11 +178,11 @@ async function baixa(n) {
 const img = async (n, premul = true) => { // decodifica fora do processamento da página
   try { return await createImageBitmap(await baixa(n), { premultiplyAlpha: premul ? 'premultiply' : 'none' }); } catch { const i = new Image(); i.src = url(n); await i.decode(); return i; }
 };
-const [mont, cume, prof, iSerra, iVale, iFrente, iCabo, logo, luz, { TQ, ch }] = await Promise.all([img(`mont${suf}.webp`), img(`cume${suf}.webp`), img('prof.webp', false), img(`serra${suf}.webp`), img(`vale${suf}.webp`, false), img('frente.webp', false), img('cabo.webp'), img('logo.webp'), img('luz.webp', false),
+const [mont, cume, prof, iSerra, iDist, iMar, iFrente, iCabo, logo, luz, { TQ, ch }] = await Promise.all([img(`mont${suf}.webp`), img(`cume${suf}.webp`), img('prof.webp', false), img(`serra${suf}.webp`), img('dist.webp', false), img(`mar${suf}.webp`, false), img('frente.webp', false), img('cabo.webp'), img('logo.webp'), img('luz.webp', false),
   baixa('pano.bin').then(b => b.arrayBuffer()).then(aParte), document.fonts.load('800 100px Figtree', 'GET')]);
 
 /* ---------- texturas ---------- */
-const tMont = await tex(mont), tProf = await tex(prof, gl.CLAMP_TO_EDGE, false, false), tCabo = await tex(iCabo), tSerra = await tex(iSerra), tVale = await tex(iVale, gl.CLAMP_TO_EDGE, false, false), tFrente = await tex(iFrente, gl.REPEAT, false, false), tLogo = await tex(logo), tCume = await tex(cume), tLuz = await tex(luz, gl.CLAMP_TO_EDGE, false, false);
+const tMont = await tex(mont), tProf = await tex(prof, gl.CLAMP_TO_EDGE, false, false), tCabo = await tex(iCabo), tSerra = await tex(iSerra), tDist = await tex(iDist, gl.CLAMP_TO_EDGE, false, false), tMar = await tex(iMar, gl.REPEAT, false, false), tFrente = await tex(iFrente, gl.REPEAT, false, false), tLogo = await tex(logo), tCume = await tex(cume), tLuz = await tex(luz, gl.CLAMP_TO_EDGE, false, false);
 const TW = 2048, TH = 860, ct = document.createElement('canvas'); ct.width = TW; ct.height = TH;
 { const c = ct.getContext('2d'); c.font = '800 1000px Figtree'; if ('letterSpacing' in c) c.letterSpacing = '-45px'; const m = c.measureText('GET'), k = (TW - 40) / (m.actualBoundingBoxRight + m.actualBoundingBoxLeft);
   c.font = `800 ${1000 * k}px Figtree`; if ('letterSpacing' in c) c.letterSpacing = -45 * k + 'px'; const q = c.measureText('GET'); const g = c.createLinearGradient(0, 20, 0, q.actualBoundingBoxAscent); g.addColorStop(.1, '#fff'); g.addColorStop(1, '#b3a2f2'); c.fillStyle = g; c.fillText('GET', 20 + q.actualBoundingBoxLeft, 20 + q.actualBoundingBoxAscent); }
@@ -220,7 +228,7 @@ const tela = (x, y, w, h, z) => { const k = vw * (z - cz), e = 1 - (z - cz) / (1
 const ini = (sx, sy, z) => [CUME[0] + (sx - .5 - S0[0]) * vw * z + S0[0] * vw * (z - 1), CUME[1] - S0[1] * vw + (sy - .5) / ar * vw * z];
 // o fundo e a névoa não reagem ao mouse
 const parada = (x, y, w, h, z) => { const a = dl; dl = [0, 0]; const r = tela(x, y, w, h, z); dl = a; return r; };
-function nevoa(r, k, seg, { op = 1, fade = [0, .001, 1, 1.001], lado = 0, c0 = [.40, .33, .79], c1 = [.86, .82, 1] }) {
+function nevoa(r, k, seg, { op = 1, fade = [0, .001, 1, 1.001], lado = 0, c0 = [.35, .28, .74], c1 = [.86, .82, 1] }) {
   if (op <= .004 || r[1] > 1 || r[1] + r[3] < 0) return; const U = use(pNev, r); gl.uniform1i(U.F, tFrente); gl.uniform1i(U.N, tRu); gl.uniform1f(U.t, seg); gl.uniform4f(U.k, ...k); gl.uniform4f(U.fa, ...fade); gl.uniform1f(U.op, op); gl.uniform1f(U.lado, lado); gl.uniform3f(U.c0, ...c0); gl.uniform3f(U.c1, ...c1); quad();
 }
 const quad = () => gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -231,8 +239,8 @@ function desenha(seg) {
   gl.disable(gl.BLEND); gl.bindVertexArray(q4);
   U = use(pCeu, [0, 0, 1, 1]); gl.uniform1i(U.T, tEst); gl.uniform2f(U.res, W, H); gl.uniform2f(U.off, -rato.sx * .006, t * .05 - rato.sy * .004); gl.uniform1f(U.sobe, t); quad();
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-  // cordilheira do fundo, com névoa nos vales
-  { const Z = 3, w = vw * Z * (retr ? 2.7 : 1.07), h = w / 3, ext = retr ? 1.6 : 1.15; q = ini(retr ? .70 : .5, retr ? .62 + .095 * t : .635, Z); r = parada(q[0] - w / 2, q[1] - h * .24, w, h * ext, Z); U = use(pVale, r); gl.uniform1i(U.M, tSerra); gl.uniform1i(U.F, tVale); gl.uniform1i(U.N, tRu); gl.uniform1f(U.t, seg); gl.uniform1f(U.ext, ext); quad(); }
+  // cordilheira ao longe e mar de névoa
+  { const Z = 10, w = vw * Z * (retr ? 1.75 : 1.04); q = ini(.5, (retr ? .60 : .605) + (retr ? .165 : .085) * sv(0, 1, t), Z); r = parada(q[0] - w / 2, q[1] - w * .10, w, w * .70, Z); U = use(pVale, r); gl.uniform1i(U.M, tSerra); gl.uniform1i(U.D, tDist); gl.uniform1i(U.F, tMar); gl.uniform1i(U.N, tRu); gl.uniform1f(U.t, seg); quad(); }
   // título atrás da montanha
   { const Z = 1.4, w = vw * Z * (retr ? .86 : .60), h = w * TH / TW, ent = sv(.42, 1, carga.t), op = (1 - sv(.17, .34, p)) * ent; if (op > 0) { q = ini(.5, retr ? .20 : .125, Z); r = tela(q[0] - w / 2, q[1] + sv(0, .55, p) * .16 + (1 - ent) * .07, w, h, Z); U = use(pImg, r); gl.uniform1i(U.T, tTit); gl.uniform1f(U.op, op); quad(); } }
   // bandeira (o pé do mastro fica escondido pela neve do cume)
@@ -244,14 +252,14 @@ function desenha(seg) {
   U = use(pMont, [0, 0, 1, 1]); gl.uniform1i(U.T, tMont); gl.uniform1i(U.P, tProf); gl.uniform1i(U.N, tRu); gl.uniform1i(U.C, tCume); gl.uniform4f(U.cr, ...REC); gl.uniform2f(U.c0, ...C); gl.uniform2f(U.dl, ...dl); gl.uniform1f(U.vw, vw); gl.uniform1f(U.cz, cz); gl.uniform1f(U.ar, ar); gl.uniform1f(U.t, seg); gl.uniform1f(U.nev, 1); gl.uniform2f(U.pe, ...CUME); quad();
   // névoa da frente, em distâncias diferentes: passa pela câmera durante a subida
   const e = retr ? 2.3 : 1, PF = 640 / 2048;
-  const banco = (Z, sy, larg, vel, fase, op, cor) => { const w = vw * Z * 1.5, tw = vw * Z * larg, h = tw * PF; q = ini(.5, sy, Z); r = parada(q[0] - w / 2, q[1] - h * .62, w, h * 2, Z); nevoa(r, [w / tw, 2, fase + seg * vel, 0], seg + fase * 40, { op: op * sv(.015, .16, Z - cz), ...cor }); };
-  banco(.84, .93, 1.25 * e, .0030, .12, .92, {});
+  const banco = (Z, sy, larg, vel, fase, op, cor) => { const w = vw * Z * 1.5, tw = vw * Z * larg, h = tw * PF; q = ini(.5, sy, Z); r = parada(q[0] - w / 2, q[1] - h * .62, w, h * 2, Z); nevoa(r, [w / tw, 2, fase - seg * vel, 0], seg + fase * 40, { op: op * sv(.015, .16, Z - cz), ...cor }); };
+  banco(.84, .93, 1.25 * e, .0240 / e, .12, .92, {});
   // véus que cruzam a tela no meio do caminho
-  const veu = (Z, sx, sy, w, a, b, op, fase) => { const f = Math.sin(Math.PI * lim((p - a) / (b - a))) ** 1.3 * op * sv(.01, .10, Z - cz); w *= vw; const h = w * .62; q = ini(sx, sy, Z); r = parada(q[0] - w / 2, q[1] - h / 2, w, h, Z); nevoa(r, [.62, .52, fase + seg * .003, .30], seg + fase * 20, { op: f, lado: 1, fade: [0, .3, .65, 1], c0: [.52, .455, .87] }); };
+  const veu = (Z, sx, sy, w, a, b, op, fase) => { const f = Math.sin(Math.PI * lim((p - a) / (b - a))) ** 1.3 * op * sv(.01, .10, Z - cz); w *= vw; const h = w * .62; q = ini(sx, sy, Z); r = parada(q[0] - w / 2, q[1] - h / 2, w, h, Z); nevoa(r, [.62, .52, fase - seg * .018, .30], seg + fase * 20, { op: f, lado: 1, fade: [0, .3, .65, 1], c0: [.52, .455, .87] }); };
   veu(.80, .84, .55, 1.15, .06, .62, 1, .05); veu(.74, .18, .62, 1.25, .22, .80, 1, .62);
-  banco(.66, 1.10, 1.45 * e, .0062, .55, .95, {});
+  banco(.66, 1.10, 1.45 * e, .0360 / e, .55, .95, {});
   // névoa rente ao pé da tela no topo
-  { const s = sv(.42, .95, p), w = retr ? 2.6 : 1.3, hh = w * PF * ar; nevoa([-.02, 1.03 - hh * .62 + (1 - s) * .22, 1.04, hh * 2], [1.04 / w, 2, .43 + seg * .0032, 0], seg + 9, { op: s * .9 }); }
+  { const s = sv(.42, .95, p), w = retr ? 2.6 : 1.3, hh = w * PF * ar; nevoa([-.02, 1.03 - hh * .62 + (1 - s) * .22, 1.04, hh * 2], [1.04 / w, 2, .43 - seg * .024, 0], seg + 9, { op: s * .9 }); }
   gl.blendFunc(gl.DST_COLOR, gl.SRC_COLOR); U = use(pGrao, [0, 0, 1, 1]); gl.uniform1f(U.s, Math.floor(seg * 24) % 97); quad();
 }
 function texto() {
