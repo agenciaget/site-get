@@ -1,5 +1,5 @@
-/* Hero da Agência GET: uma cena só, com câmera. Cada camada fica a uma distância (z);
-   o scroll aproxima a câmera do cume e o mouse desloca o ponto de vista. */
+/* Cenas em 3D da Agência GET, todas na mesma tela de desenho: 0 = Hero, 1 = logo girando, 2 = convite final.
+   Na Hero, cada camada fica a uma distância (z); o scroll aproxima a câmera do cume e o mouse desloca o ponto de vista. */
 (async () => {
 const BASE = document.currentScript.src.replace(/[^/]*$/, ''); // pasta deste arquivo, para funcionar em qualquer endereço
 const $ = s => document.querySelector(s), hero = $('.hero'), cv = $('#cena'), t2 = $('.t2'), t3 = $('.t3'), dica = $('.dica');
@@ -97,8 +97,8 @@ void main(){vec2 u=v*k.xy+k.zw;vec2 g=vec2(texture(N,u*vec2(1.0,.5)-vec2(t*.0060
  float a=1.-pow(texture(F,vec2(q.x,q.y*.5)).r,exp2((n-.5)*3.0+.30)),s=texture(F,vec2(q.x,.5+q.y*.5)).r;
  float m=op*smoothstep(fa.x,fa.y,v.y)*smoothstep(fa.w,fa.z,v.y);m*=mix(1.,smoothstep(0.,.32,v.x)*smoothstep(1.,.68,v.x),lado);
  o=vec4(mix(c0,c1,s),1.)*a*m;}`));
-const pMont = prog(V, F(`uniform sampler2D T,P,C,N;uniform vec4 cr;uniform vec2 c0,dl;uniform float vw,cz,ar,t,nev;uniform vec2 pe;const float K=.30,D0=.178,AL=.65;
-vec2 mundo(float d){float z=1.-(d-D0)*K;return c0+dl*(1.-(z-cz)/(1.-cz))+vec2(v.x-.5,(v.y-.5)/ar)*vw*(z-cz);}
+const pMont = prog(V, F(`uniform sampler2D T,P,C,N;uniform vec4 cr;uniform vec2 c0,dl;uniform float vw,cz,ar,t,nev;uniform vec2 pe;uniform float esp;const float K=.30,D0=.178,AL=.65;
+vec2 mundo(float d){float z=1.-(d-D0)*K;return c0+dl*(1.-(z-cz)/(1.-cz))+vec2(mix(v.x,1.-v.x,esp)-.5,(v.y-.5)/ar)*vw*(z-cz);}
 void main(){float d=D0;vec2 w=mundo(d);for(int i=0;i<4;i++){d=mix(d,texture(P,w/vec2(1.,AL)).r,.75);w=mundo(d);}
  vec2 uv=w/vec2(1.,AL);if(uv.y<0.||uv.x<0.||uv.x>1.){o=vec4(0.);return;}
  vec2 g=w-pe;float mo=exp(-g.x*g.x/.00011)*exp(-max(0.,g.y)*42.);vec2 q=uv+vec2(0.,mo*.0036/AL),qc=(q-cr.xy)/cr.zw,bo=smoothstep(vec2(0.),vec2(.07),qc)*smoothstep(vec2(0.),vec2(.07),1.-qc);if(cr.y<=0.)bo.y=smoothstep(0.,.07,1.-qc.y);
@@ -119,6 +119,29 @@ void main(){vec3 n=normalize(N.xyz);bool verso=n.y>0.;if(verso)n=-n;
  vec3 c=b*l*1.10;float sp=pow(max(0.,dot(n,normalize(vec3(-.55,-1.25,.62)))),34.);float br=pow(max(0.,dot(n,normalize(vec3(-.70,-1.,.35)))),9.);c+=(vec3(.13,.10,.20)*sp+vec3(.055,.035,.10)*br)*g;
  c=sqrt(max(c,0.));float cz=dot(c,vec3(.3,.45,.25));c=mix(vec3(cz),c,.93);c=mix(c,vec3(.40,.33,.74),.055);o=vec4(c,1.);}`));
 const pGrao = prog(V, F(`uniform float s;void main(){vec2 p=floor(gl_FragCoord.xy);float n=fract(sin(dot(p+s*vec2(17.3,9.1),vec2(12.9898,78.233)))*43758.5453)+fract(sin(dot(p-s*vec2(5.7,13.9),vec2(39.346,11.135)))*24634.6345)-1.;o=vec4(vec3(.5+n*.012),1.);}`));
+// logo em 3D: frente fosca, bordas com fio de luz e laterais espelhadas (modelo feito no Blender)
+const pLogo = prog(`#version 300 es
+in vec3 a;in vec4 n;in vec3 u;uniform mat3 R;uniform vec4 cam;uniform vec3 des;uniform vec2 ch;out vec3 P,Q,N;out vec2 A;flat out int T;
+void main(){Q=a/8000.;P=R*Q+des;N=R*n.xyz;if(ch.x>0.){P.y=2.*ch.y-P.y;N.y=-N.y;}A=vec2(u.x,u.y/255.);T=int(u.x+.5);vec3 c=P-vec3(0.,0.,cam.z);gl_Position=vec4(c.x*cam.x,c.y*cam.y,-c.z*1.02-.4,-c.z);}`,
+`#version 300 es
+precision highp float;in vec3 P,Q,N;in vec2 A;flat in int T;out vec4 o;uniform sampler2D E;uniform vec4 cam;uniform float t,op;uniform vec2 ch;
+vec3 amb(vec3 d,float l){vec2 u=vec2(dot(d,vec3(.27,.05,.16)),dot(d,vec3(-.07,.25,.13)))+vec2(t*.005,t*.008);return textureGrad(E,u,dFdx(u)*exp2(l),dFdy(u)*exp2(l)).rgb;}   // projeção plana: sem polos, sem anéis
+void main(){vec3 n=normalize(N),v=normalize(vec3(0.,0.,cam.z)-P);if(dot(n,v)<0.)n=-n;int k=T%3;float ao=A.y,f=pow(1.-max(dot(n,v),0.),4.);
+ vec3 r=reflect(-v,n),c;
+ if(k==0){                                                            // frente: roxo fosco
+  float l=.55+.45*dot(n,normalize(vec3(-.35,.75,.6)));c=mix(vec3(.085,.048,.19),vec3(.36,.25,.60),smoothstep(-.9,.75,Q.y-Q.x*.10))*l*1.25;
+  c+=amb(r+P*.35,5.)*.16+vec3(.35,.30,.62)*f*.5;c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)*.018;
+ }else if(k==1){vec3 e=amb(r+P*.5,2.);c=e*.9+vec3(.46,.40,.74)*(.45+.75*max(0.,dot(n,normalize(vec3(-.45,.8,.45)))));}   // bordas
+ else{vec3 e=amb(r*.95+P*.75,.4);float lu=dot(e,vec3(.33));c=e*(.35+.85*ao)+e*lu*.55*ao+vec3(.30,.26,.60)*f*.35*ao;}                                   // laterais espelhadas
+ if(T>=3&&T<6)c=mix(c,vec3(.72,.68,.92)*(.4+.6*max(0.,n.x*-.4+n.y*.3+.7)),.75);
+ if(T>=6)c=mix(c,k==0?vec3(.42,.16,.86)*(.75+.35*Q.y):c,.8);
+ c*=.90;c=c/(1.+max(c-.72,0.)*.9);float q=op;if(ch.x>0.)q*=ch.x*exp(-max(ch.y-P.y,0.)*1.5);o=vec4(c,1.)*q;}`);
+const pPalco = prog(V, F(`uniform float ar,b,y0,s;uniform vec2 c;void main(){vec2 p=(v-c)*vec2(ar*s,mix(1.,s,.55));vec3 k=vec3(.039,.024,.133);
+ k+=b*(vec3(.27,.15,.72)*exp(-dot(p,p)*2.6)*.62+vec3(.20,.26,.70)*exp(-dot(p-vec2(-.35*ar,.12),p-vec2(-.35*ar,.12))*5.)*.20);
+ float f=v.y-y0;k+=b*vec3(.30,.20,.74)*.34*smoothstep(0.,.012,f)*exp(-max(f,0.)*9.)*exp(-p.x*p.x*2.2);
+ k+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/200.;o=vec4(k,1.);}`));
+const pClaro = prog(V, F(`uniform sampler2D N;uniform float y0,t,ar;void main(){float h=y0-v.y;vec2 q=vec2(v.x*ar,v.y-y0);
+ float n=texture(N,q*.42+vec2(t*.010,t*.004)).r*.62+texture(N,q*1.05-vec2(t*.013,-t*.006)).r*.38;float a=1.-smoothstep(0.,.40,h+(n-.5)*.34*smoothstep(0.,.10,h));a=max(a,1.-smoothstep(0.,.03,h));o=vec4(vec3(.9569,.9451,1.)*a,a);}`));
 const q4 = gl.createVertexArray(); gl.bindVertexArray(q4); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
 /* ---------- cálculo pesado (movimento da bandeira e ruído da névoa): roda num processo à parte ---------- */
@@ -232,9 +255,9 @@ function nevoa(r, k, seg, { op = 1, fade = [0, .001, 1, 1.001], lado = 0, c0 = [
   if (op <= .004 || r[1] > 1 || r[1] + r[3] < 0) return; const U = use(pNev, r); gl.uniform1i(U.F, tFrente); gl.uniform1i(U.N, tRu); gl.uniform1f(U.t, seg); gl.uniform4f(U.k, ...k); gl.uniform4f(U.fa, ...fade); gl.uniform1f(U.op, op); gl.uniform1f(U.lado, lado); gl.uniform3f(U.c0, ...c0); gl.uniform3f(U.c1, ...c1); quad();
 }
 const quad = () => gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-function desenha(seg) {
-  const t = p + p * p - p * p * p, z = Math.pow(ZO, t); cz = 1 - 1 / z; // aproximação em ritmo constante, freando só no fim
-  const m = sv(.0, 1, t), s = [mix(S0[0], S1[0], m), mix(S0[1], S1[1], m)]; C = [CUME[0] - s[0] * vw * (1 - cz), CUME[1] - s[1] * vw * (1 - cz)];
+function desenha(seg, fim = -1) { // fim: 0 a 1 no convite final (outro pico, ainda sem bandeira); -1 na Hero
+  const ult = fim >= 0, t = ult ? .5 + fim * .2 : p + p * p - p * p * p, z = ult ? mix(1, retr ? 1.4 : 1.62, fim) : Math.pow(ZO, t); cz = 1 - 1 / z; // aproximação em ritmo constante, freando só no fim
+  const m = sv(.0, 1, t), s = ult ? (retr ? [.02, (.56 - .5) / ar] : [.215, (mix(.50, .45, fim) - .5) / ar]) : [mix(S0[0], S1[0], m), mix(S0[1], S1[1], m)]; C = [CUME[0] - s[0] * vw * (1 - cz), CUME[1] - s[1] * vw * (1 - cz)];
   const am = vw * .05; dl = [rato.sx * am, rato.sy * am * .55]; let U, r, q;
   gl.disable(gl.BLEND); gl.bindVertexArray(q4);
   U = use(pCeu, [0, 0, 1, 1]); gl.uniform1i(U.T, tEst); gl.uniform2f(U.res, W, H); gl.uniform2f(U.off, -rato.sx * .006, t * .05 - rato.sy * .004); gl.uniform1f(U.sobe, t); quad();
@@ -242,42 +265,86 @@ function desenha(seg) {
   // cordilheira ao longe e mar de névoa
   { const Z = 10, w = vw * Z * (retr ? 1.75 : 1.04); q = ini(.5, (retr ? .60 : .605) + (retr ? .165 : .085) * sv(0, 1, t), Z); r = parada(q[0] - w / 2, q[1] - w * .10, w, w * .70, Z); U = use(pVale, r); gl.uniform1i(U.M, tSerra); gl.uniform1i(U.D, tDist); gl.uniform1i(U.F, tMar); gl.uniform1i(U.N, tRu); gl.uniform1f(U.t, seg); quad(); }
   // título atrás da montanha
-  { const Z = 1.4, w = vw * Z * (retr ? .86 : .60), h = w * TH / TW, ent = sv(.42, 1, carga.t), op = (1 - sv(.17, .34, p)) * ent; if (op > 0) { q = ini(.5, retr ? .20 : .125, Z); r = tela(q[0] - w / 2, q[1] + sv(0, .55, p) * .16 + (1 - ent) * .07, w, h, Z); U = use(pImg, r); gl.uniform1i(U.T, tTit); gl.uniform1f(U.op, op); quad(); } }
+  if (!ult) { const Z = 1.4, w = vw * Z * (retr ? .86 : .60), h = w * TH / TW, ent = sv(.42, 1, carga.t), op = (1 - sv(.17, .34, p)) * ent; if (op > 0) { q = ini(.5, retr ? .20 : .125, Z); r = tela(q[0] - w / 2, q[1] + sv(0, .55, p) * .16 + (1 - ent) * .07, w, h, Z); U = use(pImg, r); gl.uniform1i(U.T, tTit); gl.uniform1f(U.op, op); quad(); } }
   // bandeira (o pé do mastro fica escondido pela neve do cume)
-  { const u = retr ? .050 : .0585, alt = 1.86, topo = CUME[1] - alt * u, mx = CUME[0], CX = .0447; // medidas em alturas de bandeira
+  if (!ult) { const u = retr ? .050 : .0585, alt = 1.86, topo = CUME[1] - alt * u, mx = CUME[0], CX = .0447; // medidas em alturas de bandeira
     r = tela(mx - .024 * u, topo - .085 * u, .048 * u, 2.785 * u, 1); U = use(pImg, r); gl.uniform1i(U.T, tCabo); gl.uniform1f(U.op, 1); quad(); // cabo
     r = tela(mx - CX * u, topo, u, u, 1); U = use(pPan, r); gl.uniform1i(U.T, tLogo); gl.uniform1i(U.I, tLuz); gl.uniform3f(U.qd, ...tecido(seg));
     gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT); gl.bindVertexArray(vP); gl.drawElements(gl.TRIANGLES, ix.length, gl.UNSIGNED_SHORT, 0); gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(q4); }
   // montanha com relevo de profundidade e névoa entre as encostas
-  U = use(pMont, [0, 0, 1, 1]); gl.uniform1i(U.T, tMont); gl.uniform1i(U.P, tProf); gl.uniform1i(U.N, tRu); gl.uniform1i(U.C, tCume); gl.uniform4f(U.cr, ...REC); gl.uniform2f(U.c0, ...C); gl.uniform2f(U.dl, ...dl); gl.uniform1f(U.vw, vw); gl.uniform1f(U.cz, cz); gl.uniform1f(U.ar, ar); gl.uniform1f(U.t, seg); gl.uniform1f(U.nev, 1); gl.uniform2f(U.pe, ...CUME); quad();
+  U = use(pMont, [0, 0, 1, 1]); gl.uniform1i(U.T, tMont); gl.uniform1i(U.P, tProf); gl.uniform1i(U.N, tRu); gl.uniform1i(U.C, tCume); gl.uniform4f(U.cr, ...REC); gl.uniform1f(U.esp, ult ? 1 : 0); gl.uniform2f(U.c0, ult ? 2 * CUME[0] - C[0] : C[0], C[1]); gl.uniform2f(U.dl, ult ? -dl[0] : dl[0], dl[1]); gl.uniform1f(U.vw, vw); gl.uniform1f(U.cz, cz); gl.uniform1f(U.ar, ar); gl.uniform1f(U.t, ult ? -seg : seg); gl.uniform1f(U.nev, 1); gl.uniform2f(U.pe, ult ? 9 : CUME[0], CUME[1]); quad();
   // névoa da frente, em distâncias diferentes: passa pela câmera durante a subida
   const e = retr ? 2.3 : 1, PF = 640 / 2048;
   const banco = (Z, sy, larg, vel, fase, op, cor) => { const w = vw * Z * 1.5, tw = vw * Z * larg, h = tw * PF; q = ini(.5, sy, Z); r = parada(q[0] - w / 2, q[1] - h * .62, w, h * 2, Z); nevoa(r, [w / tw, 2, fase - seg * vel, 0], seg + fase * 40, { op: op * sv(.015, .16, Z - cz), ...cor }); };
   banco(.84, .93, 1.25 * e, .0240 / e, .12, .92, {});
   // véus que cruzam a tela no meio do caminho
   const veu = (Z, sx, sy, w, a, b, op, fase) => { const f = Math.sin(Math.PI * lim((p - a) / (b - a))) ** 1.3 * op * sv(.01, .10, Z - cz); w *= vw; const h = w * .62; q = ini(sx, sy, Z); r = parada(q[0] - w / 2, q[1] - h / 2, w, h, Z); nevoa(r, [.62, .52, fase - seg * .018, .30], seg + fase * 20, { op: f, lado: 1, fade: [0, .3, .65, 1], c0: [.52, .455, .87] }); };
-  veu(.80, .84, .55, 1.15, .06, .62, 1, .05); veu(.74, .18, .62, 1.25, .22, .80, 1, .62);
+  if (!ult) { veu(.80, .84, .55, 1.15, .06, .62, 1, .05); veu(.74, .18, .62, 1.25, .22, .80, 1, .62); }
   banco(.66, 1.10, 1.45 * e, .0360 / e, .55, .95, {});
   // névoa rente ao pé da tela no topo
-  { const s = sv(.42, .95, p), w = retr ? 2.6 : 1.3, hh = w * PF * ar; nevoa([-.02, 1.03 - hh * .62 + (1 - s) * .22, 1.04, hh * 2], [1.04 / w, 2, .43 - seg * .024, 0], seg + 9, { op: s * .9 }); }
-  gl.blendFunc(gl.DST_COLOR, gl.SRC_COLOR); U = use(pGrao, [0, 0, 1, 1]); gl.uniform1f(U.s, Math.floor(seg * 24) % 97); quad();
+  { const s = ult ? .8 : sv(.42, .95, p), w = retr ? 2.6 : 1.3, hh = w * PF * ar; nevoa([-.02, 1.03 - hh * .62 + (1 - s) * .22, 1.04, hh * 2], [1.04 / w, 2, .43 - seg * .024, 0], seg + 9, { op: s * .9 }); }
+  grao(seg);
+}
+// passagem para a parte clara: a névoa da própria cena sobe e cobre tudo; y0 = onde a próxima seção começa na tela (0 = topo)
+function clareia(seg, y0) {
+  if (y0 > 1.46) return; const PF = 640 / 2048, sub = 1.46 - y0; gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  [[1.5, .50, .10, .30, [.50, .43, .86], [.90, .87, 1]], [1.15, .30, .62, -.34, [.62, .56, .92], [.94, .92, 1]], [1.8, .10, .27, .42, [.76, .72, .97], [.957, .945, 1]]].forEach(([w, ant, fase, vel, c0, c1], i) => {
+    const l = w * (retr ? 1.9 : 1), hh = l * PF * ar; nevoa([-.02, y0 - ant * (.55 + .45 * lim(sub)) - hh * .30, 1.04, hh * 2.6], [1.04 / l, 2.6, fase - seg * .03 * vel, 0], seg + i * 13, { op: sv(0, .3, sub), c0, c1 }); });
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); const U = use(pClaro, [0, 0, 1, 1]); gl.uniform1i(U.N, tRu); gl.uniform1f(U.y0, y0); gl.uniform1f(U.t, seg); gl.uniform1f(U.ar, ar); quad();
+}
+function grao(seg) { gl.blendFunc(gl.DST_COLOR, gl.SRC_COLOR); const U = use(pGrao, [0, 0, 1, 1]); gl.uniform1f(U.s, Math.floor(seg * 24) % 97); quad(); }
+
+/* ---------- logo em 3D ---------- */
+// giro completo: posições (rolagem, giro, inclinação) por onde a peça passa sem parar
+const GIRO = [[0, -424, -20], [.07, -394, -13], [.22, -384, -11], [.31, -304, 8], [.455, -292, 9], [.545, -212, 13], [.69, -200, 11], [.785, -46, -11], [.90, -30, -12], [1, 0, 0]];
+const curva = (K, x, c) => { // passa por todos os pontos sem tranco nem recuo
+  let i = 0; while (i < K.length - 2 && x > K[i + 1][0]) i++; const d = j => (K[j + 1][c] - K[j][c]) / (K[j + 1][0] - K[j][0]), m = j => { if (j <= 0 || j >= K.length - 1) return 0; const a = d(j - 1), b = d(j); return a * b <= 0 ? 0 : 2 * a * b / (a + b); };
+  const h = K[i + 1][0] - K[i][0], u = lim((x - K[i][0]) / h), a = K[i][c], b = K[i + 1][c]; return a * (1 + 2 * u) * (1 - u) ** 2 + h * m(i) * u * (1 - u) ** 2 + b * u * u * (3 - 2 * u) + h * m(i + 1) * u * u * (u - 1); };
+let peca = null; const ETAPAS = ['Diagnóstico', 'Plano', 'Execução', 'Escala'];
+async function carregaLogo() { // só depois que a página abriu, aos poucos
+  const [b, i] = await Promise.all([fetch(url('logo3d.bin')).then(r => r.arrayBuffer()), img('reflexo.webp', false)]), [nv, n] = new Uint32Array(b, 0, 2), va = gl.createVertexArray(); await respira();
+  gl.bindVertexArray(va); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(b, 8, nv * 12), gl.STATIC_DRAW);
+  for (const [l, k, tp, nm, o] of [[0, 3, gl.SHORT, false, 0], [1, 3, gl.BYTE, true, 6], [2, 2, gl.UNSIGNED_BYTE, false, 9]]) { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, k, tp, nm, 12, o); }
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(b.slice(8 + nv * 12)), gl.STATIC_DRAW); gl.bindVertexArray(q4);
+  const E = await tex(i, gl.REPEAT, false); gl.activeTexture(gl.TEXTURE0 + E); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+  const w = pequeno ? 1024 : 2048, hh = Math.round(w * .24), T = []; for (const e of ETAPAS) { const k = document.createElement('canvas'); k.width = w; k.height = hh; const c = k.getContext('2d'); c.font = `700 ${w * .183}px Figtree`; if ('letterSpacing' in c) c.letterSpacing = -w * .0092 + 'px'; c.textAlign = 'center'; const g = c.createLinearGradient(0, hh * .12, 0, hh * .86); g.addColorStop(0, '#f1ebff'); g.addColorStop(1, '#7355e0'); c.fillStyle = g; c.fillText(e, w / 2, hh * .74); await respira(); T.push(await tex(k)); }
+  peca = { va, n, E, T };
+}
+function desenhaLogo(seg, g, ent) {
+  gl.disable(gl.BLEND); gl.bindVertexArray(q4); const cy = retr ? .47 : .475, b = sv(.35, 1, ent), chao = retr ? .66 : .80; let U = use(pPalco, [0, 0, 1, 1]); gl.uniform1f(U.ar, ar); gl.uniform1f(U.b, b); gl.uniform1f(U.y0, chao); gl.uniform1f(U.s, retr ? 2.1 : 1); gl.uniform2f(U.c, .5, cy); quad();
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); if (!peca) return grao(seg);
+  const lw = retr ? .95 : .90, lh = lw * .24 * ar;
+  peca.T.forEach((T, i) => { const a = .03 + i * .235, e = sv(a, a + .075, g), s = i < 3 ? sv(a + .165, a + .235, g) : sv(.93, 1, g) * .0, op = e * (1 - s); if (op < .004) return; const x = .5 + (1 - e) * .10 - s * .10, k = 1 + .04 * (g - a) * 4; U = use(pImg, [x - lw * k / 2, cy - (retr ? .235 : .185) - lh * k / 2, lw * k, lh * k]); gl.uniform1i(U.T, T); gl.uniform1f(U.op, op); quad(); });
+  const y = (curva(GIRO, g, 1) + Math.sin(seg * .5) * 2.2 * (1 - sv(.93, 1, g)) + rato.sx * 5) * Math.PI / 180, x = (curva(GIRO, g, 2) + Math.sin(seg * .37 + 1) * 1.2 + rato.sy * 3) * Math.PI / 180, c1 = Math.cos(y), s1 = Math.sin(y), c2 = Math.cos(x), s2 = Math.sin(x);
+  const fx = retr ? 1.98 : 1.14, cam = mix(5.0, retr ? 5.2 : 4.45, sv(.84, 1, g)), sobe = 1 - Math.pow(1 - lim(ent), 2.2), alt = (retr ? -.02 : .06) - (1 - sobe) * 2.6 + Math.sin(seg * .8) * .025 + (retr ? .10 : .16) * Math.abs(s1);
+  gl.useProgram(pLogo.p); U = pLogo.U; gl.uniformMatrix3fv(U.R, false, [c1, s2 * s1, -c2 * s1, 0, c2, s2, s1, -s2 * c1, c2 * c1]); gl.uniform4f(U.cam, fx, fx * ar, cam, 0); gl.uniform3f(U.des, 0, alt + (.5 - cy) * 2 * cam / (fx * ar), 0); gl.uniform1i(U.E, peca.E); gl.uniform1f(U.t, seg); gl.uniform1f(U.op, 1);
+  gl.enable(gl.DEPTH_TEST); gl.bindVertexArray(peca.va); const yc = (.5 - chao) * 2 * cam / (fx * ar) - .10;
+  if (b > .02) { gl.clear(gl.DEPTH_BUFFER_BIT); gl.uniform2f(U.ch, .30 * b, yc); gl.drawElements(gl.TRIANGLES, peca.n, gl.UNSIGNED_SHORT, 0); }
+  gl.clear(gl.DEPTH_BUFFER_BIT); gl.uniform2f(U.ch, 0, 0); gl.drawElements(gl.TRIANGLES, peca.n, gl.UNSIGNED_SHORT, 0); gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(q4); grao(seg);
 }
 function texto() {
   const o2 = sv(.32, .42, p) * (1 - sv(.56, .66, p)), o3 = sv(.76, .90, p);
   t2.style.opacity = o2; t2.style.transform = `translate3d(0,${(.5 - sv(.30, .70, p)) * 90}px,0)`; t3.style.opacity = o3; t3.style.transform = `translate3d(0,${(1 - sv(.72, .95, p)) * 46}px,0)`;
   t3.inert = o3 < .5; t3.querySelector('a').style.pointerEvents = o3 < .5 ? 'none' : 'auto'; dica.style.opacity = 1 - sv(0, .06, p);
 }
-const alvo = () => lim((rol.on ? rol.pos : scrollY) / Math.max(1, hero.offsetHeight - innerHeight));
+// medidas guardadas das três cenas; a Hero segura o último quadro por meia tela enquanto a névoa sobe
+const CENAS = [...document.querySelectorAll('[data-cena]')].map(el => ({ el, n: +el.dataset.cena, topo: 0, alt: 1 }));
+const mede = () => { const y = scrollY; for (const c of CENAS) { const b = c.el.getBoundingClientRect(); c.topo = b.top + y; c.alt = b.height; } }; mede(); new ResizeObserver(mede).observe(document.querySelector('main')); addEventListener('resize', mede);
+const alvo = y => lim((y - CENAS[0].topo) / Math.max(1, CENAS[0].alt - innerHeight * 1.5));
 function quadro(ms) {
-  if (!vis) return; const bruto = ms - ant, dt = lim(bruto / 1000, .001, .05); ant = ms;
-  const a = alvo(); if (p === null) p = p1 = a; else { const k = 1 - Math.exp(-dt * (rol.on ? 38 : 13)); p1 += (a - p1) * k; p += (p1 - p) * k; if (Math.abs(a - p) < 1e-5) p = p1 = a; }
+  if (!vis) return; const bruto = ms - ant, dt = lim(bruto / 1000, .001, .05); ant = ms; const y = rol.on ? rol.pos : scrollY, vh = innerHeight;
+  const a = alvo(y); if (p === null) p = p1 = a; else { const k = 1 - Math.exp(-dt * (rol.on ? 38 : 13)); p1 += (a - p1) * k; p += (p1 - p) * k; if (Math.abs(a - p) < 1e-5) p = p1 = a; }
   for (const [q, s, v] of [['x', 'sx', 'vx'], ['y', 'sy', 'vy']]) { rato[v] += ((rato[q] - rato[s]) * 14 - rato[v] * 7.5) * dt; rato[s] += rato[v] * dt; } // mola amortecida
-  desenha(ms / 1000); texto(); window.__hero = { p, cz, C };
+  const c = CENAS.find(c => y + vh > c.topo && y < c.topo + c.alt), n = c ? c.n : -1;
+  if (n === 0) { desenha(ms / 1000); clareia(ms / 1000, (c.topo + c.alt - y) / vh); texto(); }
+  else if (n > 0) { const g = lim((y - c.topo) / Math.max(1, c.alt - vh)), e = lim((y + vh - c.topo) / vh), k = 1 - Math.exp(-dt * 16); if (c.ult === undefined || Math.abs(g - c.g) > .3) { c.g = g; c.e = e; c.ult = 1; } c.g += (g - c.g) * k; c.e += (e - c.e) * k; n === 1 ? desenhaLogo(ms / 1000, c.g, c.e) : desenha(ms / 1000, lim(c.e * .25 + c.g * .75)); }
+  window.__hero = { p, cz, C, n };
   // se o aparelho não acompanhar, baixa a resolução sozinho
   if (bruto < 200 && carga.t === 1) { lento = lento * .96 + bruto * .04; if (lento > 24 && esc > .5 && ms > 3000) { esc *= .82; lento = 14; tamanho(); } }
   requestAnimationFrame(quadro);
 }
-new IntersectionObserver(([e]) => { const v = e.isIntersecting; if (v && !vis) { vis = true; ant = performance.now(); requestAnimationFrame(quadro); } vis = v; }).observe(hero);
+const nela = new Set(), olho = new IntersectionObserver(E => { for (const e of E) e.isIntersecting ? nela.add(e.target) : nela.delete(e.target); const v = nela.size > 0; if (v && !vis) { vis = true; ant = performance.now(); requestAnimationFrame(quadro); } vis = v; }); CENAS.forEach(c => olho.observe(c.el));
+const depois = setInterval(() => { if (carga.t < 1) return; clearInterval(depois); (window.requestIdleCallback || setTimeout)(() => carregaLogo().catch(e => console.error('Logo 3D:', e))); }, 250);
 requestAnimationFrame(t => { ant = t; quadro(t); cv.classList.add('pronta');
   let n = 0, a = t; const fim = t + 900, firme = m => { n = m - a < 24 ? n + 1 : 0; a = m; if (n > 8 || m > fim) carga.pronta(); else requestAnimationFrame(firme); }; requestAnimationFrame(firme); }); // só abre depois que a cena estiver rodando lisa
 })().catch(e => { console.error('Hero:', e); window.Carga && Carga.pronta(); document.querySelector('.t3').style.opacity = 1; });
