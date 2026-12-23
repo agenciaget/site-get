@@ -12,6 +12,7 @@ Não há build nem dependências: a Vercel publica a pasta como está.
 | `assets/js/main.js` | Interações: carrosséis, textos animados, jornada, menu, chat |
 | `assets/img`, `assets/fonts` | Imagens e fontes (Questrial e Figtree) |
 | `vercel.json` | Cache e redirecionamentos |
+| `nova/` | Hero do site novo, em teste no endereço `/nova` (fora do Google até ser aprovada) |
 
 ## Como editar
 
