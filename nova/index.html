@@ -12,7 +12,8 @@
 #cena{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;opacity:0;transition:opacity .5s}#cena.pronta{opacity:1}
 main{position:relative}section{position:relative}
 .hero{height:400vh}
-.palco,.preso{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.palco,.preso{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+:root{--barra:0px}@supports(height:100dvh){:root{--barra:calc(100lvh - 100dvh)}} /* espaço que a barra do navegador do celular ocupa */
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 h2,h3{font-weight:650;letter-spacing:-.042em;line-height:.98;text-wrap:balance}
 h2{font-size:clamp(46px,8.1vw,150px)}
@@ -22,11 +23,13 @@ h2{font-size:clamp(46px,8.1vw,150px)}
 .bt{pointer-events:auto;display:inline-block;background:#fff;color:#1b0f4a;text-decoration:none;font-weight:600;font-size:16px;line-height:1.2;padding:15px 26px;border-radius:99px;transition:background .3s,color .3s,transform .3s cubic-bezier(.2,.8,.2,1)}
 .bt:hover{transform:scale(1.04)}.bt:active{transform:scale(.98)}a:focus-visible{outline:3px solid #8f6bff;outline-offset:4px}
 nav{position:fixed;z-index:20;left:0;right:0;top:0;padding:28px 3.6vw;display:flex;justify-content:space-between;align-items:center;pointer-events:none}nav a{pointer-events:auto;transition:transform .5s cubic-bezier(.3,.7,.2,1),background .3s,color .3s}nav.fora a{transform:translate3d(0,-140px,0)}nav img{width:92px;display:block;transition:opacity .3s}nav .esc{position:absolute;left:0;top:0;opacity:0}nav a:first-child{position:relative}
+nav::before{content:"";position:absolute;inset:0 0 -22px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s,transform .5s cubic-bezier(.3,.7,.2,1);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);background:linear-gradient(#0a0622c7,#0a062266);-webkit-mask:linear-gradient(#000 66%,transparent);mask:linear-gradient(#000 66%,transparent)}
+nav.vidro::before{opacity:1}nav.claro::before{background:linear-gradient(#f4f1ffd9,#f4f1ff80)}nav.fora::before{transform:translate3d(0,-150px,0)}
 nav.claro img{opacity:0}nav.claro .esc{opacity:1}nav.claro .bt{background:var(--tinta);color:#fff}
-.dica{position:absolute;left:0;right:0;bottom:28px;text-align:center;font-size:15px;font-weight:500;color:#fff;text-shadow:0 1px 14px #1b0f4a;will-change:opacity}
+.dica{position:absolute;left:0;right:0;bottom:calc(28px + var(--barra));text-align:center;font-size:15px;font-weight:500;color:#fff;text-shadow:0 1px 14px #1b0f4a;will-change:opacity}
 
 /* a névoa da Hero clareia até virar o fundo */
-.promessa{height:230vh;background:var(--claro);color:var(--tinta)}
+.promessa{height:185vh;background:var(--claro);color:var(--tinta)}
 .promessa .preso{display:grid;place-content:center;justify-items:center;text-align:center;padding:0 var(--lado)}
 .promessa h2{font-size:clamp(58px,11.4vw,216px);line-height:.93;letter-spacing:-.055em;font-weight:700}
 .promessa b{font-weight:inherit;display:inline-block;opacity:.09;will-change:opacity}
@@ -37,19 +40,23 @@ nav.claro img{opacity:0}nav.claro .esc{opacity:1}nav.claro .bt{background:var(--
 .areas>div{background:var(--escuro)}
 .abre{border-radius:var(--raio) var(--raio) 0 0;padding:clamp(120px,19vh,240px) var(--lado) clamp(60px,10vh,120px)}
 .abre em,.fecho em,.modelos em{font-style:normal;color:#a78bff}
-.trilho{height:calc(12*48vh + 100vh)}
-.nomes{position:absolute;left:var(--lado);top:0;bottom:0;width:52vw}
-.area{position:absolute;left:0;right:0;top:50%;opacity:0;visibility:hidden;will-change:opacity,transform}
-.area h3{font-size:clamp(52px,7.5vw,146px);line-height:.94;letter-spacing:-.05em}
-.area p{margin-top:1.1em;font-size:clamp(18px,1.6vw,28px);line-height:1.35;color:#c5b9f5;max-width:26ch;text-wrap:balance}
-#desenho{position:absolute;right:var(--lado);top:50%;width:min(40vw,74vh);height:min(40vw,74vh);transform:translateY(-50%)}
-.trilho .preso::before{content:"";position:absolute;right:-8vw;top:50%;width:64vw;height:64vw;transform:translateY(-50%);background:radial-gradient(closest-side,#3a21a03d,#2a177a1c 55%,transparent)}
-.regua{position:absolute;left:var(--lado);right:var(--lado);bottom:clamp(26px,5vh,54px);display:grid;grid-template-columns:repeat(4,1fr);gap:26px;font-size:15px;font-weight:550;color:#7a6bb5}
+.final .preso{height:100dvh} /* acompanha a barra do navegador do celular: nem sobra, nem corte */
+.trilho{height:calc(12*62vh + 100vh)}
+.area{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+.area.on{opacity:1;visibility:visible;transition:opacity .45s .06s ease}
+.diz{position:absolute;left:var(--lado);top:46.5%;transform:translateY(-50%);width:39vw}
+.area h3{font-size:clamp(48px,6.5vw,128px);line-height:.95;letter-spacing:-.05em}
+.area p{margin-top:1.1em;font-size:clamp(18px,1.6vw,28px);line-height:1.35;color:#c5b9f5;max-width:24ch;text-wrap:balance}
+.area h3,.area p{transform:translate3d(0,46px,0);transition:transform .3s ease}.area.on h3{transform:none;transition:transform .85s .06s cubic-bezier(.16,.8,.24,1)}.area.on p{transform:none;transition:transform .95s .12s cubic-bezier(.16,.8,.24,1)}
+.area canvas{position:absolute;right:calc(var(--lado)*.72);top:46.5%;width:min(50vw,93vh);aspect-ratio:1.2;transform:translateY(-50%)}
+.ensaio{position:fixed;left:0;bottom:0;width:300px;height:314px;border-radius:24px;z-index:60;pointer-events:none}
+.regua{position:absolute;left:var(--lado);right:var(--lado);bottom:clamp(26px,5vh,54px);display:grid;grid-template-columns:repeat(4,1fr);gap:26px;font-size:clamp(15px,.88vw,22px);font-weight:550;color:#7a6bb5}
 .regua div{transition:color .4s}.regua div.on{color:#fff}
-.regua i{display:block;height:3px;border-radius:3px;background:#2a1d5e;margin-top:12px;overflow:hidden}.regua i::after{content:"";display:block;height:100%;background:#a78bff;border-radius:3px;transform:scaleX(var(--v,0));transform-origin:0 0}
+.regua i{display:block;height:3px;background:#2a1d5e;margin-top:12px}.regua i::after{content:"";display:block;height:100%;background:#a78bff;transform:scaleX(var(--v,0));transform-origin:0 0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .fecho{padding:clamp(90px,15vh,180px) var(--lado) clamp(110px,18vh,220px);display:grid;grid-template-columns:1fr;gap:clamp(56px,8vh,110px)}
-.fecho ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:36px 26px}
-.fecho li{font-size:clamp(19px,1.75vw,30px);font-weight:550;letter-spacing:-.02em;line-height:1.24;border-top:1px solid #33246e;padding-top:22px;color:#eae4ff}
+.fecho ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fecho li{background:#140c3c;border-radius:22px;padding:clamp(20px,1.7vw,32px);font-size:clamp(17px,1.3vw,23px);font-weight:560;letter-spacing:-.02em;line-height:1.2;color:#f0ebff;display:grid;gap:clamp(26px,3vw,54px);align-content:space-between}
+.fecho svg{width:clamp(32px,2.5vw,44px);height:auto;fill:none;stroke:#a78bff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 
 /* números */
 .numeros{background:linear-gradient(var(--escuro) 90px,var(--claro) 90px);color:var(--tinta)}
@@ -73,10 +80,7 @@ dd small{font-size:.42em;letter-spacing:-.045em;margin-left:.34em}
 .fase h2{font-size:clamp(42px,6.3vw,120px)}
 .fase p{margin-top:1em;font-size:clamp(17px,1.55vw,27px);line-height:1.4;color:#c5b9f5;max-width:70ch;text-wrap:balance}.q{display:none}
 .fase strong{color:#fff;font-weight:600}
-.selo{position:absolute;left:0;top:0;opacity:0;text-align:center;white-space:nowrap;will-change:opacity,transform}
-.selo b{display:block;font-size:clamp(17px,2.15vw,38px);font-weight:680;letter-spacing:-.035em;line-height:1.1}
-.selo span{display:block;font-size:clamp(12px,1vw,16px);color:#b9abf0;margin-top:4px}
-.aviso{position:absolute;left:var(--lado);right:var(--lado);bottom:22px;font-size:13px;color:#a99cdb;text-align:center}
+.fase canvas{display:none}.valores{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* logo em 3D */
 .giro{height:520vh}
@@ -90,13 +94,9 @@ dd small{font-size:.42em;letter-spacing:-.045em;margin-left:.34em}
 .equipe .topo{display:flex;justify-content:space-between;align-items:end;gap:30px 60px;flex-wrap:wrap}
 .equipe .topo p{font-size:clamp(18px,1.6vw,27px);line-height:1.38;font-weight:500;color:#5b4d92;max-width:24ch;padding-bottom:.5em}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,34px);margin-top:clamp(50px,8vh,100px)}
-.duo figure{position:relative;border-radius:calc(var(--raio)*.7);overflow:hidden;aspect-ratio:1/1.02;background:radial-gradient(120% 90% at 50% 12%,#8a63ff 0,#4b23c4 42%,#1d0d5c 100%);color:#fff}
-.duo figure:nth-child(2){background:radial-gradient(120% 90% at 50% 12%,#6f8bff 0,#3d2fc0 42%,#190d58 100%)}
-.duo figure::before{content:"";position:absolute;left:-12%;right:-12%;top:17%;height:62%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' fill-opacity='.13' d='M50 0 100 90 51 23 33 53 32 39 0 90 30 22 35 29z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
-.duo img{position:absolute;left:50%;bottom:0;height:80%;width:auto;max-width:none;transform:translate3d(-50%,var(--sobe,0),0)}
-.duo figure::after{content:"";position:absolute;inset:46% 0 0;background:linear-gradient(transparent,#12083fd9 74%)}
-figcaption{position:absolute;z-index:2;left:clamp(20px,2.6vw,44px);right:clamp(20px,2.6vw,44px);bottom:clamp(20px,2.6vw,40px)}
-figcaption h3{font-size:clamp(28px,3.4vw,62px)}figcaption p{margin-top:.55em;font-size:clamp(15px,1.25vw,21px);line-height:1.36;color:#ddd5ff}
+.duo img{display:block;width:100%;height:auto;aspect-ratio:.955;object-fit:cover;border-radius:calc(var(--raio)*.62)}
+figcaption{padding:clamp(18px,1.6vw,28px) 4px 0}
+figcaption h3{font-size:clamp(28px,2.9vw,54px)}figcaption p{margin-top:.5em;font-size:clamp(16px,1.3vw,22px);line-height:1.36;color:#5b4d92}
 
 /* convite */
 .final{height:210vh}
@@ -107,18 +107,32 @@ figcaption h3{font-size:clamp(28px,3.4vw,62px)}figcaption p{margin-top:.55em;fon
 footer{position:absolute;left:0;right:0;bottom:0;padding:90px var(--lado) 26px;background:linear-gradient(transparent,#150a45d9);display:flex;flex-wrap:wrap;gap:8px 34px;font-size:14px;line-height:1.5;color:#e9e4ff;text-shadow:0 1px 12px #1b0f4a}
 footer a{color:inherit;text-underline-offset:3px}footer span:first-child{margin-right:auto}
 
-.sobe{will-change:opacity,transform;opacity:0;transform:translate3d(0,46px,0);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}.sobe.on{opacity:1;transform:none}.duo .sobe{opacity:1}
+.sobe{will-change:opacity,transform;opacity:0;transform:translate3d(0,46px,0);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}.sobe.on{opacity:1;transform:none}
+/* telas de toque e celulares: as demonstrações entram no fluxo normal da página, sem prender a rolagem */
+@media (max-width:900px),(hover:none) and (pointer:coarse){
+.trilho{height:auto;padding:0 5vw;}.trilho .preso{position:static;height:auto;overflow:visible;display:grid;grid-template-columns:1fr 1fr;gap:14px}.regua{display:none}
+.area{position:relative;inset:auto;opacity:1;visibility:visible;transition:none;background:#120b36;border-radius:28px;padding:28px 22px 18px;display:flex;flex-direction:column;justify-content:space-between}
+.diz{position:static;transform:none;width:auto}.area h3{font-size:clamp(38px,5.4vw,56px)}.area h3,.area p{transform:none}.area p{margin-top:.8em;font-size:18px}
+.area canvas{position:static;transform:none;width:calc(100% + 28px);margin:26px -14px 0}
+.modelos .corpo{height:auto;padding:clamp(90px,14vh,150px) 5vw 5vw}.modelos .preso{position:static;height:auto;overflow:visible;display:grid;gap:14px}#serra{display:none}
+.fase{position:relative;left:auto;right:auto;top:auto;opacity:1;background:#120b36;border-radius:28px;overflow:hidden;padding:30px 22px 0}.fase h2{font-size:clamp(40px,7vw,64px)}.fase p{font-size:18px}
+.fase canvas{display:block;width:calc(100% + 44px);margin:18px -22px 0;height:clamp(300px,52vw,460px)}
+}
 @media(max-width:700px){
 nav{padding:20px 5vw}nav .bt{font-size:14px;padding:12px 19px}.txt{top:14vh;max-width:86vw}
-.promessa h2{font-size:17.2vw}
-.nomes{width:auto;right:var(--lado)}.area{top:13.5vh}.area h3{font-size:clamp(44px,13.6vw,76px)}.area p{margin-top:.8em}
-#desenho{left:50%;right:auto;top:auto;bottom:13vh;width:min(84vw,44vh);height:min(84vw,44vh);transform:translateX(-50%)}
-.regua{gap:12px;font-size:13px;bottom:30px}
-.fecho ul{grid-template-columns:1fr 1fr;gap:30px 20px}.fecho li{padding-top:14px}
+.promessa{height:150vh}.promessa h2{font-size:17.2vw}
+.trilho .preso{grid-template-columns:1fr}.area h3{font-size:12.4vw}
+.fecho ul{grid-template-columns:1fr 1fr;gap:10px}.fecho li{padding:18px 16px;font-size:16.5px;gap:22px}
 dl div{grid-template-columns:1fr;gap:12px}dt{padding:0}dd{font-size:21vw}
-.q{display:inline}.fase{top:13vh}.fase h2{font-size:11.6vw}
-.duo{grid-template-columns:1fr}.convite{top:15vh;right:var(--lado)}.convite h2{font-size:12.6vw}.aviso{font-size:12px;text-wrap:balance}.trilho .preso::before{right:-30vw;top:62%;width:160vw;height:160vw}
+.q{display:inline}.fase h2{font-size:11.2vw}.fase canvas{height:88vw}
+.duo{grid-template-columns:1fr;gap:44px}.convite{top:15vh;right:var(--lado)}.convite h2{font-size:12.6vw}
 footer{gap:2px 18px;font-size:13px;padding-bottom:20px}footer span:first-child{margin-right:0}
+}
+/* celular deitado: pouca altura */
+@media(max-height:480px){
+nav{padding:12px 5vw}nav img{width:62px;height:auto}nav .bt{font-size:12.5px;padding:9px 15px}
+.txt{top:27vh}.txt h2,.convite h2{font-size:clamp(28px,13vh,52px)}.txt p{font-size:15px}.dica{bottom:12px}
+.convite{top:25vh}footer{font-size:12px;padding-bottom:12px;padding-top:40px}
 }
 #carga{position:fixed;inset:0;z-index:99;overflow:hidden}#carga canvas{position:absolute;inset:0;width:100%;height:100%}#carga .tinta{position:absolute;inset:0;background:rgba(30,14,92,.8)}#carga .falta{position:absolute;left:0;right:0;background:#ddd6f3;will-change:transform}
 </style><noscript><style>#carga{display:none}.sobe,.promessa b,.promessa p{opacity:1!important;transform:none!important}</style></noscript></head><body>
@@ -175,22 +189,21 @@ setTimeout(Carga.pronta, 15000); // se algo falhar, a página abre mesmo assim
 <section class="promessa" data-tema="claro"><div class="preso"><h2><b>Você</b> <b>ensina.</b><br><b>A</b> <b>gente</b> <b>vende.</b></h2><p>Estratégia, criação e vendas para quem vive do que sabe.</p></div></section>
 
 <section class="areas"><div class="abre"><h2 class="sobe">O palco é seu.<br><em>O resto é <br class="q">com a gente.</em></h2></div>
-<div class="trilho"><div class="preso"><div class="nomes">
-<div class="area"><h3>Estratégia de vendas</h3><p>O caminho certo para o seu momento.</p></div>
-<div class="area"><h3>Gestão do projeto</h3><p>Cada etapa no lugar e no prazo.</p></div>
-<div class="area"><h3>Oferta e funil</h3><p>Do primeiro clique até a compra.</p></div>
-<div class="area"><h3>Copywriting</h3><p>Palavras que vendem.</p></div>
-<div class="area"><h3>Design<br>e páginas</h3><p>Bonito de ver, fácil de comprar.</p></div>
-<div class="area"><h3>Vídeo</h3><p>Conteúdo que segura a atenção.</p></div>
-<div class="area"><h3>Tráfego pago</h3><p>O anúncio certo para a pessoa certa.</p></div>
-<div class="area"><h3>E-mail marketing</h3><p>A conversa que continua depois do clique.</p></div>
-<div class="area"><h3>WhatsApp e automação</h3><p>Resposta na hora, a qualquer hora.</p></div>
-<div class="area"><h3>Infra&shy;estrutura</h3><p>Toda a parte técnica, funcionando.</p></div>
-<div class="area"><h3>Dados e relatórios</h3><p>Cada decisão com número na mão.</p></div>
-<div class="area"><h3>Suporte ao aluno</h3><p>Quem comprou é bem atendido.</p></div>
-</div><canvas id="desenho" aria-hidden="true"></canvas>
+<div class="trilho"><div class="preso">
+<div class="area"><div class="diz"><h3>Estratégia<br>de vendas</h3><p>O caminho certo para o seu momento.</p></div><canvas aria-hidden="true"></canvas></div>
+<div class="area"><div class="diz"><h3>Gestão do<br>projeto</h3><p>Cada etapa no lugar e no prazo.</p></div><canvas aria-hidden="true"></canvas></div>
+<div class="area"><div class="diz"><h3>Oferta<br>e funil</h3><p>Do primeiro clique até a compra.</p></div><canvas aria-hidden="true"></canvas></div>
+<div class="area"><div class="diz"><h3>Copywriting</h3><p>Nenhuma palavra está ali por acaso.</p></div><canvas aria-hidden="true"></canvas></div>
+<div class="area"><div class="diz"><h3>Design<br>e páginas</h3><p>Bonito de ver, fácil de comprar.</p></div><canvas aria-hidden="true"></canvas></div>
+<div class="area"><div class="diz"><h3>Vídeo</h3><p>Conteúdo que segura a atenção.</p></div><canvas aria-hidden="true"></canvas></div>
+<div class="area"><div class="diz"><h3>Tráfego<br>pago</h3><p>O anúncio certo para a pessoa certa.</p></div><canvas aria-hidden="true"></canvas></div>
+<div class="area"><div class="diz"><h3>E-mail<br>marketing</h3><p>A conversa que continua depois do clique.</p></div><canvas aria-hidden="true"></canvas></div>
+<div class="area"><div class="diz"><h3>WhatsApp e<br>automação</h3><p>Resposta na hora, a qualquer hora.</p></div><canvas aria-hidden="true"></canvas></div>
+<div class="area"><div class="diz"><h3>Infra&shy;estrutura</h3><p>Toda a parte técnica, funcionando.</p></div><canvas aria-hidden="true"></canvas></div>
+<div class="area"><div class="diz"><h3>Dados e<br>relatórios</h3><p>Cada decisão com número na mão.</p></div><canvas aria-hidden="true"></canvas></div>
+<div class="area"><div class="diz"><h3>Suporte<br>ao aluno</h3><p>Quem comprou é bem atendido.</p></div><canvas aria-hidden="true"></canvas></div>
 <div class="regua" aria-hidden="true"><div>Estratégia<i></i></div><div>Criação<i></i></div><div>Vendas<i></i></div><div>Operação<i></i></div></div></div></div>
-<div class="fecho"><h2 class="sobe">Tudo isso.<br><em>Uma equipe só.</em></h2><ul aria-hidden="true"><li class="sobe">Estratégia de vendas<br>Gestão do projeto<br>Oferta e funil</li><li class="sobe">Copywriting<br>Design e páginas<br>Vídeo</li><li class="sobe">Tráfego pago<br>E-mail marketing<br>WhatsApp e automação</li><li class="sobe">Infraestrutura<br>Dados e relatórios<br>Suporte ao aluno</li></ul></div></section>
+<div class="fecho"><h2 class="sobe">Tudo isso.<br><em>Uma equipe só.</em></h2><ul aria-hidden="true"><li><svg viewBox="0 0 32 32"><path d="M4 27 13 11l5 8 3-4 7 12zM13 11V4l6 2.4L13 9"/></svg>Estratégia de vendas</li><li><svg viewBox="0 0 32 32"><path d="M5 8.5h22v18H5zM5 14h22M11 5v6M21 5v6M12 20.5l3 3 5.5-5.5"/></svg>Gestão do projeto</li><li><svg viewBox="0 0 32 32"><path d="M4 6h24l-9 11v9l-6-3.4V17z"/></svg>Oferta e funil</li><li><svg viewBox="0 0 32 32"><path d="M5.5 26.5 7 20 21 6l5 5-14 14zM18 9l5 5"/></svg>Copywriting</li><li><svg viewBox="0 0 32 32"><path d="M4 6h24v20H4zM4 12h24M12.5 12v14"/></svg>Design e páginas</li><li><svg viewBox="0 0 32 32"><path d="M4 7h24v18H4zM13.5 12v8l7-4z"/></svg>Vídeo</li><li><svg viewBox="0 0 32 32"><path d="M22.6 12.2A9.6 9.6 0 1 0 12.2 22.6M17.6 13a4.6 4.6 0 1 0-4.6 4.6M16 16l11 4-4.7 2-2 4.7z"/></svg>Tráfego pago</li><li><svg viewBox="0 0 32 32"><path d="M4 7.5h24v17H4zM4.5 9 16 18 27.5 9"/></svg>E-mail marketing</li><li><svg viewBox="0 0 32 32"><path d="M16 5A11 11 0 0 0 6.5 21.5L5 27l5.7-1.4A11 11 0 1 0 16 5zM17.3 10.5 13 16.5h6l-4.3 6"/></svg>WhatsApp e automação</li><li><svg viewBox="0 0 32 32"><path d="M16 4l12 6-12 6L4 10zM4 16l12 6 12-6M4 22l12 6 12-6"/></svg>Infraestrutura</li><li><svg viewBox="0 0 32 32"><path d="M4 27h24M8 22v-5M14 22V12M20 22v-7M26 22V6"/></svg>Dados e relatórios</li><li><svg viewBox="0 0 32 32"><path d="M6 19v-4a10 10 0 0 1 20 0v4M4.5 18.5h4.5v7H4.5zM23 18.5h4.5v7H23zM25.5 25.5c0 2.5-3 3.3-6.5 3.3"/></svg>Suporte ao aluno</li></ul></div></section>
 
 <section class="numeros" data-tema="claro"><div><h2 class="sobe">Resultado<br>não tem nicho.</h2>
 <div class="fitas" aria-hidden="true"><div class="fita" data-v="-1"><span class="c">Medicina</span><span>Nutrição</span><span class="c">Esportes</span><span>Música</span><span class="c">Medicina</span><span>Nutrição</span><span class="c">Esportes</span></div><div class="fita" data-v="1"><span>Esportes</span><span class="c">Música</span><span>Artesanato</span><span class="c">Nutrição</span><span>Medicina</span><span class="c">Música</span><span>Artesanato</span></div></div>
@@ -200,12 +213,12 @@ setTimeout(Carga.pronta, 15000); // se algo falhar, a página abre mesmo assim
 <div><dt>de agência, desde outubro de 2022</dt><dd><span data-n="4" data-desde="2022-10">4</span><small>anos</small></dd></div></dl></div></section>
 
 <section class="modelos"><div class="corpo"><div class="preso"><canvas id="serra" aria-hidden="true"></canvas>
-<div class="fase"><h2>Vender muito <br class="q">de uma vez.</h2><p><strong>Lançamento.</strong> Um projeto, quatro lançamentos. Uma vez pode ser sorte. Quatro, não.</p></div>
-<div class="fase"><h2>Ou todos <br class="q">os dias.</h2><p><strong>Perpétuo.</strong> O mesmo projeto, vendendo de R$&nbsp;45&nbsp;mil a R$&nbsp;50&nbsp;mil por mês.</p></div>
-<div class="fase"><h2>Ou os dois.</h2><p>Esse projeto passou de <strong>R$&nbsp;1&nbsp;milhão</strong>. Outro, na área de música, passou de <strong>R$&nbsp;850&nbsp;mil</strong>.</p></div>
-<!-- valores de cada lançamento, em mil reais: basta trocar data-valor e o texto -->
-<div class="selo" data-valor="250"><b>R$ 250 mil</b><span>com R$ 5 mil investidos</span></div><div class="selo" data-valor="160"><b>R$ 160 mil</b></div><div class="selo" data-valor="240"><b>R$ 240 mil</b></div><div class="selo" data-valor="200"><b>R$ 200 mil</b></div>
-<div class="aviso">Resultados de projetos reais da GET. Não são garantia de resultado.</div></div></div></section>
+<div class="fase"><h2>Vender muito <br class="q">de uma vez.</h2><p><strong>Lançamento.</strong> Um projeto, quatro lançamentos. Uma vez pode ser sorte. Quatro, não.</p><canvas aria-hidden="true"></canvas></div>
+<div class="fase"><h2>Ou todos <br class="q">os dias.</h2><p><strong>Perpétuo.</strong> O mesmo projeto, somando vendas dia após dia: de R$&nbsp;45&nbsp;mil a R$&nbsp;50&nbsp;mil por mês.</p><canvas aria-hidden="true"></canvas></div>
+<div class="fase"><h2>Ou os dois.</h2><p>Esse projeto passou de <strong>R$&nbsp;1&nbsp;milhão</strong>. Outro, na área de música, passou de <strong>R$&nbsp;850&nbsp;mil</strong>.</p><canvas aria-hidden="true"></canvas></div>
+<!-- valores de cada lançamento, em mil reais: basta trocar data-valor (altura do pico) e o texto -->
+<ul class="valores"><li data-valor="250" data-nota="com R$ 5 mil investidos">R$ 250 mil</li><li data-valor="160">R$ 160 mil</li><li data-valor="240">R$ 240 mil</li><li data-valor="200">R$ 200 mil</li></ul>
+</div></div></section>
 
 <section class="giro" data-cena="1"><div class="preso"><ol>
 <li><h3>Diagnóstico</h3><p>Estudamos o seu mercado e o seu momento.</p></li>
@@ -214,8 +227,8 @@ setTimeout(Carga.pronta, 15000); // se algo falhar, a página abre mesmo assim
 <li><h3>Escala</h3><p>O que funciona recebe mais investimento.</p></li></ol></div></section>
 
 <section class="equipe" data-tema="claro"><div class="topo"><h2 class="sobe">Quem faz<br>a GET.</h2><p class="sobe">Agência de Belo Horizonte, no mercado desde outubro de 2022.</p></div>
-<div class="duo"><figure class="sobe"><img src="/nova/img/davi.webp" alt="" loading="lazy" decoding="async"><figcaption><h3>Davi Caputo</h3><p>Cofundador. Estratégia e anúncios de alta performance.</p></figcaption></figure>
-<figure class="sobe"><img src="/nova/img/victor.webp" alt="" loading="lazy" decoding="async"><figcaption><h3>Victor Dumont</h3><p>Cofundador. Gestão de projetos, processos e pessoas.</p></figcaption></figure></div></section>
+<div class="duo"><figure class="sobe"><img src="/nova/img/davi.webp" alt="" width="960" height="1005" loading="lazy" decoding="async"><figcaption><h3>Davi Caputo</h3><p>Cofundador. Estratégia e anúncios de alta performance.</p></figcaption></figure>
+<figure class="sobe"><img src="/nova/img/victor.webp" alt="" width="908" height="952" loading="lazy" decoding="async"><figcaption><h3>Victor Dumont</h3><p>Cofundador. Gestão de projetos, processos e pessoas.</p></figcaption></figure></div></section>
 
 <section class="final" data-cena="2"><div class="preso"><div class="convite"><h2>O próximo topo<br>é o seu.</h2><a class="bt" href="https://wa.me/553899034066?text=Ol%C3%A1%20!%20Gostaria%20de%20trabalhar%20com%20a%20Ag%C3%AAncia%20Get%20!" target="_blank" rel="noopener">Falar com a GET</a></div>
 <footer><span>© <span data-ano>2026</span> Agência GET. CNPJ 48.443.299/0001-85</span><a href="mailto:contato@agenciaget.com">contato@agenciaget.com</a><a href="https://wa.me/553899034066" target="_blank" rel="noopener">(38) 9903-4066</a><span>Belo Horizonte, MG</span></footer></div></section>

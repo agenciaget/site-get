@@ -11,7 +11,7 @@ const maxRol = () => document.documentElement.scrollHeight - innerHeight;
 function empurra(d) {
   if (carga.t < .55) return; // a página ainda não abriu
   if (!rol.on) { rol.on = true; rol.alvo = rol.meio = rol.pos = scrollY; rol.ant = performance.now(); requestAnimationFrame(desliza); }
-  rol.alvo = lim(rol.alvo + d, 0, maxRol());
+  rol.alvo = lim(window.Passo ? window.Passo(rol.alvo, d) : rol.alvo + d, 0, maxRol()); // Passo: nas áreas, um giro da roda avança uma área (site.js)
 }
 function desliza(ms) {
   if (!rol.on) return; const dt = lim((ms - rol.ant) / 1000, .001, .05); rol.ant = ms;
@@ -27,7 +27,11 @@ const respira = () => new Promise(q => { const t = setTimeout(q, 60); requestAni
 await respira(); await respira();
 const gl = cv.getContext('webgl2', { alpha: false, antialias: true, depth: true, powerPreference: 'high-performance' });
 if (!gl) { t3.style.opacity = 1; carga.pronta(); return; }
-await respira(); carga.comeca(); // só começa a encher depois da única etapa que segura a tela
+const url = n => (window.ATIVOS && window.ATIVOS[n]) || BASE + 'img/' + n;
+const pequeno = Math.min(screen.width, screen.height) < 700 || gl.getParameter(gl.MAX_TEXTURE_SIZE) < 4096, suf = pequeno ? '_m' : '';
+const cedo = {}; // os arquivos começam a baixar já, enquanto a página ensaia
+for (const n of [`mont${suf}.webp`, `cume${suf}.webp`, 'prof.webp', `serra${suf}.webp`, 'dist.webp', `mar${suf}.webp`, 'frente.webp', 'cabo.webp', 'logo.webp', 'luz.webp', 'pano.bin', 'logo3d.bin', 'reflexo.webp']) (cedo[n] = fetch(url(n))).catch(() => {});
+await respira(); if (window.Ensaio) await window.Ensaio(); carga.comeca(); // só começa a encher depois da única etapa que segura a tela
 
 /* ---------- utilidades de GL ---------- */
 const V = `#version 300 es
@@ -191,11 +195,9 @@ const aParte = bin => new Promise((q, x) => {
 }).catch(() => calcula(bin));
 
 /* ---------- arquivos ---------- */
-const url = n => (window.ATIVOS && window.ATIVOS[n]) || BASE + 'img/' + n;
-const pequeno = Math.min(screen.width, screen.height) < 700 || gl.getParameter(gl.MAX_TEXTURE_SIZE) < 4096, suf = pequeno ? '_m' : '';
 const total = pequeno ? 708212 : 1377910; let veio = 0; // bytes esperados, só para o enchimento da logo
 async function baixa(n) {
-  const r = await fetch(url(n)); if (!r.ok) throw Error(n + ' ' + r.status); if (!r.body) return r.blob();
+  const r = await (cedo[n] || fetch(url(n))); if (!r.ok) throw Error(n + ' ' + r.status); if (!r.body) return r.blob();
   const l = r.body.getReader(), P = []; for (;;) { const { done, value } = await l.read(); if (done) return new Blob(P, { type: n.endsWith('bin') ? '' : 'image/webp' }); P.push(value); veio += value.length; carga.chegou(lim(veio / total)); }
 }
 const img = async (n, premul = true) => { // decodifica fora do processamento da página
@@ -233,9 +235,12 @@ function tecido(seg) {
 /* ---------- enquadramento ---------- */
 const REC = [.34, 0, .36, .357692]; // recorte do cume em alta: x, y, largura, altura (na imagem)
 const CUME = [.4915, .0818]; let W = 1, H = 1, ar = 1, vw = .96, ZO = 2.3, S0, S1, retr = false, esc = 1;
-function tamanho() {
-  W = cv.clientWidth; H = cv.clientHeight; ar = W / H; retr = ar < .9; vw = lim(ar * .60, .40, .955); ZO = retr ? 1.75 : 2.3;
+function enquadra(a) {
+  ar = a; retr = ar < .9; vw = lim(ar * .60, .40, .955); ZO = retr ? 1.75 : 2.3;
   S0 = [retr ? 0 : -.026, ((retr ? .47 : .425) - .5) / ar]; S1 = retr ? [-.13, (.80 - .5) / ar] : [.165, (.665 - .5) / ar];
+}
+function tamanho() {
+  W = cv.clientWidth; H = cv.clientHeight; enquadra(W / H);
   const d = Math.min(devicePixelRatio || 1, 2, Math.sqrt(3.2e6 / (W * H))) * esc; cv.width = Math.round(W * d); cv.height = Math.round(H * d); gl.viewport(0, 0, cv.width, cv.height);
 }
 tamanho(); addEventListener('resize', () => { if (cv.clientWidth !== W || Math.abs(cv.clientHeight - H) > 90) tamanho(); });
@@ -243,7 +248,7 @@ tamanho(); addEventListener('resize', () => { if (cv.clientWidth !== W || Math.a
 /* ---------- quadro a quadro ---------- */
 const rato = { x: 0, y: 0, sx: 0, sy: 0, vx: 0, vy: 0 };
 if (matchMedia('(pointer:fine)').matches) { addEventListener('pointermove', e => { rato.x = e.clientX / innerWidth * 2 - 1; rato.y = e.clientY / innerHeight * 2 - 1; }, { passive: true }); document.addEventListener('pointerleave', () => { rato.x = rato.y = 0; }); }
-let p = null, p1 = 0, ant = 0, vis = true, lento = 0, C = [0, 0], cz = 0, dl = [0, 0];
+let p = null, p1 = 0, ant = 0, yq = 0, mexeu = 0, vis = true, lento = 0, C = [0, 0], cz = 0, dl = [0, 0];
 const use = (P, r) => { gl.useProgram(P.p); gl.uniform4f(P.U.r, ...r); return P.U; };
 // retângulo na tela (0..1) de um objeto em (x,y), largura w e altura h, à distância z
 const tela = (x, y, w, h, z) => { const k = vw * (z - cz), e = 1 - (z - cz) / (1 - cz), cx = C[0] + dl[0] * e, cy = C[1] + dl[1] * e; return [(x - cx) / k + .5, (y - cy) / k * ar + .5, w / k, h / k * ar]; };
@@ -288,11 +293,18 @@ function desenha(seg, fim = -1) { // fim: 0 a 1 no convite final (outro pico, ai
 // passagem para a parte clara: a névoa da própria cena sobe e cobre tudo; y0 = onde a próxima seção começa na tela (0 = topo)
 function clareia(seg, y0) {
   if (y0 > 1.46) return; const PF = 640 / 2048, sub = 1.46 - y0; gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-  [[1.5, .50, .10, .30, [.50, .43, .86], [.90, .87, 1]], [1.15, .30, .62, -.34, [.62, .56, .92], [.94, .92, 1]], [1.8, .10, .27, .42, [.76, .72, .97], [.957, .945, 1]]].forEach(([w, ant, fase, vel, c0, c1], i) => {
+  [[1.5, .50, .10, .30, [.50, .43, .86], [.90, .87, 1]], [1.15, .30, .62, -.34, [.62, .56, .92], [.94, .92, 1]], [1.8, .10, .27, .42, [.76, .72, .97], [.957, .945, 1]]].forEach(([w, ant, fase, vel, c0, c1], i) => { if (retr && i === 1) return; // no celular, uma camada a menos
     const l = w * (retr ? 1.9 : 1), hh = l * PF * ar; nevoa([-.02, y0 - ant * (.55 + .45 * lim(sub)) - hh * .30, 1.04, hh * 2.6], [1.04 / l, 2.6, fase - seg * .03 * vel, 0], seg + i * 13, { op: sv(0, .3, sub), c0, c1 }); });
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); const U = use(pClaro, [0, 0, 1, 1]); gl.uniform1i(U.N, tRu); gl.uniform1f(U.y0, y0); gl.uniform1f(U.t, seg); gl.uniform1f(U.ar, ar); quad();
 }
 function grao(seg) { gl.blendFunc(gl.DST_COLOR, gl.SRC_COLOR); const U = use(pGrao, [0, 0, 1, 1]); gl.uniform1f(U.s, Math.floor(seg * 24) % 97); quad(); }
+
+// a demonstração de vídeo filma esta mesma cena, ao vivo: u = 0 a 1 do filme; devolve onde o quadro ficou na tela de desenho
+window.Filme = (u, seg, w) => {
+  w = Math.min(Math.round(w), cv.width, Math.floor(cv.height * 16 / 9)); const h = Math.round(w * 9 / 16), g = [p, rato.sx, rato.sy]; enquadra(16 / 9); p = .40 + .60 * (.35 * u + .65 * u * u * (3 - 2 * u)); rato.sx = rato.sy = 0;
+  gl.enable(gl.SCISSOR_TEST); gl.scissor(0, 0, w, h); gl.viewport(0, 0, w, h); desenha(seg); gl.disable(gl.SCISSOR_TEST); gl.viewport(0, 0, cv.width, cv.height);
+  [p, rato.sx, rato.sy] = g; enquadra(W / H); return [cv, 0, cv.height - h, w, h];
+};
 
 /* ---------- logo em 3D ---------- */
 // giro completo: posições (rolagem, giro, inclinação) por onde a peça passa sem parar
@@ -302,12 +314,12 @@ const curva = (K, x, c) => { // passa por todos os pontos sem tranco nem recuo
   const h = K[i + 1][0] - K[i][0], u = lim((x - K[i][0]) / h), a = K[i][c], b = K[i + 1][c]; return a * (1 + 2 * u) * (1 - u) ** 2 + h * m(i) * u * (1 - u) ** 2 + b * u * u * (3 - 2 * u) + h * m(i + 1) * u * u * (u - 1); };
 let peca = null; const ETAPAS = ['Diagnóstico', 'Plano', 'Execução', 'Escala'];
 async function carregaLogo() { // só depois que a página abriu, aos poucos
-  const [b, i] = await Promise.all([fetch(url('logo3d.bin')).then(r => r.arrayBuffer()), img('reflexo.webp', false)]), [nv, n] = new Uint32Array(b, 0, 2), va = gl.createVertexArray(); await respira();
+  const [b, i] = await Promise.all([cedo['logo3d.bin'].then(r => r.arrayBuffer()), img('reflexo.webp', false)]), [nv, n] = new Uint32Array(b, 0, 2), va = gl.createVertexArray(); await respira();
   gl.bindVertexArray(va); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(b, 8, nv * 12), gl.STATIC_DRAW);
   for (const [l, k, tp, nm, o] of [[0, 3, gl.SHORT, false, 0], [1, 3, gl.BYTE, true, 6], [2, 2, gl.UNSIGNED_BYTE, false, 9]]) { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, k, tp, nm, 12, o); }
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(b.slice(8 + nv * 12)), gl.STATIC_DRAW); gl.bindVertexArray(q4);
   const E = await tex(i, gl.REPEAT, false); gl.activeTexture(gl.TEXTURE0 + E); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
-  const w = pequeno ? 1024 : 2048, hh = Math.round(w * .24), T = []; for (const e of ETAPAS) { const k = document.createElement('canvas'); k.width = w; k.height = hh; const c = k.getContext('2d'); c.font = `700 ${w * .183}px Figtree`; if ('letterSpacing' in c) c.letterSpacing = -w * .0092 + 'px'; c.textAlign = 'center'; const g = c.createLinearGradient(0, hh * .12, 0, hh * .86); g.addColorStop(0, '#f1ebff'); g.addColorStop(1, '#7355e0'); c.fillStyle = g; c.fillText(e, w / 2, hh * .74); await respira(); T.push(await tex(k)); }
+  const w = pequeno ? 1024 : 2048, hh = Math.round(w * .24), T = []; for (const e of ETAPAS) { const k = document.createElement('canvas'); k.width = w; k.height = hh; const c = k.getContext('2d', { willReadFrequently: true }); c.font = `700 ${w * .183}px Figtree`; if ('letterSpacing' in c) c.letterSpacing = -w * .0092 + 'px'; c.textAlign = 'center'; const g = c.createLinearGradient(0, hh * .12, 0, hh * .86); g.addColorStop(0, '#f1ebff'); g.addColorStop(1, '#7355e0'); c.fillStyle = g; c.fillText(e, w / 2, hh * .74); await respira(); T.push(await tex(k)); }
   peca = { va, n, E, T };
 }
 function desenhaLogo(seg, g, ent) {
@@ -330,21 +342,29 @@ function texto() {
 // medidas guardadas das três cenas; a Hero segura o último quadro por meia tela enquanto a névoa sobe
 const CENAS = [...document.querySelectorAll('[data-cena]')].map(el => ({ el, n: +el.dataset.cena, topo: 0, alt: 1 }));
 const mede = () => { const y = scrollY; for (const c of CENAS) { const b = c.el.getBoundingClientRect(); c.topo = b.top + y; c.alt = b.height; } }; mede(); new ResizeObserver(mede).observe(document.querySelector('main')); addEventListener('resize', mede);
-const alvo = y => lim((y - CENAS[0].topo) / Math.max(1, CENAS[0].alt - innerHeight * 1.5));
+const alvo = y => lim((y - CENAS[0].topo) / Math.max(1, CENAS[0].alt - H * 1.5));
 function quadro(ms) {
-  if (!vis) return; const bruto = ms - ant, dt = lim(bruto / 1000, .001, .05); ant = ms; const y = rol.on ? rol.pos : scrollY, vh = innerHeight;
+  if (!vis) return; const bruto = ms - ant, dt = lim(bruto / 1000, .001, .05); ant = ms; const y = rol.on ? rol.pos : scrollY, vh = H; // H não muda quando a barra do navegador do celular some
   const a = alvo(y); if (p === null) p = p1 = a; else { const k = 1 - Math.exp(-dt * (rol.on ? 38 : 13)); p1 += (a - p1) * k; p += (p1 - p) * k; if (Math.abs(a - p) < 1e-5) p = p1 = a; }
   for (const [q, s, v] of [['x', 'sx', 'vx'], ['y', 'sy', 'vy']]) { rato[v] += ((rato[q] - rato[s]) * 14 - rato[v] * 7.5) * dt; rato[s] += rato[v] * dt; } // mola amortecida
   const c = CENAS.find(c => y + vh > c.topo && y < c.topo + c.alt), n = c ? c.n : -1;
-  if (n === 0) { desenha(ms / 1000); clareia(ms / 1000, (c.topo + c.alt - y) / vh); texto(); }
+  if (n === 0) { const y0 = (c.topo + c.alt - y) / vh, corta = y0 < 1; if (corta) { const b = Math.max(0, Math.floor((1 - y0) * cv.height) - 2); gl.enable(gl.SCISSOR_TEST); gl.scissor(0, b, cv.width, cv.height - b); } desenha(ms / 1000); clareia(ms / 1000, y0); if (corta) gl.disable(gl.SCISSOR_TEST); texto(); } // o que já está tapado pela próxima seção não é desenhado
   else if (n > 0) { const g = lim((y - c.topo) / Math.max(1, c.alt - vh)), e = lim((y + vh - c.topo) / vh), k = 1 - Math.exp(-dt * 16); if (c.ult === undefined || Math.abs(g - c.g) > .3) { c.g = g; c.e = e; c.ult = 1; } c.g += (g - c.g) * k; c.e += (e - c.e) * k; n === 1 ? desenhaLogo(ms / 1000, c.g, c.e) : desenha(ms / 1000, lim(c.e * .25 + c.g * .75)); }
   window.__hero = { p, cz, C, n };
-  // se o aparelho não acompanhar, baixa a resolução sozinho
-  if (bruto < 200 && carga.t === 1) { lento = lento * .96 + bruto * .04; if (lento > 24 && esc > .5 && ms > 3000) { esc *= .82; lento = 14; tamanho(); } }
+  // se o aparelho não acompanhar, baixa a resolução sozinho, e só com a rolagem parada (trocar no meio do gesto dá um tranco)
+  if (y !== yq) { yq = y; mexeu = ms; }
+  if (bruto < 200 && carga.t === 1) { lento = lento * .96 + bruto * .04; if (lento > 21 && esc > .5 && ms - mexeu > 220) { esc *= .82; lento = 14; tamanho(); } }
   requestAnimationFrame(quadro);
 }
 const nela = new Set(), olho = new IntersectionObserver(E => { for (const e of E) e.isIntersecting ? nela.add(e.target) : nela.delete(e.target); const v = nela.size > 0; if (v && !vis) { vis = true; ant = performance.now(); requestAnimationFrame(quadro); } vis = v; }); CENAS.forEach(c => olho.observe(c.el));
-const depois = setInterval(() => { if (carga.t < 1) return; clearInterval(depois); (window.requestIdleCallback || setTimeout)(() => carregaLogo().catch(e => console.error('Logo 3D:', e))); }, 250);
+// ensaio: tudo o que vai aparecer durante a rolagem é desenhado uma vez aqui, em um ponto da tela tapado pelo carregamento.
+// Assim a placa de vídeo prepara cada efeito agora, e não no meio da primeira descida.
+async function ensaio() {
+  const passo = async f => { gl.enable(gl.SCISSOR_TEST); gl.scissor(0, 0, 2, 2); f(); gl.disable(gl.SCISSOR_TEST); await respira(); };
+  await passo(() => clareia(0, .5)); await Promise.race([carregaLogo().catch(e => console.error('Logo 3D:', e)), new Promise(q => setTimeout(q, 1600))]);
+  if (peca) await passo(() => desenhaLogo(0, .5, 1)); await passo(() => desenha(0, .5));
+}
+p = p1 = 0; await ensaio(); p = null;
 requestAnimationFrame(t => { ant = t; quadro(t); cv.classList.add('pronta');
   let n = 0, a = t; const fim = t + 900, firme = m => { n = m - a < 24 ? n + 1 : 0; a = m; if (n > 8 || m > fim) carga.pronta(); else requestAnimationFrame(firme); }; requestAnimationFrame(firme); }); // só abre depois que a cena estiver rodando lisa
 })().catch(e => { console.error('Hero:', e); window.Carga && Carga.pronta(); document.querySelector('.t3').style.opacity = 1; });
