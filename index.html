@@ -1,1948 +1,239 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agência Get</title>
-<meta name="description" content="Com a Get você constrói um negócio sólido, lucrativo e exponencial.">
-<link rel="canonical" href="https://agenciaget.com/">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Agência Get">
-<meta property="og:title" content="Agência GET">
-<meta property="og:description" content="Com a Get você constrói um negócio sólido, lucrativo e exponencial.">
-<meta property="og:url" content="https://agenciaget.com/">
-<meta property="og:image" content="https://agenciaget.com/assets/img/compartilhar.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#250436">
-<link rel="icon" href="/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/questrial.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css">
-<noscript><link rel="stylesheet" href="/assets/css/sem-js.css"></noscript>
-<script src="/assets/js/main.js" defer></script>
-</head>
-<body class="kit">
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agência GET</title>
+<meta name="description" content="Você ensina. A gente vende. Estratégia, criação e vendas para especialistas.">
+<link rel="canonical" href="https://www.agenciaget.com/">
+<meta property="og:locale" content="pt_BR"><meta property="og:type" content="website"><meta property="og:site_name" content="Agência GET"><meta property="og:title" content="Agência GET"><meta property="og:description" content="Você ensina. A gente vende. Estratégia, criação e vendas para especialistas."><meta property="og:url" content="https://www.agenciaget.com/">
+<meta property="og:image" content="https://www.agenciaget.com/img/compartilhar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Montanha nevada com a bandeira da Agência GET no topo"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070420">
+<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Figtree;src:url(/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+*{margin:0;box-sizing:border-box}html{background:#070420;-webkit-text-size-adjust:100%}body{font-family:Figtree,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;overflow-x:clip}
+:root{--claro:#f4f1ff;--escuro:#0a0622;--tinta:#170c42;--lado:6vw;--raio:clamp(28px,4vw,60px)}
+#fundo{position:fixed;inset:0;background:linear-gradient(#070420,#1d1257 45%,#5a49b0)}
+#cena{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;opacity:0;transition:opacity .5s}#cena.pronta{opacity:1}
+main{position:relative}section{position:relative}
+.hero{height:400vh}
+.palco,.preso{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+:root{--barra:0px}@supports(height:100dvh){:root{--barra:calc(100lvh - 100dvh)}} /* espaço que a barra do navegador do celular ocupa */
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h2,h3{font-weight:650;letter-spacing:-.042em;line-height:.98;text-wrap:balance}
+h2{font-size:clamp(46px,8.1vw,150px)}
+.txt{position:absolute;left:var(--lado);top:21vh;opacity:0;will-change:opacity,transform;pointer-events:none}
+.txt h2{font-weight:600;font-size:clamp(40px,5.2vw,92px);line-height:1.03;letter-spacing:-.03em}
+.txt p{font-size:clamp(16px,1.3vw,22px);line-height:1.5;margin:1.3em 0 1.7em;color:#dcd6ff}
+.bt{pointer-events:auto;display:inline-block;background:#fff;color:#1b0f4a;text-decoration:none;font-weight:600;font-size:16px;line-height:1.2;padding:15px 26px;border-radius:99px;transition:background .3s,color .3s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.bt:hover{transform:scale(1.04)}.bt:active{transform:scale(.98)}a:focus-visible{outline:3px solid #8f6bff;outline-offset:4px}
+nav{position:fixed;z-index:20;left:0;right:0;top:0;padding:28px 3.6vw;display:flex;justify-content:space-between;align-items:center;pointer-events:none}nav a{pointer-events:auto;transition:transform .5s cubic-bezier(.3,.7,.2,1),background .3s,color .3s}nav.fora a{transform:translate3d(0,-140px,0)}nav img{width:92px;display:block;transition:opacity .3s}nav .esc{position:absolute;left:0;top:0;opacity:0}nav a:first-child{position:relative}
+nav::before{content:"";position:absolute;inset:0 0 -22px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s,transform .5s cubic-bezier(.3,.7,.2,1);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);background:linear-gradient(#0a0622c7,#0a062266);-webkit-mask:linear-gradient(#000 66%,transparent);mask:linear-gradient(#000 66%,transparent)}
+nav.vidro::before{opacity:1}nav.claro::before{background:linear-gradient(#f4f1ffd9,#f4f1ff80)}nav.fora::before{transform:translate3d(0,-150px,0)}
+nav.claro img{opacity:0}nav.claro .esc{opacity:1}nav.claro .bt{background:var(--tinta);color:#fff}
+.dica{position:absolute;left:0;right:0;bottom:calc(28px + var(--barra));text-align:center;font-size:15px;font-weight:500;color:#fff;text-shadow:0 1px 14px #1b0f4a;will-change:opacity}
 
-<main id="conteudo">
-<div class="elementor pg">
+/* a névoa da Hero clareia até virar o fundo */
+.promessa{height:185vh;background:var(--claro);color:var(--tinta)}
+.promessa .preso{display:grid;place-content:center;justify-items:center;text-align:center;padding:0 var(--lado)}
+.promessa h2{font-size:clamp(58px,11.4vw,216px);line-height:.93;letter-spacing:-.055em;font-weight:700}
+.promessa b{font-weight:inherit;display:inline-block;opacity:.09;will-change:opacity}
+.promessa p{text-wrap:balance;margin-top:clamp(28px,3.4vw,60px);font-size:clamp(18px,1.65vw,28px);line-height:1.4;font-weight:500;color:#5b4d92;max-width:34ch;opacity:0;will-change:opacity}
 
-<!-- ===== Abertura (tela "Aguarde...") ===== -->
-<div class="el el-48df2e3 iniciar2b e-flex e-con-boxed e-con e-parent">
-<div class="e-con-inner">
-<div class="el el-0c86097 iniciarb wd-auto w w-image">
-<div class="box">
-<img width="12137" height="6966" src="/assets/img/logo-black.svg" alt="Agência Get" decoding="async">															</div>
-</div>
-<div class="el el-2fa300d wd-initial e-hidden-widescreen e-hidden-desktop e-hidden-laptop e-hidden-tablet e-hidden-mobile w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Aguarde...<br>
-Estamos preparando a melhor experiência para você</p>				</div>
-</div>
-<div class="el el-ad21c91 wd-initial w w-progress">
-<div class="box">
-<div class="e-progress-wrapper" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
-<div class="e-progress-bar" style="--fim:100%">
-<span class="e-progress-text"></span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
+/* áreas */
+.areas{background:linear-gradient(var(--claro) 90px,var(--escuro) 90px)}
+.areas>div{background:var(--escuro)}
+.abre{border-radius:var(--raio) var(--raio) 0 0;padding:clamp(120px,19vh,240px) var(--lado) clamp(60px,10vh,120px)}
+.abre em,.fecho em,.modelos em{font-style:normal;color:#a78bff}
+.final .preso{height:100dvh} /* acompanha a barra do navegador do celular: nem sobra, nem corte */
+.trilho{height:calc(12*62vh + 100vh)}
+.area{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+.area.on{opacity:1;visibility:visible;transition:opacity .45s .06s ease}
+.diz{position:absolute;left:var(--lado);top:46.5%;transform:translateY(-50%);width:39vw}
+.area h3{font-size:clamp(48px,6.5vw,128px);line-height:.95;letter-spacing:-.05em}
+.area p{margin-top:1.1em;font-size:clamp(18px,1.6vw,28px);line-height:1.35;color:#c5b9f5;max-width:24ch;text-wrap:balance}
+.area h3,.area p{transform:translate3d(0,46px,0);transition:transform .3s ease}.area.on h3{transform:none;transition:transform .85s .06s cubic-bezier(.16,.8,.24,1)}.area.on p{transform:none;transition:transform .95s .12s cubic-bezier(.16,.8,.24,1)}
+.area canvas{position:absolute;right:calc(var(--lado)*.72);top:46.5%;width:min(50vw,93vh);aspect-ratio:1.2;transform:translateY(-50%)}
+.ensaio{position:fixed;left:0;bottom:0;width:300px;height:314px;border-radius:24px;z-index:60;pointer-events:none}
+.regua{position:absolute;left:var(--lado);right:var(--lado);bottom:clamp(26px,5vh,54px);display:grid;grid-template-columns:repeat(4,1fr);gap:26px;font-size:clamp(15px,.88vw,22px);font-weight:550;color:#7a6bb5}
+.regua div{transition:color .4s}.regua div.on{color:#fff}
+.regua i{display:block;height:3px;background:#2a1d5e;margin-top:12px}.regua i::after{content:"";display:block;height:100%;background:#a78bff;transform:scaleX(var(--v,0));transform-origin:0 0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.fecho{padding:clamp(90px,15vh,180px) var(--lado) clamp(110px,18vh,220px);display:grid;grid-template-columns:1fr;gap:clamp(56px,8vh,110px)}
+.fecho ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fecho li{background:#140c3c;border-radius:22px;padding:clamp(20px,1.7vw,32px);font-size:clamp(17px,1.3vw,23px);font-weight:560;letter-spacing:-.02em;line-height:1.2;color:#f0ebff;display:grid;gap:clamp(26px,3vw,54px);align-content:space-between}
+.fecho svg{width:clamp(32px,2.5vw,44px);height:auto;fill:none;stroke:#a78bff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 
-<!-- ===== Menu (desktop) ===== -->
-<div class="el el-3bb3cde e-hidden-mobile menux e-hidden-tablet e-flex e-con-boxed e-con e-parent">
-<div class="e-con-inner">
-<div class="el el-878edb9 wd-initial w w-image">
-<div class="box">
-<img width="12137" height="6966" src="/assets/img/logo-black.svg" alt="Agência Get" decoding="async">															</div>
-</div>
-<div class="el el-8caa40e e-con-full e-flex e-con e-child">
-<div class="el el-b7b16ae e-fit_to_content wd-initial e-n-menu-layout-horizontal e-n-menu-tablet w w-n-menu">
-<div class="box">
-<nav class="e-n-menu" aria-label="Menu">
-<div class="e-n-menu-wrapper" id="menubar-192" aria-labelledby="menu-toggle-192">
-<ul class="e-n-menu-heading">
-<li id="e-n-menu-title-1921" class="e-n-menu-title e-anchor" style="--n-menu-title-order: 1;">
-<a class="e-n-menu-title-container e-focus e-link" href="#home" aria-current="page">										<span class="e-n-menu-title-text">
-Home					</span>
-</a>							</li>
-<li id="e-n-menu-title-1922" class="e-n-menu-title" style="--n-menu-title-order: 2;">
-<div class="e-n-menu-title-container">										<span class="e-n-menu-title-text">
-Estratégias					</span>
-</div>									<button id="e-n-menu-dropdown-icon-1922" class="e-n-menu-dropdown-icon e-focus" aria-haspopup="true" aria-expanded="false" aria-controls="e-n-menu-content-1922">
-<span class="e-n-menu-dropdown-icon-closed">
-<svg aria-hidden="true" class="e-font-icon-svg e-fas-caret-down" viewBox="0 0 320 512" xmlns="http://www.w3.org/2000/svg"><path d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"></path></svg>							<span class="e-screen-only">Open Estratégias</span>
-</span>
-</button>
-</li>
-<li id="e-n-menu-title-1923" class="e-n-menu-title e-anchor" style="--n-menu-title-order: 3;">
-<a class="e-n-menu-title-container e-focus e-link" href="#jornada" aria-current="page">										<span class="e-n-menu-title-text">
-Jornada					</span>
-</a>							</li>
-<li id="e-n-menu-title-1924" class="e-n-menu-title e-anchor" style="--n-menu-title-order: 4;">
-<a class="e-n-menu-title-container e-focus e-link" href="#cases" aria-current="page">										<span class="e-n-menu-title-text">
-Cases					</span>
-</a>							</li>
-<li id="e-n-menu-title-1925" class="e-n-menu-title e-anchor" style="--n-menu-title-order: 5;">
-<a class="e-n-menu-title-container e-focus e-link" href="#equipe" aria-current="page">										<span class="e-n-menu-title-text">
-Equipe					</span>
-</a>							</li>
-</ul>
-<div class="e-n-menu-content">
-<div id="e-n-menu-content-1922" aria-labelledby="e-n-menu-dropdown-icon-1922" style="--n-menu-title-order: 2;" class="el el-eed15dc e-con-full e-flex e-con e-child">
-<div class="el el-5333f40 e-con-full card1 e-flex e-con e-child">
-<div class="el el-db2670c wd-auto w w-heading">
-<div class="box">
-<p class="titulo e-size-default">A estratégia certa.</p>				</div>
-</div>
-<div class="el el-88079e0 wd-auto w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Ao invés de replicar fórmulas prontas, criamos estratégias personalizadas de acordo com os seus objetivos.</p>				</div>
-</div>
-</div>
-<div class="el el-6a38f27 e-con-full e-flex e-con e-child">
-<div class="el el-653fb50 e-position-left wd-auto card2 e-vertical-align-top w w-image-box">
-<div class="box">
-<div class="e-image-box-wrapper"><figure class="e-image-box-img"><a href="#estrategia" tabindex="-1"><img width="1195" height="1195" src="/assets/img/rocket.svg" alt="" decoding="async"></a></figure><div class="e-image-box-content"><h3 class="e-image-box-title"><a href="#estrategia">Lançamentos</a></h3><p class="e-image-box-description">Os lançamentos trazem uma grande injeção de caixa em pouco tempo.</p></div></div>				</div>
-</div>
-<div class="el el-4d28d28 e-position-left wd-auto card3 e-vertical-align-top w w-image-box">
-<div class="box">
-<div class="e-image-box-wrapper"><figure class="e-image-box-img"><a href="#estrategia2" tabindex="-1"><img loading="lazy" width="1195" height="1195" src="/assets/img/infinte.svg" alt="" decoding="async"></a></figure><div class="e-image-box-content"><h3 class="e-image-box-title"><a href="#estrategia2">Perpétuos</a></h3><p class="e-image-box-description">Com essa estratégia, conseguimos criar constância e previsibilidade para o seu negócio, de forma sólida.</p></div></div>				</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</nav>
-</div>
-</div>
-</div>
-<div class="el el-8e355c2 e-align-justify button w w-button">
-<div class="box">
-<div class="e-button-wrapper">
-<a class="e-button e-button-link e-size-sm" href="#cta">
-<span class="e-button-content-wrapper">
-<span class="e-button-text">Quero Começar</span>
-</span>
-</a>
-</div>
-</div>
-</div>
-</div>
-</div>
+/* números */
+.numeros{background:linear-gradient(var(--escuro) 90px,var(--claro) 90px);color:var(--tinta)}
+.numeros>div{background:var(--claro);border-radius:var(--raio) var(--raio) 0 0;padding:clamp(120px,19vh,240px) 0 clamp(110px,17vh,210px);overflow:clip}
+.numeros h2,.numeros p,.numeros dl{margin-left:var(--lado);margin-right:var(--lado)}
+.fita{white-space:nowrap;font-weight:700;font-size:clamp(64px,11.5vw,220px);letter-spacing:-.05em;line-height:1.04;color:transparent;-webkit-text-stroke:1.5px #8d74e6;will-change:transform;width:max-content}
+.fitas{margin:clamp(50px,9vh,120px) 0 clamp(36px,6vh,80px);user-select:none}
+.fita span{margin-right:.32em}.fita .c{color:#6a3df0;-webkit-text-stroke:0}
+.numeros p{font-size:clamp(20px,2.1vw,36px);line-height:1.32;font-weight:500;letter-spacing:-.02em;color:#4a3b85;max-width:28ch}
+dl{margin-top:clamp(70px,12vh,150px)}
+dl div{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:end;gap:20px 40px;border-top:1px solid #d3c9f5;padding:clamp(20px,3.4vh,44px) 0 clamp(26px,4.2vh,56px)}
+dt{order:2;font-size:clamp(18px,1.7vw,29px);line-height:1.3;font-weight:500;color:#5b4d92;padding-bottom:.9em}
+dd{font-weight:700;font-size:clamp(66px,12.6vw,240px);line-height:.86;letter-spacing:-.065em;white-space:nowrap;font-variant-numeric:tabular-nums}
+dd small{font-size:.42em;letter-spacing:-.045em;margin-left:.34em}
 
-<!-- ===== Menu (celular e tablet) ===== -->
-<div class="el el-683128d menux e-hidden-widescreen e-hidden-desktop e-hidden-laptop e-flex e-con-boxed e-con e-parent">
-<div class="e-con-inner">
-<div class="el el-1ea18d8 e-con-full e-flex e-con e-child">
-<div class="el el-d827e90 wd-initial w w-image">
-<div class="box">
-<img width="12137" height="6966" src="/assets/img/logo-black.svg" alt="Agência Get" decoding="async">															</div>
-</div>
-<div class="el el-e831c04 e-align-justify button w w-button">
-<div class="box">
-<div class="e-button-wrapper">
-<a class="e-button e-button-link e-size-sm" href="#cta">
-<span class="e-button-content-wrapper">
-<span class="e-button-text">Quero Começar</span>
-</span>
-</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
+/* lançamento e perpétuo */
+.modelos{background:linear-gradient(var(--claro) 90px,var(--escuro) 90px)}
+.modelos .corpo{background:var(--escuro);border-radius:var(--raio) var(--raio) 0 0;height:480vh}
+#serra{position:absolute;inset:0;width:100%;height:100%}
+.fase{position:absolute;left:var(--lado);right:var(--lado);top:clamp(104px,15vh,170px);opacity:0;will-change:opacity,transform}
+.fase h2{font-size:clamp(42px,6.3vw,120px)}
+.fase p{margin-top:1em;font-size:clamp(17px,1.55vw,27px);line-height:1.4;color:#c5b9f5;max-width:70ch;text-wrap:balance}.q{display:none}
+.fase strong{color:#fff;font-weight:600}
+.fase canvas{display:none}.valores{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-<!-- ===== Topo ===== -->
-<div class="el el-995dbad e-flex e-con-boxed e-con e-parent" id="home">
-<div class="e-con-inner">
-<div class="el el-f5b0399 e-con-full e-flex e-con e-child">
-<div class="el el-b1ad3fb e-con-full e-flex e-con e-child">
-<div class="el el-e288c14 e-transform w w-image" data-mouse="1">
-<div class="box">
-<img loading="lazy" width="2560" height="1447" src="/assets/img/para01-1.webp" alt="" srcset="/assets/img/para01-1-800.webp 800w, /assets/img/para01-1.webp 2200w" sizes="(max-width:2560px) 100vw, 2560px" decoding="async">															</div>
-</div>
-<div class="el el-acc7f7f e-transform w w-image" data-mouse="-1">
-<div class="box">
-<img loading="lazy" width="2198" height="1244" src="/assets/img/para02-1.webp" alt="" srcset="/assets/img/para02-1-800.webp 800w, /assets/img/para02-1.webp 2000w" sizes="(max-width:2198px) 100vw, 2198px" decoding="async">															</div>
-</div>
-</div>
-<div class="el el-d37a053 e-con-full e-flex e-con e-child">
-<div class="el el-5a12724 wd-auto wd-mobile-initial w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Criando novas realidades através da educação</p>				</div>
-</div>
-<div class="el el-c177629 wd-initial wd-laptop-initial w w-heading">
-<div class="box">
-<h1 class="titulo e-size-default">Com a Get você constrói um negócio sólido, lucrativo e exponencial.
-</h1>				</div>
-</div>
-<div class="el el-3f55094 wd-initial wd-mobile-initial wd-laptop-initial w w-heading">
-<div class="box">
-<p class="titulo e-size-default">É especialista e quer transformar o seu conhecimento em um negócio exponencial?
-</p>				</div>
-</div>
-<div class="el el-8310e02 e-align-justify e-mobile-align-justify wd-initial w w-button">
-<div class="box">
-<div class="e-button-wrapper">
-<a class="e-button e-button-link e-size-sm" href="#cta">
-<span class="e-button-content-wrapper">
-<span class="e-button-icon">
-<svg aria-hidden="true" class="e-font-icon-svg e-fas-arrow-right" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M190.5 66.9l22.2-22.2c9.4-9.4 24.6-9.4 33.9 0L441 239c9.4 9.4 9.4 24.6 0 33.9L246.6 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.2-22.2c-9.5-9.5-9.3-25 .4-34.3L311.4 296H24c-13.3 0-24-10.7-24-24v-32c0-13.3 10.7-24 24-24h287.4L190.9 101.2c-9.8-9.3-10-24.8-.4-34.3z"></path></svg>			</span>
-<span class="e-button-text">Quero ser um especialista</span>
-</span>
-</a>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-bf93fb2 w w-html">
-<div class="box">
-<div class="container-linhas">
-<div class="linhas1"></div>
-<div class="linhas2"></div>
-<div class="linhas3"></div>
-<div class="linhas4"></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
+/* logo em 3D */
+.giro{height:520vh}
+.giro ol{list-style:none;padding:0;position:absolute;left:0;right:0;bottom:clamp(44px,8vh,92px)}
+.giro li{position:absolute;left:0;right:0;bottom:0;text-align:center;padding:0 var(--lado);opacity:0;will-change:opacity,transform}
+.giro h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.giro li p{font-size:clamp(19px,1.8vw,31px);line-height:1.35;font-weight:500;letter-spacing:-.015em;color:#e6e0ff;text-wrap:balance}
 
-<!-- ===== Números e ferramentas ===== -->
-<div class="el el-ee3d28a e-flex e-con-boxed e-con e-parent">
-<div class="e-con-inner">
-<div class="el el-d68521f wd-mobile-auto wd-auto w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Experiência comprovada</p>				</div>
-</div>
-<div class="el el-fd4d134 e-con-full e-flex e-con e-child">
-<div class="el el-65a6219 wd-mobile-initial wd-initial w w-counter">
-<div class="box">
-<div class="e-counter">
-<div class="e-counter-title">Pessoas validaram nossas estratégias de vendas</div>			<div class="e-counter-number-wrapper">
-<span class="e-counter-number-prefix">+</span>
-<span class="e-counter-number" data-count="3000" data-dur="5000">3.000</span>
-<span class="e-counter-number-suffix"></span>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-cc187ee wd-mobile-initial w w-counter">
-<div class="box">
-<div class="e-counter">
-<div class="e-counter-title">Anos de experiência no mercado digital</div>			<div class="e-counter-number-wrapper">
-<span class="e-counter-number-prefix">+</span>
-<span class="e-counter-number" data-count="3" data-dur="1000">3</span>
-<span class="e-counter-number-suffix">A</span>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-f4486b0 w w-counter">
-<div class="box">
-<div class="e-counter">
-<div class="e-counter-title">Em vendas para nossos parceiros</div>			<div class="e-counter-number-wrapper">
-<span class="e-counter-number-prefix">+</span>
-<span class="e-counter-number" data-count="4" data-dur="1000">4</span>
-<span class="e-counter-number-suffix">M</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-6e3233b e-con-full e-flex e-con e-child">
-<div class="el el-45dc934 w-divider--view-line_icon wd-initial e-view-default w-divider--element-align-center w w-divider">
-<div class="box">
-<div class="e-divider">
-<span class="e-divider-separator">
-<div class="e-icon e-divider__element">
-<svg aria-hidden="true" class="e-font-icon-svg e-fas-circle" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"></path></svg></div>
-</span>
-</div>
-</div>
-</div>
-<div class="el el-31ae02b wd-initial w w-image">
-<div class="box">
-<img loading="lazy" width="676" height="676" src="/assets/img/lp1.webp" alt="Agência Get" decoding="async">															</div>
-</div>
-<div class="el el-5b0f6f6 w-divider--view-line_icon wd-initial e-view-default w-divider--element-align-center w w-divider">
-<div class="box">
-<div class="e-divider">
-<span class="e-divider-separator">
-<div class="e-icon e-divider__element">
-<svg aria-hidden="true" class="e-font-icon-svg e-fas-circle" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"></path></svg></div>
-</span>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-e50a73f wd-mobile-auto wd-auto w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Atuando com as melhores ferramentas</p>				</div>
-</div>
-<div class="el el-09dc0a3 e-con-full e-flex e-con e-child">
-<div class="el el-819ae2b w w-image-carousel">
-<div class="box">
-<div class="e-image-carousel-wrapper swiper" dir="ltr" data-carousel="marquee">
-<div class="e-image-carousel swiper-wrapper" aria-live="off">
-<div class="swiper-slide"><figure class="swiper-slide-inner"><img src="/assets/img/ca1-2.svg" alt="ca1-cropped (2)" width="5256" height="2531" loading="lazy" decoding="async"></figure></div><div class="swiper-slide"><figure class="swiper-slide-inner"><img src="/assets/img/ca2-1.svg" alt="ca2-cropped (1)" width="5255" height="2530" loading="lazy" decoding="async"></figure></div><div class="swiper-slide"><figure class="swiper-slide-inner"><img src="/assets/img/ca3-1.svg" alt="ca3-cropped (1)" width="5255" height="2530" loading="lazy" decoding="async"></figure></div><div class="swiper-slide"><figure class="swiper-slide-inner"><img src="/assets/img/ca4-1.svg" alt="ca4-cropped (1)" width="5255" height="2530" loading="lazy" decoding="async"></figure></div><div class="swiper-slide"><figure class="swiper-slide-inner"><img src="/assets/img/ca5.svg" alt="ca5-cropped" width="5255" height="2530" loading="lazy" decoding="async"></figure></div>			</div>
-</div>
-</div>
-</div>
-<div class="el el-6672a30 w w-image-carousel">
-<div class="box">
-<div class="e-image-carousel-wrapper swiper" dir="rtl" data-carousel="marquee">
-<div class="e-image-carousel swiper-wrapper" aria-live="off">
-<div class="swiper-slide"><figure class="swiper-slide-inner"><img src="/assets/img/ca11.svg" alt="ca11-cropped" width="5255" height="2530" loading="lazy" decoding="async"></figure></div><div class="swiper-slide"><figure class="swiper-slide-inner"><img src="/assets/img/ca10.svg" alt="ca10-cropped" width="5255" height="2530" loading="lazy" decoding="async"></figure></div><div class="swiper-slide"><figure class="swiper-slide-inner"><img src="/assets/img/ca9.svg" alt="ca9-cropped" width="5255" height="2530" loading="lazy" decoding="async"></figure></div><div class="swiper-slide"><figure class="swiper-slide-inner"><img src="/assets/img/ca8.svg" alt="ca8-cropped" width="5255" height="2530" loading="lazy" decoding="async"></figure></div><div class="swiper-slide"><figure class="swiper-slide-inner"><img src="/assets/img/ca7.svg" alt="ca7-cropped" width="5255" height="2530" loading="lazy" decoding="async"></figure></div><div class="swiper-slide"><figure class="swiper-slide-inner"><img src="/assets/img/ca6.svg" alt="ca6-cropped" width="5255" height="2530" loading="lazy" decoding="async"></figure></div>			</div>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-599ae16 wd-mobile-initial wd-auto w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Estamos prontos para dar um GET no seu negócio</p>				</div>
-</div>
-</div>
-</div>
+/* equipe */
+.equipe{background:var(--claro);color:var(--tinta);border-radius:var(--raio);padding:clamp(120px,18vh,220px) var(--lado) clamp(80px,12vh,150px);min-height:100vh}
+.equipe .topo{display:flex;justify-content:space-between;align-items:end;gap:30px 60px;flex-wrap:wrap}
+.equipe .topo p{font-size:clamp(18px,1.6vw,27px);line-height:1.38;font-weight:500;color:#5b4d92;max-width:24ch;padding-bottom:.5em}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,34px);margin-top:clamp(50px,8vh,100px)}
+.duo img{display:block;width:100%;height:auto;aspect-ratio:.955;object-fit:cover;border-radius:calc(var(--raio)*.62)}
+figcaption{padding:clamp(18px,1.6vw,28px) 4px 0}
+figcaption h3{font-size:clamp(28px,2.9vw,54px)}figcaption p{margin-top:.5em;font-size:clamp(16px,1.3vw,22px);line-height:1.36;color:#5b4d92}
 
-<!-- ===== Citação Steve Jobs ===== -->
-<div class="el el-e000cd4 e-flex e-con-boxed e-con e-parent">
-<div class="e-con-inner">
-<div class="el el-020c6cf e-con-full e-flex e-con e-child">
-<div class="el el-04fe25f e-con-full e-flex e-con e-child">
-<div class="el el-2f16f8e e-con-full e-flex e-con e-child" id="container">
-<div class="el el-ac9817b w w-image">
-<div class="box">
-<img loading="lazy" width="1438" height="1450" src="/assets/img/steve.webp" alt="Steve Jobs" decoding="async">															</div>
-</div>
-</div>
-<div class="el el-db63331 w w-image">
-<div class="box">
-<img loading="lazy" width="1438" height="1450" src="/assets/img/steve.webp" alt="Steve Jobs" decoding="async">															</div>
-</div>
-</div>
-<div class="el el-9bf1427 e-con-full e-flex e-con e-child">
-<div class="el el-c5d7530 wd-mobile-inherit textodelay wd-initial w w-heading">
-<div class="box">
-<p class="titulo e-size-default">“Concentre-se naquilo que você é bom, delegue todo o resto.”
-</p>				</div>
-</div>
-<div class="el el-1e220a1 wd-auto wd-mobile-auto wd-laptop-initial scroll-top2 w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Steve Jobs</p>				</div>
-</div>
-</div>
-</div>
-</div>
-</div>
+/* convite */
+.final{height:210vh}
+.final .preso{display:block}
+.convite{position:absolute;left:var(--lado);top:24vh;will-change:opacity,transform}
+.convite h2{font-size:clamp(50px,7.6vw,146px)}
+.convite .bt{margin-top:clamp(28px,4.6vh,54px);font-size:clamp(17px,1.25vw,21px);padding:1.05em 1.8em}
+footer{position:absolute;left:0;right:0;bottom:0;padding:90px var(--lado) 26px;background:linear-gradient(transparent,#150a45d9);display:flex;flex-wrap:wrap;gap:8px 34px;font-size:14px;line-height:1.5;color:#e9e4ff;text-shadow:0 1px 12px #1b0f4a}
+footer a{color:inherit;text-underline-offset:3px}footer span:first-child{margin-right:auto}
 
-<!-- ===== Áreas em que atuamos ===== -->
-<div class="el el-df2146a e-flex e-con-boxed e-con e-parent">
-<div class="e-con-inner">
-<div class="el el-9e739b7 e-con-full e-flex e-con e-child">
-<div class="el el-3659bf9 e-con-full e-flex e-con e-child">
-<div class="el el-8cb9cd8 wd-mobile-inherit texto3d wd-initial w w-heading">
-<div class="box">
-<h2 class="titulo e-size-default">E é por isso que vamos cuidar de todas as partes relacionadas as vendas</h2>				</div>
-</div>
-<div class="el el-2c859c5 wd-initial wd-mobile-inherit wd-laptop-initial scroll-top2 w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Atuamos em todas as áreas abaixo. Deixando você com aquilo que faz de melhor, criar conteúdos transformadores!
-O resto, é com a gente!
-Somos bons nos bastidores, o palco é todo seu.
-</p>				</div>
-</div>
-<div class="el el-3e1d2d3 w w-image">
-<div class="box">
-<img loading="lazy" width="22012" height="5871" src="/assets/img/squad-1.svg" alt="" decoding="async">															</div>
-</div>
-</div>
-<div class="el el-2ef0b5b e-con-full scroll-top2 e-flex e-con e-child">
-<div class="el el-b32a5c2 e-con-full e-flex e-con e-child">
-<div class="el el-63e677f cardhx e-con-full e-flex e-con e-child">
-<div class="el el-bebfc0d w w-html">
-<div class="box">
-<div class="dot1"></div>
-<div class="dot2"></div>
-<div class="dot3"></div>
-<div class="dot4"></div>
-</div>
-</div>
-<div class="el el-90db1a9 e-flex e-con-boxed e-con e-child">
-<div class="e-con-inner">
-<div class="el el-3b7c3a2 e-con-full line e-flex e-con e-child">
-<div class="el el-14bb1d7 e-con-full e-flex e-con e-child">
-<div class="el el-427a60d w w-html">
-<div class="box">
-<div class="dot1xy"></div>
-<div class="dot2xy"></div>
-<div class="dot3xy"></div>
-<div class="dot4xy"></div>
-</div>
-</div>
-<div class="el el-a2eb57e e-con-full trop e-flex e-con e-child">
-<div class="el el-fb07683 e-con-full e-flex e-con e-child">
-<div class="el el-8bdb55a wd-initial w w-image">
-<div class="box">
-<img loading="lazy" width="5054" height="5054" src="/assets/img/ico1-3.svg" alt="" decoding="async">															</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-d87e315 w w-image-box">
-<div class="box">
-<div class="e-image-box-wrapper"><div class="e-image-box-content"><h3 class="e-image-box-title">Estratégia</h3><p class="e-image-box-description">Desenvolvemos estratégias personalizadas para cada cliente, analisando o mercado, o público-alvo e os objetivos específicos para criar planos de ação eficazes que maximizem os resultados.</p></div></div>				</div>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-397294d cardhx e-con-full e-flex e-con e-child">
-<div class="el el-ededff1 w w-html">
-<div class="box">
-<div class="dot1"></div>
-<div class="dot2"></div>
-<div class="dot3"></div>
-<div class="dot4"></div>
-</div>
-</div>
-<div class="el el-9570008 e-flex e-con-boxed e-con e-child">
-<div class="e-con-inner">
-<div class="el el-afa467a e-con-full line e-flex e-con e-child">
-<div class="el el-485c88e e-con-full e-flex e-con e-child">
-<div class="el el-f196b22 w w-html">
-<div class="box">
-<div class="dot1xy"></div>
-<div class="dot2xy"></div>
-<div class="dot3xy"></div>
-<div class="dot4xy"></div>
-</div>
-</div>
-<div class="el el-806e287 e-con-full trop e-flex e-con e-child">
-<div class="el el-b9f8679 e-con-full e-flex e-con e-child">
-<div class="el el-b84e950 wd-initial w w-image">
-<div class="box">
-<img loading="lazy" width="5152" height="4924" src="/assets/img/ico2-3.svg" alt="" decoding="async">															</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-328afa6 w w-image-box">
-<div class="box">
-<div class="e-image-box-wrapper"><div class="e-image-box-content"><h3 class="e-image-box-title">Copywriting</h3><p class="e-image-box-description">Nossos especialistas em copywriting criam conteúdos persuasivos que capturam a atenção e convertem leads em clientes, utilizando técnicas avançadas de escrita para impulsionar as vendas.
-</p></div></div>				</div>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-c91133d cardhx e-con-full e-flex e-con e-child">
-<div class="el el-45d0aa6 w w-html">
-<div class="box">
-<div class="dot1"></div>
-<div class="dot2"></div>
-<div class="dot3"></div>
-<div class="dot4"></div>
-</div>
-</div>
-<div class="el el-2415215 e-flex e-con-boxed e-con e-child">
-<div class="e-con-inner">
-<div class="el el-d8429f7 e-con-full line e-flex e-con e-child">
-<div class="el el-e2a0863 e-con-full e-flex e-con e-child">
-<div class="el el-e439f7b w w-html">
-<div class="box">
-<div class="dot1xy"></div>
-<div class="dot2xy"></div>
-<div class="dot3xy"></div>
-<div class="dot4xy"></div>
-</div>
-</div>
-<div class="el el-665ac4c e-con-full trop e-flex e-con e-child">
-<div class="el el-a0dcba4 e-con-full e-flex e-con e-child">
-<div class="el el-7f910f7 wd-initial w w-image">
-<div class="box">
-<img loading="lazy" width="4903" height="5114" src="/assets/img/ico3-2.svg" alt="" decoding="async">															</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-e212827 w w-image-box">
-<div class="box">
-<div class="e-image-box-wrapper"><div class="e-image-box-content"><h3 class="e-image-box-title">Gestão de Tráfego</h3><p class="e-image-box-description">Administramos e otimizamos suas campanhas de tráfego pago e orgânico, assegurando a máxima visibilidade e eficiência em plataformas como Google Ads, Facebook Ads, e mais.
-</p></div></div>				</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-df6ea5c e-con-full e-flex e-con e-child">
-<div class="el el-9f81d71 cardhx e-con-full e-flex e-con e-child">
-<div class="el el-3a67faf w w-html">
-<div class="box">
-<div class="dot1"></div>
-<div class="dot2"></div>
-<div class="dot3"></div>
-<div class="dot4"></div>
-</div>
-</div>
-<div class="el el-a6832e0 e-flex e-con-boxed e-con e-child">
-<div class="e-con-inner">
-<div class="el el-994e2c0 e-con-full line e-flex e-con e-child">
-<div class="el el-6835cca e-con-full e-flex e-con e-child">
-<div class="el el-b669c68 w w-html">
-<div class="box">
-<div class="dot1xy"></div>
-<div class="dot2xy"></div>
-<div class="dot3xy"></div>
-<div class="dot4xy"></div>
-</div>
-</div>
-<div class="el el-9fc61a8 e-con-full trop e-flex e-con e-child">
-<div class="el el-c9ad15c e-con-full e-flex e-con e-child">
-<div class="el el-ff2fb55 wd-initial w w-image">
-<div class="box">
-<img loading="lazy" width="5658" height="4515" src="/assets/img/ico4-2.svg" alt="" decoding="async">															</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-0357ba6 w w-image-box">
-<div class="box">
-<div class="e-image-box-wrapper"><div class="e-image-box-content"><h3 class="e-image-box-title">Audiovisual</h3><p class="e-image-box-description">Produzimos materiais audiovisuais de alta qualidade, incluindo vídeos, imagens, páginas e sites que engajam o público, melhoram a percepção da marca e apoiam as estratégias de marketing digital.
-</p></div></div>				</div>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-291497a cardhx e-con-full e-flex e-con e-child">
-<div class="el el-e4bbb79 w w-html">
-<div class="box">
-<div class="dot1"></div>
-<div class="dot2"></div>
-<div class="dot3"></div>
-<div class="dot4"></div>
-</div>
-</div>
-<div class="el el-002eaf9 e-flex e-con-boxed e-con e-child">
-<div class="e-con-inner">
-<div class="el el-a875ca9 e-con-full line e-flex e-con e-child">
-<div class="el el-e01d009 e-con-full e-flex e-con e-child">
-<div class="el el-44719e1 w w-html">
-<div class="box">
-<div class="dot1xy"></div>
-<div class="dot2xy"></div>
-<div class="dot3xy"></div>
-<div class="dot4xy"></div>
-</div>
-</div>
-<div class="el el-2ef9951 e-con-full trop e-flex e-con e-child">
-<div class="el el-9e5435e e-con-full e-flex e-con e-child">
-<div class="el el-1f41cf5 wd-initial w w-image">
-<div class="box">
-<img loading="lazy" width="1567" height="1389" src="/assets/img/ico5-1.svg" alt="" decoding="async">															</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-386d317 w w-image-box">
-<div class="box">
-<div class="e-image-box-wrapper"><div class="e-image-box-content"><h3 class="e-image-box-title">Gestão de E-mail Marketing</h3><p class="e-image-box-description">Implementamos campanhas de e-mail marketing segmentadas e personalizadas, fortalecendo o relacionamento com o cliente e incentivando repetidas conversões ao longo do tempo.
-</p></div></div>				</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-e3c74cb e-con-full e-flex e-con e-child">
-<div class="el el-24027b9 cardhx e-con-full e-flex e-con e-child">
-<div class="el el-f879cc7 w w-html">
-<div class="box">
-<div class="dot1"></div>
-<div class="dot2"></div>
-<div class="dot3"></div>
-<div class="dot4"></div>
-</div>
-</div>
-<div class="el el-5dca6d0 e-flex e-con-boxed e-con e-child">
-<div class="e-con-inner">
-<div class="el el-d78b3ee e-con-full line e-flex e-con e-child">
-<div class="el el-8d0ef40 e-con-full e-flex e-con e-child">
-<div class="el el-6105f47 w w-html">
-<div class="box">
-<div class="dot1xy"></div>
-<div class="dot2xy"></div>
-<div class="dot3xy"></div>
-<div class="dot4xy"></div>
-</div>
-</div>
-<div class="el el-95a160f e-con-full trop e-flex e-con e-child">
-<div class="el el-5ee6bb5 e-con-full e-flex e-con e-child">
-<div class="el el-996feea wd-initial w w-image">
-<div class="box">
-<img loading="lazy" width="7055" height="6347" src="/assets/img/ico6.svg" alt="" decoding="async">															</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-ee4dca5 w w-image-box">
-<div class="box">
-<div class="e-image-box-wrapper"><div class="e-image-box-content"><h3 class="e-image-box-title">Infraestrutura</h3><p class="e-image-box-description">Oferecemos suporte técnico para toda a infraestrutura necessária para suas operações de marketing digital, garantindo que tecnologia e plataformas funcionem sem interrupções.
-</p></div></div>				</div>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-23140c1 cardhx e-con-full e-flex e-con e-child">
-<div class="el el-627875a w w-html">
-<div class="box">
-<div class="dot1"></div>
-<div class="dot2"></div>
-<div class="dot3"></div>
-<div class="dot4"></div>
-</div>
-</div>
-<div class="el el-4f922e1 e-flex e-con-boxed e-con e-child">
-<div class="e-con-inner">
-<div class="el el-ed5b638 e-con-full line e-flex e-con e-child">
-<div class="el el-7b2119b e-con-full e-flex e-con e-child">
-<div class="el el-7db2bdd w w-html">
-<div class="box">
-<div class="dot1xy"></div>
-<div class="dot2xy"></div>
-<div class="dot3xy"></div>
-<div class="dot4xy"></div>
-</div>
-</div>
-<div class="el el-c663f58 e-con-full trop e-flex e-con e-child">
-<div class="el el-f2f8969 e-con-full e-flex e-con e-child">
-<div class="el el-6dd722b wd-initial w w-image">
-<div class="box">
-<img loading="lazy" width="1173" height="1234" src="/assets/img/ico7.svg" alt="" decoding="async">															</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-8cdeec2 w w-image-box">
-<div class="box">
-<div class="e-image-box-wrapper"><div class="e-image-box-content"><h3 class="e-image-box-title">Suporte e Atendimento ao Cliente</h3><p class="e-image-box-description">Nossa equipe está pronta para resolver dúvidas e oferecer assistência rápida e eficiente, garantindo a satisfação dos clientes e mantendo altos padrões de serviço.
-</p></div></div>				</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
+.sobe{will-change:opacity,transform;opacity:0;transform:translate3d(0,46px,0);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}.sobe.on{opacity:1;transform:none}
+@media(min-width:901px){.fase p{max-width:none;font-size:clamp(14.5px,1.48vw,30px);text-wrap:balance}}
+/* telas de toque e celulares: as demonstrações entram no fluxo normal da página, sem prender a rolagem */
+@media (max-width:900px),(hover:none) and (pointer:coarse){
+.trilho{height:auto;padding:0 5vw;}.trilho .preso{position:static;height:auto;overflow:visible;display:grid;grid-template-columns:1fr 1fr;gap:14px}.regua{display:none}
+.area{position:relative;inset:auto;opacity:1;visibility:visible;transition:none;background:#120b36;border-radius:28px;padding:28px 22px 18px;display:flex;flex-direction:column;justify-content:space-between}
+.diz{position:static;transform:none;width:auto}.area h3{font-size:clamp(38px,5.4vw,56px)}.area h3,.area p{transform:none}.area p{margin-top:.8em;font-size:18px}
+.area canvas{position:static;transform:none;width:calc(100% + 28px);margin:26px -14px 0}
+.modelos .corpo{height:auto;padding:clamp(90px,14vh,150px) 5vw 5vw}.modelos .preso{position:static;height:auto;overflow:visible;display:grid;gap:14px}#serra{display:none}
+.fase{position:relative;left:auto;right:auto;top:auto;opacity:1;background:#120b36;border-radius:28px;overflow:hidden;padding:30px 22px 0}.fase h2{font-size:clamp(40px,7vw,64px)}.fase p{font-size:18px}
+.fase canvas{display:block;width:calc(100% + 44px);margin:18px -22px 0;height:clamp(300px,52vw,460px)}
+}
+@media(max-width:700px){
+nav{padding:20px 5vw}nav .bt{font-size:14px;padding:12px 19px}.txt{top:14vh;max-width:86vw}
+.promessa{height:150vh}.promessa h2{font-size:17.2vw}
+.trilho .preso{grid-template-columns:1fr}.area h3{font-size:12.4vw}
+.fecho ul{grid-template-columns:1fr 1fr;gap:10px}.fecho li{padding:18px 16px;font-size:16.5px;gap:22px}
+dl div{grid-template-columns:1fr;gap:12px}dt{padding:0}dd{font-size:21vw}
+.q{display:inline}.fase h2{font-size:11.2vw}.fase canvas{height:88vw}
+.duo{grid-template-columns:1fr;gap:44px}.convite{top:15vh;right:var(--lado)}.convite h2{font-size:12.6vw}
+footer{gap:2px 18px;font-size:13px;padding-bottom:20px}footer span:first-child{margin-right:0}
+}
+/* celular deitado: pouca altura */
+@media(max-height:480px){
+nav{padding:12px 5vw}nav img{width:62px;height:auto}nav .bt{font-size:12.5px;padding:9px 15px}
+.txt{top:27vh}.txt h2,.convite h2{font-size:clamp(28px,13vh,52px)}.txt p{font-size:15px}.dica{bottom:12px}
+.convite{top:25vh}footer{font-size:12px;padding-bottom:12px;padding-top:40px}
+}
+#carga{position:fixed;inset:0;z-index:99;overflow:hidden}#carga canvas{position:absolute;inset:0;width:100%;height:100%}#carga .tinta{position:absolute;inset:0;background:rgba(30,14,92,.8)}#carga .falta{position:absolute;left:0;right:0;background:#ddd6f3;will-change:transform}
+</style><noscript><style>#carga{display:none}.sobe,.promessa b,.promessa p{opacity:1!important;transform:none!important}</style></noscript></head><body>
+<div id="carga" role="status" aria-label="Carregando"><i class="tinta"></i><i class="falta"></i><canvas></canvas></div>
+<script>
+/* carregamento: tela branca com a logo vazada; o fundo da página aparece só por dentro dela.
+   O enchimento é uma animação de CSS (roda fora do processamento da página, por isso não trava);
+   no fim, a câmera atravessa o cume da logo. */
+(() => {
+const caixa = document.getElementById('carga'), c = caixa.querySelector('canvas'), falta = caixa.querySelector('.falta'), tinta = caixa.querySelector('.tinta'), x = c.getContext('2d'), L = ["M1198 97L1198 6C1195 -3 1205 1 1189 0C1181 17 1186 164 1186 197L902 399C888 409 875 418 861 428L812 386C805 379 803 375 795 370C784 373 755 397 745 406C670 467 576 535 498 598L6 983C17 980 43 963 56 957C73 947 87 939 104 929C213 863 338 797 446 732L739 563C756 554 774 544 789 534C789 556 793 582 796 605C801 641 792 644 828 622C862 602 895 582 929 562L1177 413C1206 395 1202 397 1232 413C1266 430 1302 450 1339 465C1358 473 1375 483 1392 491C1410 500 1429 510 1447 519L1769 675C1946 764 2130 849 2305 937C2323 946 2339 954 2358 964C2376 972 2395 984 2415 989C2408 980 2279 898 2258 885C2244 875 2233 869 2219 860L2138 807C2125 798 2112 790 2098 781L1938 676C1822 599 1697 521 1580 443L1219 209C1197 195 1198 199 1198 164C1198 142 1198 119 1198 97ZM2415 992C2418 995 2426 987 2418 990C2418 990 2409 987 2415 992ZM2421 995C2424 998 2432 990 2424 993C2424 993 2415 990 2421 995ZM3 983L4 984C4 984 4 984 4 984C4 984 3 982 3 983ZM0 986L1 987C1 987 0 986 0 986Z","M422 1174C422 1264 473 1336 552 1371C633 1407 722 1398 798 1353C864 1314 892 1249 892 1171C892 1164 890 1162 883 1162L661 1162C645 1162 652 1194 652 1238C652 1252 677 1247 704 1247C725 1247 746 1247 767 1247C726 1325 532 1318 526 1182C523 1088 641 1031 726 1079C741 1087 766 1105 770 1122C787 1118 804 1108 819 1102C832 1096 857 1086 864 1077C858 1054 810 1015 790 1003C707 953 603 955 521 1006C499 1019 481 1038 465 1056C441 1085 422 1133 422 1174Z","M952 1386L1310 1386L1310 1313C1310 1306 1308 1304 1301 1304L1056 1304C1056 1260 1049 1225 1065 1225L1262 1225L1262 1141L1065 1141C1058 1141 1056 1138 1056 1131L1056 1053L1280 1053C1287 1053 1289 1050 1289 1043L1289 971L952 971L952 1386Z","M1371 983C1371 1026 1365 1056 1380 1056L1517 1056L1517 1386L1623 1386L1623 1056L1756 1056C1772 1056 1765 1026 1765 983C1765 976 1763 974 1756 974L1380 974C1373 974 1371 976 1371 983Z","M1201 97C1223 97 1241 94 1252 101C1258 105 1246 101 1259 107C1263 109 1263 109 1269 107C1274 107 1286 102 1289 100C1288 106 1281 114 1312 112C1320 111 1316 109 1328 113C1340 117 1328 117 1344 118C1337 105 1335 112 1330 93C1325 74 1327 79 1313 70C1316 64 1318 59 1319 52C1300 25 1311 27 1284 27C1266 26 1282 28 1270 23C1250 15 1249 22 1232 18C1218 15 1234 14 1202 6L1201 97Z","M1969 1016L1980 1167L2023 974L1811 974C1822 984 1909 1001 1927 1006C1942 1009 1954 1015 1969 1016Z","M1204 861L1225 861L1225 755C1236 762 1240 772 1250 782L1310 849C1320 863 1318 861 1338 861L1338 722L1319 722L1319 828C1307 820 1304 813 1294 802L1234 734C1224 721 1231 722 1204 722L1204 861Z","M1674 746C1682 751 1705 799 1711 810L1641 810C1652 789 1663 768 1674 746ZM1596 861L1617 861C1619 852 1622 848 1626 840C1638 815 1630 822 1711 822C1721 822 1733 852 1735 861L1756 861C1753 847 1746 839 1739 827L1687 722L1665 722L1631 791C1622 809 1599 848 1596 861Z","M864 780C864 806 862 821 888 844C923 875 1007 861 1007 840L1007 789L989 789C989 823 998 849 949 849C904 849 867 805 889 767C905 739 948 724 980 743C997 752 990 757 1007 746C999 715 918 715 890 738C880 746 864 764 864 780Z","M773 746C781 751 804 799 810 810L740 810C751 789 762 768 773 746ZM695 861L716 861C718 852 730 822 740 822C818 822 813 815 824 838C828 847 832 852 834 861L855 861C852 849 789 735 786 722L764 722C762 730 752 747 747 756L695 861Z","M1053 861L1168 861 1168 849 1074 849 1074 798 1156 798 1156 786 1074 786 1074 734 1165 734 1165 722 1053 722Z","M1377 780C1377 806 1374 821 1401 844C1429 869 1501 869 1520 840C1495 823 1495 849 1462 849C1372 849 1378 734 1459 734C1465 734 1481 738 1486 740C1507 748 1499 760 1520 746C1496 711 1427 717 1402 738C1393 746 1377 764 1377 780Z","M1550 861L1571 861 1571 722 1550 722Z","M1071 713C1097 713 1094 709 1110 701C1125 710 1122 713 1147 713C1144 704 1146 709 1141 704C1140 703 1134 699 1132 697C1111 677 1097 686 1077 704C1073 708 1073 706 1071 713Z","M1198 97L1201 97 1202 6 1198 6Z"].map(d => new Path2D(d));
+const LW = 2427, LH = 1393, CX = 1194, CY = 306, RAIO = 96, DUR = 1500; // CX, CY: ponto mais largo da logo, logo abaixo do cume
+let W, H, d, k0, zmax, ok = false, abre = 0, ini = 0, mudou = 0, vel = 0;
+const lim = v => Math.min(1, Math.max(0, v)), sv = v => (v = lim(v), v * v * (3 - 2 * v)), seg = () => performance.now() / 1000;
+function mede() {
+  d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W * d; c.height = H * d; k0 = Math.min(400, Math.max(230, W * .22)) / LW; zmax = Math.hypot(W, H) * .62 / (RAIO * k0);
+  falta.style.top = H * .49 - LH / 2 * k0 - 1 + 'px'; falta.style.height = LH * k0 + 2 + 'px'; pinta(Carga.t);
+}
+function pinta(t) {
+  const e = Math.pow(t, 2.1) * (1.35 - .35 * t), z = Math.exp(Math.log(zmax) * lim(e)), k = k0 * z, px = W / 2 + (CX - LW / 2) * k0, m = sv(t * 1.1), py0 = H * .49 + (CY - LH / 2) * k0, py = py0 + (H / 2 - py0) * m;
+  x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'copy'; x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  x.globalCompositeOperation = 'destination-out'; x.setTransform(d * k, 0, 0, d * k, d * (px + (W / 2 - px) * m - CX * k), d * (py - CY * k)); for (const p of L) x.fill(p, 'evenodd');
+  const s = abre ? .80 * (1 - sv((t - .30) / .55)) : 0; // escurece o fundo para a logo ficar legível (antes de abrir, quem faz isso é a camada .tinta)
+  if (s > 0) { x.globalCompositeOperation = 'destination-over'; x.setTransform(d, 0, 0, d, 0, 0); x.fillStyle = `rgba(30,14,92,${s})`; x.fillRect(0, 0, W, H); }
+}
+// uma animação só, do começo ao fim: o progresso muda apenas o ritmo dela, sem reiniciar
+const sobe = falta.animate([{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(0,-100%,0)' }], { duration: 1000, fill: 'both' }); sobe.pause();
+const nivel = () => lim((sobe.currentTime || 0) / 1000);
+function ritmo(v) { if (nivel() > .97 || Math.abs(v / vel - 1) < .2) return; // cheia ou quase: mexer no ritmo aqui faria a animação recomeçar
+  vel = v; mudou = seg(); sobe.updatePlaybackRate(v); }
+function quadro(ms) {
+  if (!abre) { abre = ms; falta.remove(); tinta.remove(); }
+  const t = Carga.t = lim((ms - abre) / DUR); pinta(t);
+  if (t < 1) requestAnimationFrame(quadro); else { caixa.remove(); removeEventListener('resize', mede); }
+}
+window.Carga = { t: 0,
+  comeca() { if (ini) return; ini = seg(); ritmo(.6); sobe.play(); },
+  chegou(v) { // v: parte já baixada; estima quanto falta (com 0,8 s para preparar a cena) e acerta o ritmo
+    if (ok || !ini || (v < .995 && seg() - mudou < .35)) return;
+    ritmo(Math.min(.72, Math.max(.05, (.97 - nivel()) / (v < .995 ? (seg() - ini) / Math.max(v, .02) * (1 - v) + .8 : .8)))); },
+  pronta() { if (ok) return; Carga.comeca(); ok = true; ritmo(Math.min(1.25, Math.max(.72, (1 - nivel()) / .4)));
+    let foi = false; const abrir = () => { if (!foi) { foi = true; requestAnimationFrame(quadro); } }; sobe.finished.then(abrir, abrir); setTimeout(abrir, 2500); } };
+addEventListener('resize', mede); mede();
+setTimeout(Carga.pronta, 15000); // se algo falhar, a página abre mesmo assim
+})();
+</script>
+<div id="fundo"></div><canvas id="cena" aria-hidden="true"></canvas>
+<nav><a href="#inicio" aria-label="Agência GET, voltar ao início"><img src="/img/logo-branco.svg" alt="Agência GET" width="92" height="53"><img class="esc" src="/img/logo-escuro.svg" alt="" width="92" height="53"></a><a class="bt" href="https://wa.me/553899034066?text=Sou%20especialista%20e%20quero%20conhecer%20o%20trabalho%20da%20Ag%C3%AAncia%20GET." target="_blank" rel="noopener">Falar com a GET</a></nav>
+<main>
+<section class="hero" id="inicio" data-cena="0"><div class="palco"><h1>Agência GET</h1>
+<div class="txt t2"><h2>Todo projeto<br>tem um topo.</h2></div>
+<div class="txt t3"><h2>A gente leva<br>o seu até lá.</h2><p>Estratégia, lançamento e escala para especialistas.</p><a class="bt" href="https://wa.me/553899034066?text=Sou%20especialista%20e%20quero%20conhecer%20o%20trabalho%20da%20Ag%C3%AAncia%20GET." target="_blank" rel="noopener">Falar com a GET</a></div>
+<div class="dica">Role para subir</div></div></section>
 
-<!-- ===== Quem somos ===== -->
-<div class="el el-de5834a e-flex e-con-boxed e-con e-parent" id="cardsx">
-<div class="e-con-inner">
-<div class="el el-4d74431 e-con-full e-flex e-con e-child">
-<div class="el el-943a420 wd-mobile-inherit texto3d wd-initial w w-heading">
-<div class="box">
-<h2 class="titulo e-size-default">Somos a Get, uma agência que fica nos bastidores das vendas dos infoprodutos no digital.
-</h2>				</div>
-</div>
-<div class="el el-993fc08 wd-initial wd-mobile-inherit wd-laptop-initial scroll-top2 w w-heading">
-<div class="box">
-<p class="titulo e-size-default">
-Temos o papel de gerar transformação e criar novas realidades através da propagação do conhecimento!
-Cuidamos de todas as partes relacionadas aos bastidores, deixando o especialista focar naquilo que sabe fazer de melhor: criar conteúdo transformador!
-</p>				</div>
-</div>
-<div class="el el-cd77678 w w-image">
-<div class="box">
-<img loading="lazy" width="22012" height="5871" src="/assets/img/squad-1.svg" alt="" decoding="async">															</div>
-</div>
-</div>
-<div class="el el-1c05aa9 e-con-full e-flex e-con e-child">
-<div class="el el-7c7bbf5 e-con-full e-flex e-con e-child">
-<div class="el el-89cdd5d e-con-full cardx scroll-top2 e-flex e-con e-child">
-<div class="el el-f7badc0 e-con-full card-contentx e-flex e-con e-child">
-<div class="el el-d13de55 e-con-full e-flex e-con e-child">
-<div class="el el-32cbc22 e-con-full e-flex e-con e-child">
-<div class="el el-7625352 e-transform e-transform e-transform w w-image-carousel">
-<div class="box">
-<div class="e-image-carousel-wrapper swiper" dir="ltr" data-carousel="stack" data-delay="500" data-speed="3000" data-view="3">
-<div class="e-image-carousel swiper-wrapper" aria-live="off">
-<div class="swiper-slide"><figure class="swiper-slide-inner"><img src="/assets/img/c1-1.webp" alt="c1 (1)" width="1400" height="510" srcset="/assets/img/c1-1-800.webp 800w, /assets/img/c1-1.webp 1400w" sizes="(max-width:1400px) 100vw, 1400px" loading="lazy" decoding="async"></figure></div><div class="swiper-slide"><figure class="swiper-slide-inner"><img src="/assets/img/c2-1.webp" alt="c2 (1)" width="1400" height="510" srcset="/assets/img/c2-1-800.webp 800w, /assets/img/c2-1.webp 1400w" sizes="(max-width:1400px) 100vw, 1400px" loading="lazy" decoding="async"></figure></div><div class="swiper-slide"><figure class="swiper-slide-inner"><img src="/assets/img/c4-1.webp" alt="c4 (1)" width="1400" height="510" srcset="/assets/img/c4-1-800.webp 800w, /assets/img/c4-1.webp 1400w" sizes="(max-width:1400px) 100vw, 1400px" loading="lazy" decoding="async"></figure></div><div class="swiper-slide"><figure class="swiper-slide-inner"><img src="/assets/img/c3-1.webp" alt="c3 (1)" width="1400" height="510" srcset="/assets/img/c3-1-800.webp 800w, /assets/img/c3-1.webp 1400w" sizes="(max-width:1400px) 100vw, 1400px" loading="lazy" decoding="async"></figure></div>			</div>
-</div>
-</div>
-</div>
-<div class="el el-4ed9621 e-con-full e-flex e-con e-child">
-</div>
-<div class="el el-901ce75 wd-initial seta2b w w-image">
-<div class="box">
-<img loading="lazy" width="18960" height="3244" src="/assets/img/not2.svg" alt="" decoding="async">															</div>
-</div>
-<div class="el el-7ee26d4 wd-initial seta2bb w w-image">
-<div class="box">
-<img loading="lazy" width="18960" height="3244" src="/assets/img/not1.svg" alt="" decoding="async">															</div>
-</div>
-</div>
-<div class="el el-0b1487c e-con-full e-flex e-con e-child">
-<div class="el el-8a4b61f wd-mobile-inherit wd-auto w w-heading">
-<div class="box">
-<h3 class="titulo e-size-default">Estratégia personalizada
-</h3>				</div>
-</div>
-<div class="el el-6475efc wd-initial wd-mobile-inherit wd-laptop-initial w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Ao invés de replicar, pensamos. Criamos estratégias personalizadas de acordo com os seus objetivos e a fase do seu perfil.
-</p>				</div>
-</div>
-</div>
-</div>
-<div class="el el-9d8570e subabt2 e-align-center e-mobile-align-center w w-button">
-<div class="box">
-<div class="e-button-wrapper">
-<a class="e-button e-size-sm" role="button">
-<span class="e-button-content-wrapper">
-<span class="e-button-icon">
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xodm="http://www.corel.com/coreldraw/odm/2003" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd" viewBox="0 0 54.56 54.56"> <g id="Camada_x0020_1">  <metadata id="CorelCorpID_0Corel-Layer"></metadata>  <g id="_2362188556160">   <path class="fil0" d="M27.28 0c15.07,0 27.28,12.22 27.28,27.28 0,15.07 -12.22,27.28 -27.28,27.28 -15.07,0 -27.28,-12.22 -27.28,-27.28 0,-15.07 12.22,-27.28 27.28,-27.28zm0 2c13.96,0 25.28,11.32 25.28,25.28 0,13.96 -11.32,25.28 -25.28,25.28 -13.96,0 -25.28,-11.32 -25.28,-25.28 0,-13.96 11.32,-25.28 25.28,-25.28z"></path>   <g>    <path class="fil0" d="M27.28 11.63l0 0c1.44,0 2.61,1.18 2.61,2.61l0 26.09c0,1.44 -1.18,2.61 -2.61,2.61l-0 0c-1.44,0 -2.61,-1.18 -2.61,-2.61l0 -26.09c0,-1.44 1.18,-2.61 2.61,-2.61z"></path>    <path class="fil0" d="M11.63 27.28l0 -0c0,-1.44 1.18,-2.61 2.61,-2.61l26.09 0c1.44,0 2.61,1.18 2.61,2.61l0 0c0,1.44 -1.18,2.61 -2.61,2.61l-26.09 0c-1.44,0 -2.61,-1.18 -2.61,-2.61z"></path>   </g>  </g> </g></svg>			</span>
-<span class="e-button-text">Saiba Mais</span>
-</span>
-</a>
-</div>
-</div>
-</div>
-<div class="el el-1b3b71c suba2 e-con-full e-flex e-con e-child">
-<div class="el el-3754a96 wd-initial descri w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Na GET, não apenas replicamos fórmulas prontas – pensamos além. Desenvolvemos estratégias personalizadas que alinham-se com os seus objetivos e o estágio atual do seu perfil. Somos a agência que atua nos bastidores das vendas de infoprodutos no ambiente digital, utilizando nossa expertise para potencializar seus resultados. Nossa abordagem única garante que cada ação esteja estrategicamente planejada para maximizar o impacto e impulsionar o crescimento do seu negócio. Na GET, sua evolução é nossa prioridade.</p>				</div>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-0af8e5a e-con-full cardx scroll-top2 e-flex e-con e-child">
-<div class="el el-2abccf9 e-con-full card-contentx e-flex e-con e-child">
-<div class="el el-b7869f2 e-con-full e-flex e-con e-child">
-<div class="el el-6cd6b5e e-con-full e-flex e-con e-child">
-</div>
-<div class="el el-be20c0c w w-image">
-<div class="box">
-<img loading="lazy" width="10449" height="4856" src="/assets/img/grad3.svg" alt="" decoding="async">															</div>
-</div>
-<div class="el el-7e42775 e-align-center w w-lottie">
-<div class="box">
-<div class="e-lottie__container"><div class="e-lottie__animation"><svg class="radar" viewBox="0 0 640 640" aria-hidden="true"><circle cx="320" cy="320" r="320"></circle><circle cx="320" cy="320" r="320"></circle><circle cx="320" cy="320" r="320"></circle><circle cx="320" cy="320" r="320"></circle><circle cx="320" cy="320" r="320"></circle><circle cx="320" cy="320" r="320"></circle></svg></div></div>				</div>
-</div>
-</div>
-<div class="el el-8da09a9 e-con-full e-flex e-con e-child">
-<div class="el el-4ae1e57 wd-mobile-inherit wd-auto w w-heading">
-<div class="box">
-<h3 class="titulo e-size-default">Otimizações constantes
-</h3>				</div>
-</div>
-<div class="el el-e9218a5 wd-initial wd-mobile-inherit wd-laptop-initial w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Análise e monitoramento de tudo o que está acontecendo para tomar as melhores decisões no tempo certo, para obter melhores resultados!
-</p>				</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-5c8055f e-con-full e-flex e-con e-child">
-<div class="el el-6a412bb e-con-full cardx scroll-top2 e-flex e-con e-child">
-<div class="el el-94de4b4 e-con-full card-contentx e-flex e-con e-child">
-<div class="el el-f80bb20 e-con-full e-flex e-con e-child">
-<div class="el el-8d2b7dc e-con-full e-flex e-con e-child">
-<div class="el el-0a565af screeng w w-image">
-<div class="box">
-<img loading="lazy" width="1284" height="908" src="/assets/img/sc-1.webp" alt="" srcset="/assets/img/sc-1-800.webp 800w, /assets/img/sc-1.webp 1284w" sizes="(max-width:1284px) 100vw, 1284px" decoding="async">															</div>
-</div>
-<div class="el el-e076d2c w w-image">
-<div class="box">
-<img loading="lazy" width="1284" height="908" src="/assets/img/base-1.webp" alt="" srcset="/assets/img/base-1-800.webp 800w, /assets/img/base-1.webp 1284w" sizes="(max-width:1284px) 100vw, 1284px" decoding="async">															</div>
-</div>
-</div>
-<div class="el el-bfb8b8a wd-initial seta1 w w-image">
-<div class="box">
-<img loading="lazy" width="1614" height="626" src="/assets/img/davi-1.svg" alt="" decoding="async">															</div>
-</div>
-<div class="el el-40af8a3 wd-initial seta2 w w-image">
-<div class="box">
-<img loading="lazy" width="457" height="177" src="/assets/img/heitor-2.svg" alt="" decoding="async">															</div>
-</div>
-<div class="el el-044af5f wd-initial seta3 w w-image">
-<div class="box">
-<img loading="lazy" width="457" height="176" src="/assets/img/victor-1.svg" alt="" decoding="async">															</div>
-</div>
-</div>
-<div class="el el-0b0b9a9 e-con-full e-flex e-con e-child">
-<div class="el el-4f55168 wd-mobile-inherit wd-auto w w-heading">
-<div class="box">
-<h3 class="titulo e-size-default">Controle geral
-</h3>				</div>
-</div>
-<div class="el el-e493bd4 wd-initial wd-mobile-inherit wd-laptop-initial w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Acesso a relatórios, dashboards, métricas e todos os principais dados do seu negócio atualizados!
-</p>				</div>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-9be6226 e-con-full cardx scroll-top2 e-flex e-con e-child">
-<div class="el el-3563449 e-con-full card-contentx e-flex e-con e-child">
-<div class="el el-66a5cf9 e-con-full e-flex e-con e-child">
-<div class="el el-0616bea e-con-full grafic e-flex e-con e-child">
-</div>
-</div>
-<div class="el el-7c1cac3 e-con-full e-flex e-con e-child">
-<div class="el el-e7de693 wd-mobile-inherit wd-auto w w-heading">
-<div class="box">
-<h3 class="titulo e-size-default">Escala</h3>				</div>
-</div>
-<div class="el el-d920188 wd-initial wd-mobile-inherit wd-laptop-initial w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Tenha uma equipe especialista em escala e veja seus resultados crescerem cada vez mais!
-</p>				</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
+<section class="promessa" data-tema="claro"><div class="preso"><h2><b>Você</b> <b>ensina.</b><br><b>A</b> <b>gente</b> <b>vende.</b></h2><p>Estratégia, criação e vendas para quem vive do que sabe.</p></div></section>
 
-<!-- ===== Estratégias: introdução ===== -->
-<div class="el el-bb972d2 e-flex e-con-boxed e-con e-parent" id="estrategia">
-<div class="e-con-inner">
-<div class="el el-a3e59ea e-con-full e-flex e-con e-child">
-<div class="el el-f87bd09 wd-mobile-inherit texto3d wd-initial w w-heading">
-<div class="box">
-<h2 class="titulo e-size-default">Aplicaremos estratégias feitas sob medida para o seu negócio </h2>				</div>
-</div>
-<div class="el el-7d4ae04 wd-initial wd-mobile-inherit wd-laptop-initial scroll-top2 w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Na Get, não trabalhamos com fórmulas prontas. Pensamos de forma estratégica, de acordo com o seu momento atual, na melhor abordagem  para escalar os seus resultados. Conheça os dois modelos de vendas mais utilizados no meio digital, e como podemos, através deles, ajudar o seu negócio.</p>				</div>
-</div>
-<div class="el el-51c797a w w-image">
-<div class="box">
-<img loading="lazy" width="22012" height="5871" src="/assets/img/squad-1.svg" alt="" decoding="async">															</div>
-</div>
-</div>
-</div>
-</div>
+<section class="areas"><div class="abre"><h2 class="sobe">O palco é seu.<br><em>O resto é <br class="q">com a gente.</em></h2></div>
+<div class="trilho"><div class="preso">
+<div class="area"><div class="diz"><h3>Estratégia<br>de vendas</h3><p>O caminho certo para o seu momento.</p></div><canvas aria-hidden="true"></canvas></div>
+<div class="area"><div class="diz"><h3>Gestão do<br>projeto</h3><p>Cada etapa no lugar e no prazo.</p></div><canvas aria-hidden="true"></canvas></div>
+<div class="area"><div class="diz"><h3>Oferta<br>e funil</h3><p>Do primeiro clique até a compra.</p></div><canvas aria-hidden="true"></canvas></div>
+<div class="area"><div class="diz"><h3>Copywriting</h3><p>Nenhuma palavra está ali por acaso.</p></div><canvas aria-hidden="true"></canvas></div>
+<div class="area"><div class="diz"><h3>Design<br>e páginas</h3><p>Bonito de ver, fácil de comprar.</p></div><canvas aria-hidden="true"></canvas></div>
+<div class="area"><div class="diz"><h3>Vídeo</h3><p>Conteúdo que segura a atenção.</p></div><canvas aria-hidden="true"></canvas></div>
+<div class="area"><div class="diz"><h3>Tráfego<br>pago</h3><p>O anúncio certo para a pessoa certa.</p></div><canvas aria-hidden="true"></canvas></div>
+<div class="area"><div class="diz"><h3>E-mail<br>marketing</h3><p>A conversa que continua depois do clique.</p></div><canvas aria-hidden="true"></canvas></div>
+<div class="area"><div class="diz"><h3>WhatsApp e<br>automação</h3><p>Resposta na hora, a qualquer hora.</p></div><canvas aria-hidden="true"></canvas></div>
+<div class="area"><div class="diz"><h3>Infra&shy;estrutura</h3><p>Toda a parte técnica, funcionando.</p></div><canvas aria-hidden="true"></canvas></div>
+<div class="area"><div class="diz"><h3>Dados e<br>relatórios</h3><p>Cada decisão com número na mão.</p></div><canvas aria-hidden="true"></canvas></div>
+<div class="area"><div class="diz"><h3>Suporte<br>ao aluno</h3><p>Quem comprou é bem atendido.</p></div><canvas aria-hidden="true"></canvas></div>
+<div class="regua" aria-hidden="true"><div>Estratégia<i></i></div><div>Criação<i></i></div><div>Vendas<i></i></div><div>Operação<i></i></div></div></div></div>
+<div class="fecho"><h2 class="sobe">Tudo isso.<br><em>Uma equipe só.</em></h2><ul aria-hidden="true"><li><svg viewBox="0 0 32 32"><path d="M4 27 13 11l5 8 3-4 7 12zM13 11V4l6 2.4L13 9"/></svg>Estratégia de vendas</li><li><svg viewBox="0 0 32 32"><path d="M5 8.5h22v18H5zM5 14h22M11 5v6M21 5v6M12 20.5l3 3 5.5-5.5"/></svg>Gestão do projeto</li><li><svg viewBox="0 0 32 32"><path d="M4 6h24l-9 11v9l-6-3.4V17z"/></svg>Oferta e funil</li><li><svg viewBox="0 0 32 32"><path d="M5.5 26.5 7 20 21 6l5 5-14 14zM18 9l5 5"/></svg>Copywriting</li><li><svg viewBox="0 0 32 32"><path d="M4 6h24v20H4zM4 12h24M12.5 12v14"/></svg>Design e páginas</li><li><svg viewBox="0 0 32 32"><path d="M4 7h24v18H4zM13.5 12v8l7-4z"/></svg>Vídeo</li><li><svg viewBox="0 0 32 32"><path d="M22.6 12.2A9.6 9.6 0 1 0 12.2 22.6M17.6 13a4.6 4.6 0 1 0-4.6 4.6M16 16l11 4-4.7 2-2 4.7z"/></svg>Tráfego pago</li><li><svg viewBox="0 0 32 32"><path d="M4 7.5h24v17H4zM4.5 9 16 18 27.5 9"/></svg>E-mail marketing</li><li><svg viewBox="0 0 32 32"><path d="M16 5A11 11 0 0 0 6.5 21.5L5 27l5.7-1.4A11 11 0 1 0 16 5zM17.3 10.5 13 16.5h6l-4.3 6"/></svg>WhatsApp e automação</li><li><svg viewBox="0 0 32 32"><path d="M16 4l12 6-12 6L4 10zM4 16l12 6 12-6M4 22l12 6 12-6"/></svg>Infraestrutura</li><li><svg viewBox="0 0 32 32"><path d="M4 27h24M8 22v-5M14 22V12M20 22v-7M26 22V6"/></svg>Dados e relatórios</li><li><svg viewBox="0 0 32 32"><path d="M6 19v-4a10 10 0 0 1 20 0v4M4.5 18.5h4.5v7H4.5zM23 18.5h4.5v7H23zM25.5 25.5c0 2.5-3 3.3-6.5 3.3"/></svg>Suporte ao aluno</li></ul></div></section>
 
-<!-- ===== Lançamentos e Perpétuos ===== -->
-<div class="el el-3a2d134 hoveraqui imersao2 e-flex e-con-boxed e-con e-parent">
-<div class="e-con-inner">
-<div class="el el-b214ec7 e-con-full scroll-right2 e-flex e-con e-child">
-<div class="el el-acb3e24 e-con-full e-flex e-con e-child">
-<div class="el el-0b29882 wd-mobile-auto scroll-left2 wd-auto w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Pico de vendas</p>				</div>
-</div>
-<div class="el el-5a79b3f wd-mobile-auto texto3d wd-auto w w-heading">
-<div class="box">
-<h2 class="titulo e-size-default">Lançamentos</h2>				</div>
-</div>
-<div class="el el-8f5d7db wd-inherit wd-mobile-inherit wd-laptop-inherit scroll-left2 w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Os lançamentos trazem uma grande injeção de caixa em pouco tempo, sendo uma estratégia muito importante para qualquer infoprodutor.
-Entenda as fases do lançamento:
-</p>				</div>
-</div>
-<div class="el el-fcf3525 e-con-full e-flex e-con e-child">
-<div class="el el-9ed965d wd-mobile-auto scroll-left wd-auto w w-heading">
-<div class="box">
-<p class="titulo e-size-default">01 Preparação</p>				</div>
-</div>
-<div class="el el-a0b2818 wd-mobile-auto scroll-left wd-auto w w-heading">
-<div class="box">
-<p class="titulo e-size-default">02 Captação</p>				</div>
-</div>
-<div class="el el-b7360f1 wd-mobile-auto scroll-left wd-auto w w-heading">
-<div class="box">
-<p class="titulo e-size-default">03 Aquecimento</p>				</div>
-</div>
-<div class="el el-ed2ee9f wd-mobile-auto scroll-left wd-auto w w-heading">
-<div class="box">
-<p class="titulo e-size-default">04 Evento</p>				</div>
-</div>
-<div class="el el-5bf37a0 wd-mobile-auto scroll-left wd-auto w w-heading">
-<div class="box">
-<p class="titulo e-size-default">05 Oferta</p>				</div>
-</div>
-<div class="el el-2dead93 wd-mobile-auto scroll-left wd-auto w w-heading">
-<div class="box">
-<p class="titulo e-size-default">06 Fechamento</p>				</div>
-</div>
-</div>
-<div class="el el-f63660b wd-inherit wd-mobile-inherit wd-laptop-inherit scroll-left2 w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Essas fases bem estruturadas garantem que cada lançamento seja mais do que apenas um evento, mas uma jornada de engajamento e conversão, maximizando seu retorno sobre o investimento. Com a Agência Get, cada passo é calculado para transformar seu conhecimento em resultados palpáveis!
-</p>				</div>
-</div>
-</div>
-<div class="el el-8874eff e-transform w w-image">
-<div class="box">
-<img loading="lazy" width="1171" height="1186" src="/assets/img/note02.webp" alt="" srcset="/assets/img/note02-800.webp 800w, /assets/img/note02.webp 1011w" sizes="(max-width:1171px) 100vw, 1171px" decoding="async">															</div>
-</div>
-<div class="el el-81f2964 wd-initial w w-image">
-<div class="box">
-<img loading="lazy" width="18960" height="3244" src="/assets/img/not2.svg" alt="" decoding="async">															</div>
-</div>
-<div class="el el-fe407fe wd-initial seta2bb w w-image">
-<div class="box">
-<img loading="lazy" width="18960" height="3244" src="/assets/img/not2.svg" alt="" decoding="async">															</div>
-</div>
-<div class="el el-ff81390 e-con-full e-flex e-con e-child">
-<div class="el el-6000c0c w w-image" data-giro="3">
-<div class="box">
-<img loading="lazy" width="5194" height="5194" src="/assets/img/vid1.svg" alt="" decoding="async">															</div>
-</div>
-<div class="el el-20aac17 wd-initial w w-image">
-<div class="box">
-<img loading="lazy" width="3493" height="3493" src="/assets/img/vid2.svg" alt="" decoding="async">															</div>
-</div>
-</div>
-</div>
-<div class="el el-71edb06 e-con-full scroll-left2 e-flex e-con e-child" id="estrategia2">
-<div class="el el-94a2618 e-con-full e-flex e-con e-child">
-<div class="el el-eaf09c1 wd-mobile-auto scroll-left2 wd-auto w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Constância</p>				</div>
-</div>
-<div class="el el-bf3ff78 wd-mobile-auto texto3d wd-auto w w-heading">
-<div class="box">
-<h2 class="titulo e-size-default">Perpétuos</h2>				</div>
-</div>
-<div class="el el-06d7a0a wd-inherit wd-mobile-inherit wd-laptop-inherit scroll-left2 w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Além de lançamentos, na Get trabalhamos com modelos perpétuos de vendas! Dessa forma, conseguimos criar constância e previsibilidade para o seu negócio de forma sólida. E para isso, existem 3 fatores essenciais:
-</p>				</div>
-</div>
-<div class="el el-0b771f6 e-con-full e-flex e-con e-child">
-<div class="el el-e12f2bd wd-mobile-auto scroll-left wd-auto w w-heading">
-<div class="box">
-<p class="titulo e-size-default">01 Testes contínuos</p>				</div>
-</div>
-<div class="el el-b4d4c8b wd-mobile-auto scroll-left wd-auto w w-heading">
-<div class="box">
-<p class="titulo e-size-default">02 Otimização constante</p>				</div>
-</div>
-<div class="el el-705b264 wd-mobile-auto scroll-left wd-auto w w-heading">
-<div class="box">
-<p class="titulo e-size-default">03 Escala assertiva</p>				</div>
-</div>
-</div>
-<div class="el el-83cd6c0 wd-inherit wd-mobile-inherit wd-laptop-inherit scroll-left2 w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Esse ciclo permite ajustar e refinar a abordagem com base no comportamento e feedback dos usuários, garantindo que a oferta permaneça relevante e atraente ao longo do tempo. Com a Agência Get, você tem a garantia de que seu negócio não só mantém um desempenho consistente, mas também se adapta e cresce dinamicamente no mercado digital.
-</p>				</div>
-</div>
-</div>
-<div class="el el-329765e e-transform w w-image">
-<div class="box">
-<img loading="lazy" width="1171" height="1186" src="/assets/img/note01.webp" alt="" srcset="/assets/img/note01-800.webp 800w, /assets/img/note01.webp 1011w" sizes="(max-width:1171px) 100vw, 1171px" decoding="async">															</div>
-</div>
-<div class="el el-997cbbb wd-initial w w-image">
-<div class="box">
-<img loading="lazy" width="18960" height="3244" src="/assets/img/not1.svg" alt="" decoding="async">															</div>
-</div>
-<div class="el el-d037cef wd-initial w w-image">
-<div class="box">
-<img loading="lazy" width="18960" height="3244" src="/assets/img/not2.svg" alt="" decoding="async">															</div>
-</div>
-<div class="el el-63f1005 e-con-full e-flex e-con e-child">
-<div class="el el-48e9f5f w w-image" data-giro="3">
-<div class="box">
-<img loading="lazy" width="5194" height="5194" src="/assets/img/vid1.svg" alt="" decoding="async">															</div>
-</div>
-<div class="el el-535b62f wd-initial w w-image">
-<div class="box">
-<img loading="lazy" width="3493" height="3493" src="/assets/img/vid3.svg" alt="" decoding="async">															</div>
-</div>
-</div>
-</div>
-</div>
-</div>
+<section class="numeros" data-tema="claro"><div><h2 class="sobe">Resultado<br>não tem nicho.</h2>
+<div class="fitas" aria-hidden="true"><div class="fita" data-v="-1"><span class="c">Medicina</span><span>Nutrição</span><span class="c">Esportes</span><span>Música</span><span class="c">Medicina</span><span>Nutrição</span><span class="c">Esportes</span></div><div class="fita" data-v="1"><span>Esportes</span><span class="c">Música</span><span>Artesanato</span><span class="c">Nutrição</span><span>Medicina</span><span class="c">Música</span><span>Artesanato</span></div></div>
+<p class="sobe">Perpétuos consolidados em medicina, nutrição, esportes e música.</p>
+<dl><div><dt>em vendas para os nossos clientes</dt><dd aria-label="mais de 4 milhões de reais">+<span data-n="4">4</span><small>milhões</small></dd></div>
+<div><dt>pessoas já compraram</dt><dd aria-label="9 mil"><span data-n="9">9</span><small>mil</small></dd></div>
+<div><dt>de agência, desde outubro de 2022</dt><dd><span data-n="4" data-desde="2022-10">4</span><small>anos</small></dd></div></dl></div></section>
 
-<!-- ===== Transição claro > escuro ===== -->
-<div class="el el-496d95f e-con-full brilho2 e-flex e-con e-parent">
-<div class="el el-5019c4a brilho w w-image">
-<div class="box">
-<img loading="lazy" width="4136" height="1196" src="/assets/img/lpx2-1.webp" alt="" srcset="/assets/img/lpx2-1-800.webp 800w, /assets/img/lpx2-1.webp 2048w" sizes="(max-width:4136px) 100vw, 4136px" decoding="async">															</div>
-</div>
-</div>
+<section class="modelos"><div class="corpo"><div class="preso"><canvas id="serra" aria-hidden="true"></canvas>
+<div class="fase"><h2>Vender muito <br class="q">de uma vez.</h2><p><strong>Lançamento.</strong> Um projeto, quatro lançamentos, todos com investimento baixíssimo em tráfego. Uma vez pode ser sorte. Quatro, não.</p><canvas aria-hidden="true"></canvas></div>
+<div class="fase"><h2>Ou todos <br class="q">os dias.</h2><p><strong>Perpétuo.</strong> O mesmo projeto, somando vendas dia após dia: de R$&nbsp;45&nbsp;mil a R$&nbsp;50&nbsp;mil por mês.</p><canvas aria-hidden="true"></canvas></div>
+<div class="fase"><h2>Ou os dois.</h2><p>Esse projeto passou de <strong>R$&nbsp;1&nbsp;milhão</strong>. Outro, na área de música, passou de <strong>R$&nbsp;850&nbsp;mil</strong>.</p><canvas aria-hidden="true"></canvas></div>
+<!-- valores de cada lançamento, em mil reais: basta trocar data-valor (altura do pico) e o texto -->
+<ul class="valores"><li data-valor="257.35713" data-nota="com R$ 5 mil investidos">R$ 257.357,13</li><li data-valor="134.42678">R$ 134.426,78</li><li data-valor="263.12189">R$ 263.121,89</li><li data-valor="238.251">R$ 238.251,00</li></ul>
+</div></div></section>
 
-<!-- ===== Checklist "podemos ajudar" ===== -->
-<div class="el el-b5ebac0 imersao e-flex e-con-boxed e-con e-parent">
-<div class="e-con-inner">
-<div class="el el-e7ce5f2 e-con-full e-flex e-con e-child">
-<div class="el el-8f02ba3 wd-initial wd-mobile-initial w w-image">
-<div class="box">
-<img loading="lazy" width="1950" height="1426" src="/assets/img/lpx3.webp" alt="" srcset="/assets/img/lpx3-800.webp 800w, /assets/img/lpx3.webp 1300w" sizes="(max-width:1950px) 100vw, 1950px" decoding="async">															</div>
-</div>
-<div class="el el-2f1fc0a e-con-full e-flex e-con e-child">
-<div class="el el-e552458 w w-html">
-<div class="box">
-<div class="estrelasx" aria-hidden="true"><i></i><i></i><i></i></div>				</div>
-</div>
-</div>
-</div>
-<div class="el el-2d854e9 e-flex e-con-boxed e-con e-child">
-<div class="e-con-inner">
-<div class="el el-67ad40a wd-initial wd-mobile-inherit texto3d w w-heading">
-<div class="box">
-<h2 class="titulo e-size-default">Descubra se os nossos serviços podem ajudar o seu negócio
-</h2>				</div>
-</div>
-<div class="el el-aaa2688 scroll-top2 e-flex e-con-boxed e-con e-child">
-<div class="e-con-inner">
-<div class="el el-9cd1c2a wd-initial wd-mobile-initial scroll-to w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Se você marcar uma ou mais alternativas do checkbox abaixo,  nós podemos ajudar o seu negócio </p>				</div>
-</div>
-<div class="el el-955f954 e-icon-list--layout-traditional e-list-item-link-full_width w w-icon-list">
-<div class="box">
-<ul class="e-icon-list-items">
-<li class="e-icon-list-item">
-<span class="e-icon-list-icon">
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xodm="http://www.corel.com/coreldraw/odm/2003" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd" viewBox="0.01 0 5059.76 5843.96"> <g id="Camada_x0020_1">  <metadata id="CorelCorpID_0Corel-Layer"></metadata>  <path class="fil0" d="M1751.49 3682.25c-7.45,7.85 -103.88,58.03 -122.57,71.19 -64.46,45.35 -125.68,98.8 -170.21,161.93 -28.89,40.96 -53.94,80 -72.72,125.5 -6.95,16.85 -15.65,28.56 -20.77,45.89 -10.37,35.12 -24.15,60.72 -30.25,100.98 -3.1,20.47 1.39,44.15 -4.9,63.14 -12.77,38.55 -8.96,122.99 -2.02,162.15 3.32,18.74 2.27,47.18 6.72,69.05 8.46,41.63 16.07,80.14 31.48,120.42 4.18,10.91 4.88,8 9.88,25.04 4.48,15.26 5.69,13.19 9.89,29.71 7.23,28.43 33.74,75.84 45.8,101.35 20.59,43.55 52.66,107.85 81.71,144.6 10.29,13.01 17.8,30.73 28.8,45.75l48.25 64.37c21.95,32.95 96.31,116.88 122.54,142.83l187.82 186.48c13.11,10.36 28.33,21.61 40.93,33.43l39.33 34.91c7.82,6.39 13.75,8.99 22.43,16.52 7.45,6.45 11.61,13.1 19.43,19.3l239.26 171.28c0.68,0.4 1.57,0.92 2.25,1.31 30.77,17.9 55.68,43.78 86.94,60.33l75.33 38.8c41.22,17.51 72.77,36.07 115.92,50.35 34.76,11.51 64.04,26.81 103.36,31.91 13.22,1.71 17.18,6.61 42.18,10.68 20.06,3.27 1.16,-1.47 13.41,6.05 17.35,10.64 106.77,13.3 132.39,19.48 52.85,12.74 154.5,5.47 212.66,-1.57 67.74,-8.18 59.35,0.75 131.88,-18.98 28.75,-7.82 63.96,-8.13 92.3,-17.75 40.91,-13.88 104.84,-27.55 150.54,-40.97l172.01 -54.24c19.12,-9.18 38.89,-11.19 79.13,-29.48 9.03,-4.11 2.59,-1.08 12.93,-4.22l102.68 -32.19c33.89,-8.89 163.22,-56.86 197.03,-64.36 45.28,-10.05 135,-45.69 171.44,-55.07 31.33,-8.06 55.37,-19.15 82.68,-30l53.13 -21.02c20.12,-7.15 33.36,-17.6 51.17,-23.03 21.7,-6.62 85.52,-35.46 103.29,-49.48 8.76,-6.9 11.21,-11.06 21.02,-17.73 8.77,-5.96 13.17,-6.74 22.79,-12.49l26.76 -18.79c56.66,-36.54 114.26,-84.42 162.35,-131.51l205.35 -261.24c3.03,-6.34 3.55,-5.81 8.07,-12.96 24.41,-38.62 44.77,-82.52 63.14,-123.63l32.16 -92.54c0.38,-0.85 0.74,-1.79 1.08,-2.69 0.35,-0.93 0.58,-1.9 0.9,-2.86 7.89,-23.74 16.88,-44.32 22.81,-71.99l14.45 -59.61c10.88,-28.97 17.27,-94.83 22.23,-129.67 10.14,-71.11 13.6,-216.85 4.12,-291.33 -3.33,-26.12 -6.97,-37.94 -8.26,-66.43 -1.04,-23.13 -7.05,-37.98 -10.98,-63.26 -2.9,-18.68 -5.22,-10.17 -9.52,-24.62 -3.55,-11.93 -1.45,-22.11 -4.99,-34.41 -10.74,-37.3 -20.57,-78.52 -35.09,-117.37l-72.76 -227.48c-6.04,-23.71 -12.85,-33.33 -18.72,-55.29 -12.86,-48.05 -31.5,-93.22 -46.48,-140.63 -14.74,-46.66 -35,-130.11 -55.44,-171.14 -11.82,-23.72 -38.63,-133.11 -52.47,-171.03 -3.18,-8.69 -1.04,-0.59 -4.89,-12.95l-15.24 -43.9c-3.06,-11.72 -6.13,-18.42 -9.27,-30l-31.16 -95.88c-2.03,-7.27 -1.66,-9.61 -4.34,-17.43l-65.96 -194.74c-14.51,-40.11 -40.09,-91.51 -66.42,-124.78 -7.23,-9.14 -9.59,-9.17 -16.88,-18.14 -39.25,-48.38 -85.54,-95.34 -144.92,-121.24 -20.91,-9.12 -24.25,-16.62 -47.5,-25.41 -71.97,-27.19 -108.12,-34.77 -191.88,-34.96l-7.07 -0.01c-40.14,-0.09 -81.04,4.41 -118.81,13.28 -14.65,3.44 -7.81,4.55 -18.06,8.69 -7.48,3.02 -12.49,2.5 -19.98,4.99 -72.35,24.08 -76.48,37.48 -121.42,65.53 -31.5,19.66 -34.23,28.46 -54.77,0.14l-23.57 -29.17c-44.39,-46.74 -56.09,-57.61 -110.47,-94.58 -53.2,-36.17 -122.04,-59.08 -185.02,-72.83 -11.89,-2.6 -23.39,-1.94 -35.85,-3.61 -38.78,-5.19 -97.11,-3.22 -137.84,2.98l-56.94 16.32c-17.81,6.79 -35.72,12.41 -56.03,18.74 -23.33,7.27 -75.77,37.85 -94.73,53.96 -103.77,88.16 -50.46,85.12 -123.37,44.58 -27.83,-15.48 -55.27,-38.83 -87.47,-46.88 -36.95,-9.23 -18.81,-11.4 -82.4,-21.47 -4.09,-0.65 -10.35,-3.47 -16.05,-6.25l-10.61 -3.92c-3.77,-0.71 -10.07,-0.8 -14.07,-0.92 -17.62,-0.53 -35.56,-0.66 -53.2,-0.76 -66.87,-0.38 -100.39,0.31 -161.4,20.44 -38.2,12.61 -54.44,17.08 -91.11,39.76 -13.16,8.14 -21.19,11.54 -34.09,19.27 -15.38,9.2 -14.48,18.44 -34.99,18.85 -0.6,-0.8 -1.3,-3.13 -1.53,-2.58l-4.96 -10.29c-2.18,-5.46 -3.44,-9.68 -5.45,-15.42l-50.97 -157.66c-6.27,-22.95 -15.14,-38.3 -21.04,-63.46 -12.07,-51.5 -41.84,-110.99 -52.39,-155.26 -7.11,-29.82 -19.68,-55.97 -21.24,-63.19 -8.26,-38.33 -21.37,-75.46 -34.45,-111.24l-14.88 -49.37c-4.46,-12.81 -7.06,-17.44 -12.61,-29 -14.45,-30.08 -24.65,-89.23 -41,-124.85 -7.43,-16.19 -3.77,-15.7 -8.98,-33.55 -6.22,-21.3 -16.2,-40.87 -25.69,-59.76 -9.9,-19.72 -19.78,-36.91 -31.51,-53.11 -5.82,-8.04 -12.37,-15.17 -18.95,-23.4 -6.49,-8.13 -14.22,-15.76 -18.73,-22.89 -38.42,-60.71 -109.76,-91.21 -169.61,-124.91 -50.87,-28.65 -59.06,-17.89 -93.3,-30.64 -54.7,-20.36 -137.47,-11.12 -192.8,-5.74 -34.58,3.36 -69.7,14.32 -96.12,27.85 -22.71,11.63 -54.19,20.01 -86.61,41.08l-26.22 19.67c-64.35,45.16 -118.36,109.02 -152.4,179.55l-14.2 28.04c-15.68,32.91 -35.51,137.8 -35.67,174.79 -0.2,46.26 2.69,106.48 18.02,148.97 7.17,19.86 11.81,42.38 19.65,61.47l46.05 145.08c2.31,7.26 2.1,10.36 4.68,16.81 19.33,48.4 33.14,106.53 50.52,158.18 7.24,21.52 15.12,40.9 21.88,62.37l20.88 63.72c3.39,11.17 5.19,21.17 8.39,31.44l31.96 94.49c8.87,22.47 10.53,47.38 31.06,96.3 6.22,14.83 4.13,19.45 8.93,34.19 8.66,26.58 58.05,166.27 61.94,189.05 5.24,30.66 38.84,101.04 42.99,121.26l61.52 193.66c7.86,22.03 9.98,40.95 19.63,62.03 6.87,15 5.06,15.91 10.53,31.45l29.94 97.94c6.06,17.1 4.72,12.32 9.16,34.38l31.5 91.6c5.51,22.08 14.28,41.19 21.04,63.49 3.47,11.43 6.86,19.16 10.33,32.3 4.12,15.58 7.17,16.12 11.12,30.46 5.86,21.32 18.16,42.64 19.27,65.32zm-200.73 -2050.57c-23.46,11.11 -52.76,52.6 -61.82,76.75 -40.05,106.8 36.16,212.13 65.72,337.01l35.8 105.54c27.97,80.16 49.03,164.3 77.69,244.66l20.12 68.61c3.24,8.1 2.07,8.21 4.56,17.51 5,18.67 14.5,29.03 19.57,50.08 7.07,29.37 17.99,53.92 24.21,82.5 3.41,15.69 6.34,9.7 9.57,25.62 6.21,30.57 1.77,6.9 8.85,25.62l28.65 80.24c6.24,14.85 12.58,39.52 16.84,53.94 5.83,19.73 10.68,32.84 19.25,51.13 8.54,18.22 9.55,38.85 15.49,59.29l96.33 295.29c7.97,38.16 36.25,90.44 43.58,137.54l4.46 0.27c0.01,-0 0.08,-0.28 0.2,-0.27 18.89,83.5 55.5,161.85 70.36,224.43l38.83 124.25c4.78,10.39 3.65,12.98 7.53,24.39l30.65 100.95c3.91,10 6.04,7.43 10.72,23.49l48.84 145.01c6.17,19.75 8.15,33.31 14.02,54.54l41.42 123.99c3.01,7.22 5.61,17.83 7.49,24.05 12.56,41.48 -0.76,93.82 -25.7,128.86 -48.26,67.79 -166.96,93.76 -245.01,14.87 -20.54,-20.76 -45.62,-87.41 -50.84,-112.68l-24.31 -66.59c-0.33,-0.73 -0.8,-1.64 -1.14,-2.35l-9.44 -25.18c-9.78,-30.03 -27.21,-109.41 -39.8,-130.45 -13.24,-0.78 -15.3,2.05 -22.65,6.69 -6.34,4.01 -12.53,7.71 -19.7,12.25 -38.52,24.38 -73.42,53.38 -98.15,92.01l-45.31 82.51c-3.31,6.61 -1.09,0.56 -5.05,8.64 -12.53,25.6 -20.7,60.42 -22.87,90.02 -2.05,27.97 -5.03,99.82 4.43,122.38 8.99,21.46 11.56,53.84 18.6,76.88 3.6,11.77 4.77,8.11 8.49,23.09l36.8 89.77c22.58,52.37 83.69,160.48 118.3,200.15 20.65,23.67 34.99,46.76 57.12,70.25l59.07 67.73c15.72,21.49 43.7,45.12 63.07,64.41 31.31,31.18 61.46,67.24 95.31,95.2 35.73,29.52 67.74,60.06 104.17,86.81 5.53,4.06 12.6,8.12 18.45,13.51 7.12,6.56 10.43,11.55 17.87,17.3l54.25 41.28c23.1,18.67 51.99,34.21 75.84,51.49l35.1 28.09c32.1,20.34 110.81,75.49 135.72,86.62 6.55,2.92 13.8,7.16 21.02,10.81 9.56,4.83 10.46,5.23 21.55,10.53 7.6,3.64 4.36,2.4 9.21,4.9l14.28 7.15c0.67,0.38 1.5,0.99 2.16,1.36l165.19 50.33c23.5,4.59 23.91,8.4 54.29,9.45 45.96,1.58 66.22,9.76 116.58,9.48 41.48,-0.23 77.38,-5.29 119.31,-8.54l208.48 -45.08c33.3,-8.33 60.23,-21.59 94.2,-31.81 16.25,-4.89 29.76,-10.77 47.14,-16.27l97.97 -29.9c47.97,-19.72 56.92,-16.63 98.63,-29.7 9.94,-3.12 5.53,-4.33 22.83,-8.94 15.7,-4.18 7.01,-2.45 20.66,-9.44 12.19,-6.25 33.71,-10.94 49.82,-14.44 24.56,-5.33 68.67,-24.53 95.57,-34.19 45.15,-16.22 90.19,-25.6 145.04,-46.11l96.83 -30.61c16.55,-5.88 31.3,-9.56 47.31,-16.3 15.09,-6.35 33.37,-9.44 47.92,-16.02 14.66,-6.63 29.75,-12.37 44.98,-18.69l150.73 -85.66c40.78,-29.07 78.57,-54.47 116.74,-91.97 54.88,-53.92 72.5,-73.78 117.92,-136.67 16.38,-22.68 38.12,-53.23 49.99,-77.01 5.25,-10.51 2.36,-12.1 9.07,-23.24 7.01,-11.64 8.91,-7.88 13.1,-17.97l18.65 -45.22c7.77,-14.59 11.93,-29.89 17.89,-46.18l38 -120.44c2.63,-9.95 2.1,-18.81 3.62,-29.15l20.78 -103.39c2.2,-123.14 2.68,-235.49 -30.81,-352.42l-16.5 -46.17c-2.73,-8.77 -3.75,-17.48 -6.32,-25.98 -2.56,-8.46 -5.11,-14.62 -7.64,-24.51 -8.61,-33.62 -21.29,-62.55 -31.97,-94.63 -10.32,-30.99 -15.54,-68.49 -29.08,-99.12 -19.66,-44.49 -27.44,-97.3 -47.31,-143.38l-30.75 -96.43c-11.16,-23.18 -39,-112.73 -47.58,-147.2l-155.62 -480.28c-3.41,-10.64 -3.72,-15.98 -6.74,-26.13 -4.53,-15.23 -3.8,-0.37 -9.93,-20.39 -10.76,-35.18 -15.63,-47.84 -34.27,-76.26 -15.28,-23.29 -20.09,-23.63 -44.82,-38.98 -36.83,-22.87 -49.49,-30.22 -95.82,-30.68 -9.93,-0.1 -50.76,3.7 -57.5,6.23l-13.08 7.57c-39.96,20.5 -62.25,42.7 -87.74,81.39 -16.41,24.91 -32.85,95.81 -17.38,132.92l48.39 141.64c3.21,8.59 3.61,16.72 6.57,26.11 16,50.7 10.13,117.31 -26.5,155.73 -22.38,23.47 -36.38,33.22 -63.84,45.85 -7.1,3.26 -6.25,1.99 -14.66,3.8 -19.54,4.21 -30.83,10.74 -57.32,7.38 -22.03,-2.8 -8.51,-3.71 -23.77,-7.99l-18.16 -2.98c-31.12,-8.18 -60.54,-35.39 -79.39,-59.75l-28.08 -65.8c-9.65,-52.9 -14.76,-45.47 -22.6,-73.57l-53.64 -169.54c-3.56,-9.98 -6.06,-12.92 -8.91,-22.41l-43.35 -150.49c-2.89,-15.46 -4.02,-10.77 -8.66,-20.87 -24.7,-53.75 -23.17,-89.82 -99.07,-127.17 -153.15,-75.38 -289.75,83.38 -253.88,204.51l21.71 73.68c16.99,32.18 52.49,170.57 72.78,212.97l29.56 98.53c2.2,11 2.21,51.63 0.41,62.93 -9.8,61.48 -66.92,123.15 -131.17,125.67 -39.88,1.56 -74.58,-1.34 -109.6,-19.78 -23.69,-12.49 -47.55,-44.94 -58.4,-68.64 -5.01,-10.95 -3.81,-13.03 -7.76,-24.52l-115.67 -346.1c-7.45,-20.82 -9.99,-45.52 -18.01,-64.19 -11.98,-27.87 -20.77,-65.73 -32.35,-94.58 -8.63,-21.5 -6.98,-25.01 -21.06,-42.52 -20.05,-24.95 -21.94,-29 -47.01,-48.3 -58.58,-45.12 -165.29,-37.39 -217.38,12.67 -49.46,47.53 -76.49,115.31 -55.31,185.51 5,16.58 10.21,34.59 14.48,49.76 3.33,11.85 10.6,35.95 15.84,47.41 5.52,12.05 12.84,34.55 15.92,47.81l37.35 121.82c10.77,19.25 17.67,48.09 25.65,69.21 21.9,57.92 30.47,97.66 11.52,158.12 -33.88,108.05 -181.67,126.7 -251.01,63.96 -10.97,-9.93 -20.35,-22.56 -28.22,-35.54 -37.13,-61.23 -71.9,-213.83 -98.22,-283.71 -3.06,-8.13 -7.38,-15.75 -9.32,-21.52 -3.46,-10.29 -3.87,-15.49 -7.45,-24.47l-14.35 -50.34c-5.58,-15.99 -4.06,-21.9 -10.27,-35.27 -0.37,-0.8 -0.86,-1.67 -1.2,-2.53l-2.95 -12.2c-7,-29.6 -24.4,-62.97 -33.11,-92.41 -16.93,-57.18 -50.16,-145.53 -61.62,-198.38 -4.08,-18.84 1.54,-9.1 -6.96,-23.3 -13.67,-22.85 -36.66,-119.85 -44.03,-132.75 -0.34,-0.58 -1,-1.38 -1.34,-1.97 -2.02,-3.44 -1.98,-2.99 -3.73,-6.52 -11.64,-23.49 -15.78,-47.68 -23.1,-72.29 -4.42,-14.85 -12.71,-32.13 -16.56,-46.76l-77.44 -241.15c-10.81,-33.06 -44.55,-119.24 -44.85,-146.47 -16.27,-11.01 -18.72,-45.83 -29.37,-73.7 -4.18,-10.94 -7.69,-26.55 -12.2,-36.56 -23.92,-53.18 -41.88,-141.31 -62.18,-185.82l-42.04 -56.03c-32.43,-28.48 -37.58,-23.74 -65.63,-34.08 -29.21,-10.77 -48.62,-14.35 -87.23,-6.93 -39.04,7.5 -43.75,20.41 -68.46,28.23zm-992.4 -1211.41c-15.18,3.83 -14.77,5.67 -29.39,9.72 -83.11,23.05 -150.23,157.58 -52.17,255.21l128.11 158.01c13.94,17.46 25.06,27.41 37.83,43.27l125.56 157.42c7,7.63 13.64,13.09 22.06,20.53 16.42,14.5 29.43,21.84 52.73,28.97 23.29,7.13 41.43,14.7 72.78,6.79 20.47,-5.16 28.51,-5.56 45.19,-14.65 0.38,-0.21 5.72,-3.1 6.91,-3.81 0.7,-0.41 1.61,-0.92 2.29,-1.34l4.33 -2.85c60.81,-41.43 84.04,-97.17 68.31,-170.52 -9.71,-45.28 -69.87,-107.49 -101.46,-142.32 -7.45,-8.22 -8.31,-14.7 -15.74,-23.33l-130.08 -155.61c-6.58,-10.68 -8.32,-13.49 -16.09,-23.09 -23.39,-28.92 -16.29,-12.6 -33.65,-36.66 -32.82,-45.45 -56.64,-85.76 -111.51,-103.42 -19.99,-6.43 -55.5,-7.49 -76.01,-2.32zm2046.36 14.78c-45.29,15.94 -36.91,3.5 -80.24,37.08l-156.15 129.74c-14.74,12.81 -27,26.07 -43.01,38.21l-149.82 119.06c-101.29,84.8 -94.23,207.22 4.95,271.94 24.98,16.3 79.54,23.45 121.64,10.9 52.83,-15.75 44.86,-17.38 87.36,-54.94l133.44 -109.87c39.36,-26.48 12.06,-6.47 45.55,-36.14l49.48 -38.79c60.74,-61.29 176.79,-101.16 166.91,-229.94 -1.26,-16.4 -12.5,-48.61 -20.31,-61.56 -19.92,-33.04 -52.95,-62.61 -89.75,-72.13 -19.68,-5.09 -46.78,-11.75 -70.07,-3.56zm-1017.63 -430.97c-29.15,10.03 -35.04,1.52 -72.17,34.3 -4.98,4.4 -12.67,10.58 -18.72,16.51 -54.23,53.22 -38.23,159.33 -53.54,229.32 -3.55,16.22 -3.08,49.32 -4.93,66.11 -5.32,48.1 -17.73,153.62 -18.84,197.42 -1.12,44.51 -18.3,76.79 -2.23,133.56 4.69,16.57 11.73,36.33 22.41,48.73 9.52,11.05 23.86,25.53 36.75,34.25 71.53,48.38 181.85,29.6 223.61,-50.47 25.21,-48.33 23.95,-98.62 25.98,-152.06 0.87,-22.86 6.67,-38.39 10.14,-58.01l23.33 -263.62c3.25,-83.4 16.13,-35.65 0.09,-130.42 -3.14,-18.54 -15.02,-33.4 -23.57,-47.06 -27.71,-44.25 -103.83,-73.87 -148.31,-58.56zm-1587.04 1579.05c0,21.04 -1.02,49.02 7.32,66.66 14.58,30.82 39.43,65.97 72.02,79.88 47.03,20.08 68.21,21.34 132.09,24.27 19.59,0.9 32.82,4.9 52.66,7.3 19.97,2.41 38.61,1.88 59.17,4.07l110.4 10.28c45.97,3.33 44.43,8.17 113.56,10.46 43.41,1.43 134.89,34.18 197.44,-37.36 27.82,-31.82 22.82,-22.81 35.05,-53.43 10.59,-26.52 9.36,-55.95 7.35,-84.11 -3.24,-45.37 -57.02,-115.59 -126.7,-121.21 -19.37,-1.56 -33.86,-5.94 -54.36,-8.55 -18.34,-2.34 -39.22,-1.94 -55.98,-3.82 -19.96,-2.25 -37.45,-5.79 -56.11,-7.48 -19.32,-1.75 -38.94,-0.17 -58.29,-2.48 -19.53,-2.33 -35.4,-7.18 -54.58,-8.49 -19.94,-1.36 -40.08,-0.82 -57.47,-2.91l-168.77 -17.9c-67.6,0.11 -154.8,59.44 -154.8,144.85zm1550.71 48.55c24.71,-7.81 29.41,-20.72 68.46,-28.23 38.62,-7.42 58.03,-3.84 87.23,6.93 28.04,10.34 33.2,5.61 65.63,34.08l42.04 56.03c20.3,44.51 38.26,132.64 62.18,185.82 4.51,10.01 8.02,25.63 12.2,36.56 10.65,27.86 13.11,62.68 29.37,73.7 -1.5,-27.88 -46.63,-141.69 -54.03,-176.43l-19.33 -53.93c-10.76,-39.56 -22.4,-75.37 -45.43,-106.55 -4.45,-6.02 -21.57,-20.59 -25.35,-23.9 -36.88,-32.23 -105.04,-55.74 -154.24,-40.04 -13.67,4.37 -60.37,13.08 -68.72,35.95z"></path> </g></svg>						</span>
-<span class="e-icon-list-text">Clique nas opções para marcar</span>
-</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-01f2881 e-con-full scroll-top2 e-flex e-con e-child">
-<div class="el el-2f87397 e-con-full e-flex e-con e-child">
-<div class="el el-d18ea1f e-con-full cardw clip e-flex e-con e-child">
-<div class="el el-f41ef41 w w-html">
-<div class="box">
-<ul>
-<li>
-<input type="checkbox" id="item-1">
-<label for="item-1" class="circulo"></label>
-<label for="item-1" class="texto">Precisa de uma equipe altamente qualificada para impulsionar suas vendas de infoprodutos.</label>
-<svg width="21px" height="14px" class="check"> <polyline points="1,5 6,9 14,1"></polyline>
-</svg>
-</li>
-</ul>				</div>
-</div>
-<div class="el el-36954a2 w w-html">
-<div class="box">
-<ul>
-<li>
-<input type="checkbox" id="item-2">
-<label for="item-2" class="circulo"></label>
-<label for="item-2" class="texto">Deseja focar no desenvolvimento de conteúdo enquanto especialistas cuidam do marketing e vendas.
-</label>
-<svg width="21px" height="14px" class="check"> <polyline points="1,5 6,9 14,1"></polyline>
-</svg>
-</li>
-<li>
-<input type="checkbox" id="item-3">
-<label for="item-3" class="circulo"></label>
-<label for="item-3" class="texto">Necessita de suporte contínuo para adaptar e otimizar suas campanhas de marketing digital.</label>
-<svg width="21px" height="14px" class="check"> <polyline points="1,5 6,9 14,1"></polyline>
-</svg>
-</li>
-<li>
-<input type="checkbox" id="item-4">
-<label for="item-4" class="circulo"></label>
-<label for="item-4" class="texto">Não quer se preocupar com tarefas cansativas relacionadas ao operacional do seu negócio. </label>
-<svg width="21px" height="14px" class="check"> <polyline points="1,5 6,9 14,1"></polyline>
-</svg>
-</li>
-</ul>				</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-daf3363 e-con-full e-flex e-con e-child">
-</div>
-</div>
-</div>
+<section class="giro" data-cena="1"><div class="preso"><ol>
+<li><h3>Diagnóstico</h3><p>Estudamos o seu mercado e o seu momento.</p></li>
+<li><h3>Plano</h3><p>Uma estratégia feita para você.</p></li>
+<li><h3>Execução</h3><p>Tudo no ar, testado e medido.</p></li>
+<li><h3>Escala</h3><p>O que funciona recebe mais investimento.</p></li></ol></div></section>
 
-<!-- ===== Jornada na Get ===== -->
-<div class="el el-f3a5ad2 e-con-full timeline e-flex e-con e-parent" id="jornada">
-<div class="el el-39308ff e-con-full e-flex e-con e-child">
-<div class="el el-d0ee683 wd-initial wd-mobile-inherit texto3d w w-heading">
-<div class="box">
-<h2 class="titulo e-size-default">Descubra como será a sua jornada na Get:
-</h2>				</div>
-</div>
-</div>
-<div class="el el-bc997ca e-con-full containericone e-flex e-con e-child">
-<div class="el el-b19c2fb iconeanimado wd-inherit e-view-default w w-icon">
-<div class="box">
-<div class="e-icon-wrapper">
-<div class="e-icon">
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xodm="http://www.corel.com/coreldraw/odm/2003" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd" viewBox="10081.88 1168.3 9440.23 20834.55"> <g id="Camada_x0020_1">  <metadata id="CorelCorpID_0Corel-Layer"></metadata>  <path class="fil0 str0" d="M10081.88 1168.3c1491.15,73.94 2982.3,147.88 4310.16,329.65 1327.87,181.77 2492.44,471.38 3299.64,760.98 807.19,289.6 1257,579.21 1518.88,887.3 261.87,308.09 335.81,634.66 305,951.99 -30.81,317.34 -166.36,625.42 -702.44,1007.45 -536.07,382.03 -1472.66,838.01 -2485.81,1172.82 -1013.15,334.81 -2102.87,548.47 -3181.29,851.53 -1078.43,303.07 -2145.56,695.55 -2663.61,1318.89 -518.05,623.35 -487.02,1477.55 284.69,2132.4 771.7,654.86 2284.07,1110.35 3562.64,1504.71 1278.57,394.35 2323.33,727.56 3068.58,1011.98 745.24,284.42 1190.96,520.05 1506.42,928.91 315.47,408.85 500.67,990.94 368.38,1546.56 -132.29,555.63 -582.08,1084.79 -1381.24,1347.57 -799.17,262.78 -1947.7,259.17 -2826.98,445.3 -879.28,186.13 -1489.29,561.99 -1778.9,1366.37 -289.6,804.37 -258.79,2037.26 -227.98,3270.14"></path> </g></svg>			</div>
-</div>
-</div>
-</div>
-<div class="el el-98ebdd2 iconeanimado wd-inherit e-view-default w w-icon">
-<div class="box">
-<div class="e-icon-wrapper">
-<div class="e-icon">
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xodm="http://www.corel.com/coreldraw/odm/2003" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd" viewBox="10081.88 1168.3 9440.23 20834.55"> <g id="Camada_x0020_1">  <metadata id="CorelCorpID_0Corel-Layer"></metadata>  <path class="fil0 str0" d="M10081.88 1168.3c1491.15,73.94 2982.3,147.88 4310.16,329.65 1327.87,181.77 2492.44,471.38 3299.64,760.98 807.19,289.6 1257,579.21 1518.88,887.3 261.87,308.09 335.81,634.66 305,951.99 -30.81,317.34 -166.36,625.42 -702.44,1007.45 -536.07,382.03 -1472.66,838.01 -2485.81,1172.82 -1013.15,334.81 -2102.87,548.47 -3181.29,851.53 -1078.43,303.07 -2145.56,695.55 -2663.61,1318.89 -518.05,623.35 -487.02,1477.55 284.69,2132.4 771.7,654.86 2284.07,1110.35 3562.64,1504.71 1278.57,394.35 2323.33,727.56 3068.58,1011.98 745.24,284.42 1190.96,520.05 1506.42,928.91 315.47,408.85 500.67,990.94 368.38,1546.56 -132.29,555.63 -582.08,1084.79 -1381.24,1347.57 -799.17,262.78 -1947.7,259.17 -2826.98,445.3 -879.28,186.13 -1489.29,561.99 -1778.9,1366.37 -289.6,804.37 -258.79,2037.26 -227.98,3270.14"></path> </g></svg>			</div>
-</div>
-</div>
-</div>
-<div class="el el-97dcdb7 wd-inherit wd-mobile-inherit e-view-default w w-icon">
-<div class="box">
-<div class="e-icon-wrapper">
-<div class="e-icon">
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xodm="http://www.corel.com/coreldraw/odm/2003" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd" viewBox="10081.88 1168.3 9440.23 20834.55"> <g id="Camada_x0020_1">  <metadata id="CorelCorpID_0Corel-Layer"></metadata>  <path class="fil0 str0" d="M10081.88 1168.3c1491.15,73.94 2982.3,147.88 4310.16,329.65 1327.87,181.77 2492.44,471.38 3299.64,760.98 807.19,289.6 1257,579.21 1518.88,887.3 261.87,308.09 335.81,634.66 305,951.99 -30.81,317.34 -166.36,625.42 -702.44,1007.45 -536.07,382.03 -1472.66,838.01 -2485.81,1172.82 -1013.15,334.81 -2102.87,548.47 -3181.29,851.53 -1078.43,303.07 -2145.56,695.55 -2663.61,1318.89 -518.05,623.35 -487.02,1477.55 284.69,2132.4 771.7,654.86 2284.07,1110.35 3562.64,1504.71 1278.57,394.35 2323.33,727.56 3068.58,1011.98 745.24,284.42 1190.96,520.05 1506.42,928.91 315.47,408.85 500.67,990.94 368.38,1546.56 -132.29,555.63 -582.08,1084.79 -1381.24,1347.57 -799.17,262.78 -1947.7,259.17 -2826.98,445.3 -879.28,186.13 -1489.29,561.99 -1778.9,1366.37 -289.6,804.37 -258.79,2037.26 -227.98,3270.14"></path> </g></svg>			</div>
-</div>
-</div>
-</div>
-<div class="el el-a167d55 wd-initial e-transform w w-image">
-<div class="box">
-<img loading="lazy" width="573" height="1037" src="/assets/img/pin-01-1.svg" alt="" decoding="async">															</div>
-</div>
-<div class="el el-af96133 wd-initial scroll-top w w-image">
-<div class="box">
-<img loading="lazy" width="3290" height="6167" src="/assets/img/pin-02.svg" alt="" decoding="async">															</div>
-</div>
-<div class="el el-75ed1ef wd-initial scroll-top w w-image">
-<div class="box">
-<img loading="lazy" width="3775" height="6167" src="/assets/img/pin-03.svg" alt="" decoding="async">															</div>
-</div>
-<div class="el el-0480a3b wd-initial scroll-top w w-image">
-<div class="box">
-<img loading="lazy" width="2797" height="6167" src="/assets/img/pin-04.svg" alt="" decoding="async">															</div>
-</div>
-<div class="el el-7875721 wd-initial scroll-top w w-image">
-<div class="box">
-<img loading="lazy" width="3167" height="6167" src="/assets/img/pin-05.svg" alt="" decoding="async">															</div>
-</div>
-<div class="el el-867b87f wd-initial scroll-top w w-image">
-<div class="box">
-<img loading="lazy" width="2001" height="6167" src="/assets/img/pin-06.svg" alt="" decoding="async">															</div>
-</div>
-</div>
-<div class="el el-9e93389 e-hidden-tablet e-hidden-mobile w w-html">
-<div class="box">
-<canvas id="fumaca" aria-hidden="true"></canvas>
-</div>
-</div>
-</div>
+<section class="equipe" data-tema="claro"><div class="topo"><h2 class="sobe">Quem faz<br>a GET.</h2><p class="sobe">Agência de Belo Horizonte, no mercado desde outubro de 2022.</p></div>
+<div class="duo"><figure class="sobe"><img src="/img/davi.webp" alt="" width="960" height="1005" loading="lazy" decoding="async"><figcaption><h3>Davi Caputo</h3><p>Cofundador. Estratégia e anúncios de alta performance.</p></figcaption></figure>
+<figure class="sobe"><img src="/img/victor.webp" alt="" width="908" height="952" loading="lazy" decoding="async"><figcaption><h3>Victor Dumont</h3><p>Cofundador. Gestão de projetos, processos e pessoas.</p></figcaption></figure></div></section>
 
-<!-- ===== Processos ===== -->
-<div class="el el-b83b1df e-flex e-con-boxed e-con e-parent">
-<div class="e-con-inner">
-<div class="el el-38f97d4 e-con-full e-flex e-con e-child">
-<div class="el el-9e22123 e-align-center wd-auto scroll-top2 e-icon-list--layout-traditional e-list-item-link-full_width w w-icon-list">
-<div class="box">
-<ul class="e-icon-list-items">
-<li class="e-icon-list-item">
-<span class="e-icon-list-icon">
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xodm="http://www.corel.com/coreldraw/odm/2003" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd" viewBox="-0.02 0 1899.31 1960.87"> <g id="Camada_x0020_1">  <metadata id="CorelCorpID_0Corel-Layer"></metadata>  <g id="_1905594028128">   <path class="fil0" d="M720.94 1219.08c175.95,56.41 295.42,107.68 409.9,254.45 97.83,125.43 147.43,297.06 178.11,487.34l2.85 -5.97c0.2,-0.61 0.47,-1.36 0.67,-2.05l25.71 -130.64c9.89,-44.35 22.42,-87.14 36.83,-129.24 74.85,-218.71 193.88,-340.55 399.46,-431.59 30.73,-13.61 119.33,-40.08 124.82,-43.1l-112.43 -42.77c-89.96,-39.98 -168.69,-91.89 -237.44,-158.91 -65.55,-63.89 -121.06,-150.02 -160.32,-233.46 -29.89,-63.55 -53.79,-135.71 -70.36,-205.69 -1.44,-6.08 -2.43,-10.76 -3.8,-16.72 -0.48,-2.06 -1.54,-6.75 -2.21,-8.54 -4.56,-12.14 -0.6,-2.95 -4.1,-7.83 -18.45,104.42 -74.39,252.91 -132.03,339.04 -31.01,46.35 -34.71,49.68 -67.77,90.88 -22.87,28.5 -50.45,54.14 -78.31,77.7 -88.56,74.92 -182.21,125.55 -294.9,160.25l-14.69 6.88z"></path>   <path class="fil0" d="M-0 1543.09c18.56,12.78 131.54,26.57 216.79,136.04 50.86,65.31 78.16,159.41 94.88,258.63 2.79,-4.69 1.36,-1.29 3.21,-7.76 0.74,-2.55 1.26,-5.97 1.74,-8.64 1.24,-6.9 2.28,-13.07 3.55,-19.77 6.3,-33.17 16.27,-74.93 27.31,-105.46 47.96,-132.63 127.22,-205.94 259.98,-246.26l11.77 -3.99c6.97,-3.06 3.25,-1.46 5.33,-2.8 -16.3,-9.97 -62.51,-19.76 -114.48,-52.43 -70.68,-44.44 -119.61,-105.49 -156.04,-181.49 -19.08,-39.83 -29.09,-80.01 -40.96,-125.46 -15.4,41.81 -13.94,64.7 -41.5,124.68 -20.12,43.8 -39.79,72.24 -65.4,103.37 -35.95,43.68 -92.64,84.88 -145.34,107.91 -15.62,6.82 -48.84,16.34 -60.86,23.42z"></path>   <path class="fil0" d="M46.89 356.33c34.94,16.88 56.09,12.79 123.64,51.89 35.99,20.84 73.45,55.54 94.42,84.53 25.76,35.6 43.64,68.17 60.33,116.15 22.69,65.2 23.82,109.12 34.55,142.94 5.11,-12.12 10.84,-53.9 15.04,-71.7 17.79,-75.55 36.88,-125.42 79.74,-186.21 12.65,-17.94 25.71,-29.43 41.25,-45.73 11.47,-12.04 34.83,-27.09 51.34,-38.13 35.1,-23.48 80.62,-39.46 125.97,-52.95 -9.37,-8.11 -98.63,-30.93 -161.99,-87.58 -64.27,-57.48 -103.27,-117.94 -131.5,-203.49 -5.94,-18.01 -12.42,-51.74 -19.18,-66.05l-9.76 31.92c-9.13,34.07 -18.58,60.43 -33.13,92.22 -44.43,97.04 -114.37,165.11 -210.83,208.63 -12.01,5.42 -53.53,18.36 -59.89,23.56z"></path>  </g> </g></svg>						</span>
-<span class="e-icon-list-text">Processos</span>
-</li>
-</ul>
-</div>
-</div>
-<div class="el el-5a8065f wd-initial wd-mobile-inherit texto3d w w-heading">
-<div class="box">
-<h2 class="titulo e-size-default">Conheça detalhadamente cada etapa do processo</h2>				</div>
-</div>
-</div>
-<div class="el el-953f92a e-con-full e-flex e-con e-child">
-<div class="el el-e44e545 e-con-full e-flex e-con e-child">
-<div class="el el-4397aa6 e-con-full scroll-top2 e-flex e-con e-child">
-<div class="el el-56067be e-con-full bx2 e-flex e-con e-child">
-<div class="el el-7b6ec0d e-con-full bxa e-flex e-con e-child">
-<div class="el el-a6ec5d1 wd-initial w w-image">
-<div class="box">
-<img loading="lazy" width="874" height="1067" src="/assets/img/ico8.svg" alt="" decoding="async">															</div>
-</div>
-</div>
-</div>
-<div class="el el-59d0db0 wd-auto wd-mobile-inherit w w-heading">
-<div class="box">
-<h3 class="titulo e-size-default">Diagnóstico Geral
-</h3>				</div>
-</div>
-<div class="el el-24679fb wd-auto wd-mobile-initial w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Essa é a etapa em que fazemos uma análise completa do seu negócio e mercado, para identificar as dores, problemas, desejos e soluções com base no público alvo.
-</p>				</div>
-</div>
-</div>
-<div class="el el-238fdcb e-con-full scroll-top2 e-flex e-con e-child">
-<div class="el el-0f46861 e-con-full bx2 e-flex e-con e-child">
-<div class="el el-785ecea e-con-full bxa e-flex e-con e-child">
-<div class="el el-0127e4e wd-initial w w-image">
-<div class="box">
-<img loading="lazy" width="934" height="1038" src="/assets/img/ico9.svg" alt="" decoding="async">															</div>
-</div>
-</div>
-</div>
-<div class="el el-ab8981a wd-auto wd-mobile-inherit w w-heading">
-<div class="box">
-<h3 class="titulo e-size-default">Onboarding</h3>				</div>
-</div>
-<div class="el el-6b654d8 wd-auto wd-mobile-initial w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Após uma análise minuciosa do mercado e sua situação, iniciamos a etapa de onboarding, em que conhecemos mais do expert e sua essência, para definir pontos importantes para a criação de narrativas e storytelling.
-</p>				</div>
-</div>
-</div>
-<div class="el el-177d7da e-con-full scroll-top2 e-flex e-con e-child">
-<div class="el el-30eac49 e-con-full bx2 e-flex e-con e-child">
-<div class="el el-9f0b157 e-con-full bxa e-flex e-con e-child">
-<div class="el el-82f69e5 wd-initial w w-image">
-<div class="box">
-<img loading="lazy" width="1154" height="1091" src="/assets/img/ico10.svg" alt="" decoding="async">															</div>
-</div>
-</div>
-</div>
-<div class="el el-5d18cc8 wd-auto wd-mobile-inherit w w-heading">
-<div class="box">
-<h3 class="titulo e-size-default">Planejamento</h3>				</div>
-</div>
-<div class="el el-7505fb5 wd-auto wd-mobile-initial w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Com todos os dados em mãos, definimos a estratégia e elaboramos um plano de ação claro, para rapidamente dar início ao projeto e consequentemente, começar a ter os primeiros resultados.
-</p>				</div>
-</div>
-</div>
-</div>
-<div class="el el-0a72624 e-con-full e-flex e-con e-child">
-<div class="el el-f17d071 e-con-full scroll-top2 e-flex e-con e-child">
-<div class="el el-83fc60f e-con-full bx2 e-flex e-con e-child">
-<div class="el el-5c65a85 e-con-full bxa e-flex e-con e-child">
-<div class="el el-7c44414 wd-initial w w-image">
-<div class="box">
-<img loading="lazy" width="1464" height="1445" src="/assets/img/ico11.svg" alt="" decoding="async">															</div>
-</div>
-</div>
-</div>
-<div class="el el-7d78e4b wd-auto wd-mobile-inherit w w-heading">
-<div class="box">
-<h3 class="titulo e-size-default">Execução</h3>				</div>
-</div>
-<div class="el el-bb82dd7 wd-auto wd-mobile-initial w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Nessa etapa colocamos em prática tudo aquilo que foi planejado, organizando todas as ferramentas e materiais essenciais, colocando o projeto oficialmente no ar, realizando os principais testes e validações.
-</p>				</div>
-</div>
-</div>
-<div class="el el-0ce0439 e-con-full scroll-top2 e-flex e-con e-child">
-<div class="el el-c540b8e e-con-full bx2 e-flex e-con e-child">
-<div class="el el-fd06486 e-con-full bxa e-flex e-con e-child">
-<div class="el el-f626ab9 wd-initial w w-image">
-<div class="box">
-<img loading="lazy" width="353" height="489" src="/assets/img/ico02.svg" alt="" decoding="async">															</div>
-</div>
-</div>
-</div>
-<div class="el el-eacdb5c wd-auto wd-mobile-inherit w w-heading">
-<div class="box">
-<h3 class="titulo e-size-default">Otimização</h3>				</div>
-</div>
-<div class="el el-07c6363 wd-auto wd-mobile-initial w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Com os primeiros resultados, conseguimos, através da análise de métricas, entender tudo que é necessário para fazer com que o projeto seja aperfeiçoado, em todos os pontos. Conquistando assim, uma constância de resultados.
-</p>				</div>
-</div>
-</div>
-<div class="el el-d93b5a6 e-con-full scroll-top2 e-flex e-con e-child">
-<div class="el el-b24024d e-con-full bx2 e-flex e-con e-child">
-<div class="el el-d818cf6 e-con-full bxa e-flex e-con e-child">
-<div class="el el-b0e98db wd-initial w w-image">
-<div class="box">
-<img loading="lazy" width="1178" height="1180" src="/assets/img/ico12.svg" alt="" decoding="async">															</div>
-</div>
-</div>
-</div>
-<div class="el el-bf8b71a wd-auto wd-mobile-inherit w w-heading">
-<div class="box">
-<h3 class="titulo e-size-default">Escala</h3>				</div>
-</div>
-<div class="el el-6a8ca0c wd-auto wd-mobile-initial w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Com estratégias de tráfego pago, identificamos os melhores momentos para realizar a escala, fazendo com que os resultados que estavam constantes, passem a crescer cada vez mais!
-</p>				</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-
-<!-- ===== Faixa "Cases de sucesso" ===== -->
-<div class="el el-24d4820 e-con-full e-flex e-con e-parent">
-<div class="el el-897ba48 e-transform w w-heading" data-desliza="6">
-<div class="box">
-<p class="titulo e-size-default"><b>CASES DE SUCESSO</b> ∎ CASES DE SUCESSO  ∎ <b>CASES DE SUCESSO</b> ∎ CASES DE SUCESSO  ∎ <b>CASES DE SUCESSO</b> ∎ CASES DE SUCESSO  ∎ <b>CASES DE SUCESSO</b> ∎ CASES DE SUCESSO  ∎ <b>CASES DE SUCESSO</b> ∎ CASES DE SUCESSO  ∎ <b>CASES DE SUCESSO</b> ∎ CASES DE SUCESSO  ∎ <b>CASES DE SUCESSO</b> ∎ CASES DE SUCESSO  ∎ <b>CASES DE SUCESSO</b> ∎ CASES DE SUCESSO  ∎ <b>CASES DE SUCESSO</b> ∎ CASES DE SUCESSO  ∎ <b>CASES DE SUCESSO</b> ∎ CASES DE SUCESSO  ∎ <b>CASES DE SUCESSO</b> ∎ CASES DE SUCESSO  ∎ <b>CASES DE SUCESSO</b> ∎ CASES DE SUCESSO  ∎ <b>CASES DE SUCESSO</b> ∎ CASES DE SUCESSO  ∎ <b>CASES DE SUCESSO</b> ∎ CASES DE SUCESSO  ∎ <b>CASES DE SUCESSO</b> ∎ CASES DE SUCESSO  ∎ <b>CASES DE SUCESSO</b> ∎ CASES DE SUCESSO  ∎ <b>CASES DE SUCESSO</b> ∎ CASES DE SUCESSO  ∎ <b>CASES DE SUCESSO</b> ∎ CASES DE SUCESSO  ∎ <b>CASES DE SUCESSO</b> ∎ CASES DE SUCESSO  ∎ <b>CASES DE SUCESSO</b> ∎ CASES DE SUCESSO  ∎ </p>				</div>
-</div>
-</div>
-
-<!-- ===== Cases ===== -->
-<div class="el el-451f2d2 e-flex e-con-boxed e-con e-parent" id="cases">
-<div class="e-con-inner">
-<div class="el el-b691ac1 e-con-full e-flex e-con e-child">
-<div class="el el-b81b669 wd-initial wd-mobile-auto texto3d w w-heading">
-<div class="box">
-<h2 class="titulo e-size-default">Negócios que já ajudamos</h2>				</div>
-</div>
-<div class="el el-894cfb0 wd-initial wd-mobile-initial scroll-top2 w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Conheça alguns cases de sucesso que foram impulsionados através das estratégias da Get.</p>				</div>
-</div>
-</div>
-<div class="el el-7aeef69 e-con-full scroll-top2 e-flex e-con e-child">
-<div class="el el-e8597a3 wd-tablet-inherit e-pagination-type-bullets e-arrows-position-inside e-pagination-position-outside w w-n-carousel">
-<div class="box">
-<div class="e-n-carousel swiper" dir="ltr" data-carousel="stack" data-delay="5000" data-speed="500" data-view="1">
-<div class="swiper-wrapper" aria-live="off">
-<div class="swiper-slide">
-<div class="el el-0c1ea73 e-flex e-con-boxed e-con e-child">
-<div class="e-con-inner">
-<div class="el el-02619dc e-con-full inff e-flex e-con e-child">
-<div class="el el-fbbeede wd-initial wd-mobile-initial w w-image">
-<div class="box">
-<img loading="lazy" width="1017" height="2007" src="/assets/img/cllx2.webp" alt="" decoding="async">															</div>
-</div>
-<div class="el el-e9250e2 e-con-full e-flex e-con e-child">
-</div>
-</div>
-<div class="el el-6e72b6f e-con-full e-flex e-con e-child">
-<div class="el el-1db8293 e-align-center wd-auto inf1 e-icon-list--layout-traditional e-list-item-link-full_width w w-icon-list">
-<div class="box">
-<ul class="e-icon-list-items">
-<li class="e-icon-list-item">
-<span class="e-icon-list-icon">
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xodm="http://www.corel.com/coreldraw/odm/2003" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd" viewBox="-0.02 0 1899.31 1960.87"> <g id="Camada_x0020_1">  <metadata id="CorelCorpID_0Corel-Layer"></metadata>  <g id="_1905594028128">   <path class="fil0" d="M720.94 1219.08c175.95,56.41 295.42,107.68 409.9,254.45 97.83,125.43 147.43,297.06 178.11,487.34l2.85 -5.97c0.2,-0.61 0.47,-1.36 0.67,-2.05l25.71 -130.64c9.89,-44.35 22.42,-87.14 36.83,-129.24 74.85,-218.71 193.88,-340.55 399.46,-431.59 30.73,-13.61 119.33,-40.08 124.82,-43.1l-112.43 -42.77c-89.96,-39.98 -168.69,-91.89 -237.44,-158.91 -65.55,-63.89 -121.06,-150.02 -160.32,-233.46 -29.89,-63.55 -53.79,-135.71 -70.36,-205.69 -1.44,-6.08 -2.43,-10.76 -3.8,-16.72 -0.48,-2.06 -1.54,-6.75 -2.21,-8.54 -4.56,-12.14 -0.6,-2.95 -4.1,-7.83 -18.45,104.42 -74.39,252.91 -132.03,339.04 -31.01,46.35 -34.71,49.68 -67.77,90.88 -22.87,28.5 -50.45,54.14 -78.31,77.7 -88.56,74.92 -182.21,125.55 -294.9,160.25l-14.69 6.88z"></path>   <path class="fil0" d="M-0 1543.09c18.56,12.78 131.54,26.57 216.79,136.04 50.86,65.31 78.16,159.41 94.88,258.63 2.79,-4.69 1.36,-1.29 3.21,-7.76 0.74,-2.55 1.26,-5.97 1.74,-8.64 1.24,-6.9 2.28,-13.07 3.55,-19.77 6.3,-33.17 16.27,-74.93 27.31,-105.46 47.96,-132.63 127.22,-205.94 259.98,-246.26l11.77 -3.99c6.97,-3.06 3.25,-1.46 5.33,-2.8 -16.3,-9.97 -62.51,-19.76 -114.48,-52.43 -70.68,-44.44 -119.61,-105.49 -156.04,-181.49 -19.08,-39.83 -29.09,-80.01 -40.96,-125.46 -15.4,41.81 -13.94,64.7 -41.5,124.68 -20.12,43.8 -39.79,72.24 -65.4,103.37 -35.95,43.68 -92.64,84.88 -145.34,107.91 -15.62,6.82 -48.84,16.34 -60.86,23.42z"></path>   <path class="fil0" d="M46.89 356.33c34.94,16.88 56.09,12.79 123.64,51.89 35.99,20.84 73.45,55.54 94.42,84.53 25.76,35.6 43.64,68.17 60.33,116.15 22.69,65.2 23.82,109.12 34.55,142.94 5.11,-12.12 10.84,-53.9 15.04,-71.7 17.79,-75.55 36.88,-125.42 79.74,-186.21 12.65,-17.94 25.71,-29.43 41.25,-45.73 11.47,-12.04 34.83,-27.09 51.34,-38.13 35.1,-23.48 80.62,-39.46 125.97,-52.95 -9.37,-8.11 -98.63,-30.93 -161.99,-87.58 -64.27,-57.48 -103.27,-117.94 -131.5,-203.49 -5.94,-18.01 -12.42,-51.74 -19.18,-66.05l-9.76 31.92c-9.13,34.07 -18.58,60.43 -33.13,92.22 -44.43,97.04 -114.37,165.11 -210.83,208.63 -12.01,5.42 -53.53,18.36 -59.89,23.56z"></path>  </g> </g></svg>						</span>
-<span class="e-icon-list-text">Lançamento</span>
-</li>
-</ul>
-</div>
-</div>
-<div class="el el-3d4fe69 wd-auto wd-mobile-inherit inf2 w w-heading">
-<div class="box">
-<h3 class="titulo e-size-default">Curso de Pintura de Agulha</h3>				</div>
-</div>
-<div class="el el-5d64c6f wd-auto wd-mobile-auto inf3 w w-heading">
-<div class="box">
-<p class="titulo e-size-default"> (Técnica de Bordado)</p>				</div>
-</div>
-<div class="el el-686b481 e-con-full inf4 e-flex e-con e-child">
-<div class="el el-e868e1b wd-initial wd-mobile-initial w w-progress">
-<div class="box">
-<span class="e-title" id="e-progress-bar-e868e1b">
-Investimento			</span>
-<div aria-labelledby="e-progress-bar-e868e1b" class="e-progress-wrapper" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10">
-<div class="e-progress-bar" style="--fim:10%">
-<span class="e-progress-text"></span>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-bb08fc7 wd-initial wd-mobile-initial w w-progress">
-<div class="box">
-<span class="e-title" id="e-progress-bar-bb08fc7">
-ROI			</span>
-<div aria-labelledby="e-progress-bar-bb08fc7" class="e-progress-wrapper" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80">
-<div class="e-progress-bar" style="--fim:80%">
-<span class="e-progress-text"></span>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-e89cdf7 wd-initial wd-mobile-initial w w-progress">
-<div class="box">
-<span class="e-title" id="e-progress-bar-e89cdf7">
-Faturamento			</span>
-<div aria-labelledby="e-progress-bar-e89cdf7" class="e-progress-wrapper" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90">
-<div class="e-progress-bar" style="--fim:90%">
-<span class="e-progress-text"></span>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-849cd3a wd-initial wd-mobile-inherit wd-laptop-initial inf5 w w-heading">
-<div class="box">
-<p class="titulo e-size-default">No primeiro lançamento de Ayeska Hübner, investimos apenas R$5.000,00 e alcançamos um faturamento superior a R$250.000,00, resultando em um ROI excepcional de 50 vezes. Esse sucesso foi alcançado através de uma combinação estratégica de antecipação de mercado, aproveitamento da demanda reprimida e uma abordagem de lançamento simplificada, mas eficaz. Este case demonstra que, com uma estratégia bem planejada e execução precisa, é possível obter resultados extraordinários sem a necessidade de complexidade excessiva.
-</p>				</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="swiper-slide">
-<div class="el el-0ddf2cc e-flex e-con-boxed e-con e-child">
-<div class="e-con-inner">
-<div class="el el-f014e2f e-con-full inff e-flex e-con e-child">
-<div class="el el-3c5e598 wd-initial wd-mobile-initial w w-image">
-<div class="box">
-<img loading="lazy" width="1017" height="2007" src="/assets/img/cllx2.webp" alt="" decoding="async">															</div>
-</div>
-<div class="el el-ad2bb0c e-con-full e-flex e-con e-child">
-</div>
-</div>
-<div class="el el-026de72 e-con-full e-flex e-con e-child">
-<div class="el el-a40e861 e-align-center wd-auto inf1 e-icon-list--layout-traditional e-list-item-link-full_width w w-icon-list">
-<div class="box">
-<ul class="e-icon-list-items">
-<li class="e-icon-list-item">
-<span class="e-icon-list-icon">
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xodm="http://www.corel.com/coreldraw/odm/2003" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd" viewBox="-0.02 0 1899.31 1960.87"> <g id="Camada_x0020_1">  <metadata id="CorelCorpID_0Corel-Layer"></metadata>  <g id="_1905594028128">   <path class="fil0" d="M720.94 1219.08c175.95,56.41 295.42,107.68 409.9,254.45 97.83,125.43 147.43,297.06 178.11,487.34l2.85 -5.97c0.2,-0.61 0.47,-1.36 0.67,-2.05l25.71 -130.64c9.89,-44.35 22.42,-87.14 36.83,-129.24 74.85,-218.71 193.88,-340.55 399.46,-431.59 30.73,-13.61 119.33,-40.08 124.82,-43.1l-112.43 -42.77c-89.96,-39.98 -168.69,-91.89 -237.44,-158.91 -65.55,-63.89 -121.06,-150.02 -160.32,-233.46 -29.89,-63.55 -53.79,-135.71 -70.36,-205.69 -1.44,-6.08 -2.43,-10.76 -3.8,-16.72 -0.48,-2.06 -1.54,-6.75 -2.21,-8.54 -4.56,-12.14 -0.6,-2.95 -4.1,-7.83 -18.45,104.42 -74.39,252.91 -132.03,339.04 -31.01,46.35 -34.71,49.68 -67.77,90.88 -22.87,28.5 -50.45,54.14 -78.31,77.7 -88.56,74.92 -182.21,125.55 -294.9,160.25l-14.69 6.88z"></path>   <path class="fil0" d="M-0 1543.09c18.56,12.78 131.54,26.57 216.79,136.04 50.86,65.31 78.16,159.41 94.88,258.63 2.79,-4.69 1.36,-1.29 3.21,-7.76 0.74,-2.55 1.26,-5.97 1.74,-8.64 1.24,-6.9 2.28,-13.07 3.55,-19.77 6.3,-33.17 16.27,-74.93 27.31,-105.46 47.96,-132.63 127.22,-205.94 259.98,-246.26l11.77 -3.99c6.97,-3.06 3.25,-1.46 5.33,-2.8 -16.3,-9.97 -62.51,-19.76 -114.48,-52.43 -70.68,-44.44 -119.61,-105.49 -156.04,-181.49 -19.08,-39.83 -29.09,-80.01 -40.96,-125.46 -15.4,41.81 -13.94,64.7 -41.5,124.68 -20.12,43.8 -39.79,72.24 -65.4,103.37 -35.95,43.68 -92.64,84.88 -145.34,107.91 -15.62,6.82 -48.84,16.34 -60.86,23.42z"></path>   <path class="fil0" d="M46.89 356.33c34.94,16.88 56.09,12.79 123.64,51.89 35.99,20.84 73.45,55.54 94.42,84.53 25.76,35.6 43.64,68.17 60.33,116.15 22.69,65.2 23.82,109.12 34.55,142.94 5.11,-12.12 10.84,-53.9 15.04,-71.7 17.79,-75.55 36.88,-125.42 79.74,-186.21 12.65,-17.94 25.71,-29.43 41.25,-45.73 11.47,-12.04 34.83,-27.09 51.34,-38.13 35.1,-23.48 80.62,-39.46 125.97,-52.95 -9.37,-8.11 -98.63,-30.93 -161.99,-87.58 -64.27,-57.48 -103.27,-117.94 -131.5,-203.49 -5.94,-18.01 -12.42,-51.74 -19.18,-66.05l-9.76 31.92c-9.13,34.07 -18.58,60.43 -33.13,92.22 -44.43,97.04 -114.37,165.11 -210.83,208.63 -12.01,5.42 -53.53,18.36 -59.89,23.56z"></path>  </g> </g></svg>						</span>
-<span class="e-icon-list-text">Lançamento</span>
-</li>
-</ul>
-</div>
-</div>
-<div class="el el-87ace84 wd-auto wd-mobile-inherit inf2 w w-heading">
-<div class="box">
-<h3 class="titulo e-size-default"> Curso cAHos</h3>				</div>
-</div>
-<div class="el el-d312d7e wd-auto wd-mobile-auto inf3 w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Ayeska Hübner</p>				</div>
-</div>
-<div class="el el-ffa90f5 e-con-full inf4 e-flex e-con e-child">
-<div class="el el-76e368b wd-initial wd-mobile-initial w w-progress">
-<div class="box">
-<span class="e-title" id="e-progress-bar-76e368b">
-Investimento			</span>
-<div aria-labelledby="e-progress-bar-76e368b" class="e-progress-wrapper" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30">
-<div class="e-progress-bar" style="--fim:30%">
-<span class="e-progress-text"></span>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-96ad243 wd-initial wd-mobile-initial w w-progress">
-<div class="box">
-<span class="e-title" id="e-progress-bar-96ad243">
-ROI			</span>
-<div aria-labelledby="e-progress-bar-96ad243" class="e-progress-wrapper" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80">
-<div class="e-progress-bar" style="--fim:80%">
-<span class="e-progress-text"></span>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-5c1b9b7 wd-initial wd-mobile-initial w w-progress">
-<div class="box">
-<span class="e-title" id="e-progress-bar-5c1b9b7">
-Faturamento			</span>
-<div aria-labelledby="e-progress-bar-5c1b9b7" class="e-progress-wrapper" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90">
-<div class="e-progress-bar" style="--fim:90%">
-<span class="e-progress-text"></span>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-5323cb3 wd-initial wd-mobile-inherit wd-laptop-initial inf5 w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Mais uma vez, com um baixo investimento em tráfego de apenas R$10.000,00, conseguimos alcançar um faturamento de R$ 230.000,00, resultando em um ROI de mais de 23x.
-Este case mostra como é possível atingir grandes resultados com uma estratégia bem definida, focada na segmentação precisa do público, construção de uma boa narrativa e na apresentação de uma boa oferta, mesmo em nichos específicos.
-Após isso, já fizemos vários lançamentos, e com isso, obtemos um faturamento maior que R$1.000.000,00!
-</p>				</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="swiper-slide">
-<div class="el el-5556e8b e-flex e-con-boxed e-con e-child">
-<div class="e-con-inner">
-<div class="el el-f8ba39f e-con-full inff e-flex e-con e-child">
-<div class="el el-c66bc6d wd-initial wd-mobile-initial w w-image">
-<div class="box">
-<img loading="lazy" width="1017" height="2007" src="/assets/img/cllx2.webp" alt="" decoding="async">															</div>
-</div>
-<div class="el el-14d51c5 e-con-full e-flex e-con e-child">
-</div>
-</div>
-<div class="el el-6ed85b7 e-con-full e-flex e-con e-child">
-<div class="el el-afa829a e-align-center wd-auto inf1 e-icon-list--layout-traditional e-list-item-link-full_width w w-icon-list">
-<div class="box">
-<ul class="e-icon-list-items">
-<li class="e-icon-list-item">
-<span class="e-icon-list-icon">
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xodm="http://www.corel.com/coreldraw/odm/2003" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd" viewBox="-0.02 0 1899.31 1960.87"> <g id="Camada_x0020_1">  <metadata id="CorelCorpID_0Corel-Layer"></metadata>  <g id="_1905594028128">   <path class="fil0" d="M720.94 1219.08c175.95,56.41 295.42,107.68 409.9,254.45 97.83,125.43 147.43,297.06 178.11,487.34l2.85 -5.97c0.2,-0.61 0.47,-1.36 0.67,-2.05l25.71 -130.64c9.89,-44.35 22.42,-87.14 36.83,-129.24 74.85,-218.71 193.88,-340.55 399.46,-431.59 30.73,-13.61 119.33,-40.08 124.82,-43.1l-112.43 -42.77c-89.96,-39.98 -168.69,-91.89 -237.44,-158.91 -65.55,-63.89 -121.06,-150.02 -160.32,-233.46 -29.89,-63.55 -53.79,-135.71 -70.36,-205.69 -1.44,-6.08 -2.43,-10.76 -3.8,-16.72 -0.48,-2.06 -1.54,-6.75 -2.21,-8.54 -4.56,-12.14 -0.6,-2.95 -4.1,-7.83 -18.45,104.42 -74.39,252.91 -132.03,339.04 -31.01,46.35 -34.71,49.68 -67.77,90.88 -22.87,28.5 -50.45,54.14 -78.31,77.7 -88.56,74.92 -182.21,125.55 -294.9,160.25l-14.69 6.88z"></path>   <path class="fil0" d="M-0 1543.09c18.56,12.78 131.54,26.57 216.79,136.04 50.86,65.31 78.16,159.41 94.88,258.63 2.79,-4.69 1.36,-1.29 3.21,-7.76 0.74,-2.55 1.26,-5.97 1.74,-8.64 1.24,-6.9 2.28,-13.07 3.55,-19.77 6.3,-33.17 16.27,-74.93 27.31,-105.46 47.96,-132.63 127.22,-205.94 259.98,-246.26l11.77 -3.99c6.97,-3.06 3.25,-1.46 5.33,-2.8 -16.3,-9.97 -62.51,-19.76 -114.48,-52.43 -70.68,-44.44 -119.61,-105.49 -156.04,-181.49 -19.08,-39.83 -29.09,-80.01 -40.96,-125.46 -15.4,41.81 -13.94,64.7 -41.5,124.68 -20.12,43.8 -39.79,72.24 -65.4,103.37 -35.95,43.68 -92.64,84.88 -145.34,107.91 -15.62,6.82 -48.84,16.34 -60.86,23.42z"></path>   <path class="fil0" d="M46.89 356.33c34.94,16.88 56.09,12.79 123.64,51.89 35.99,20.84 73.45,55.54 94.42,84.53 25.76,35.6 43.64,68.17 60.33,116.15 22.69,65.2 23.82,109.12 34.55,142.94 5.11,-12.12 10.84,-53.9 15.04,-71.7 17.79,-75.55 36.88,-125.42 79.74,-186.21 12.65,-17.94 25.71,-29.43 41.25,-45.73 11.47,-12.04 34.83,-27.09 51.34,-38.13 35.1,-23.48 80.62,-39.46 125.97,-52.95 -9.37,-8.11 -98.63,-30.93 -161.99,-87.58 -64.27,-57.48 -103.27,-117.94 -131.5,-203.49 -5.94,-18.01 -12.42,-51.74 -19.18,-66.05l-9.76 31.92c-9.13,34.07 -18.58,60.43 -33.13,92.22 -44.43,97.04 -114.37,165.11 -210.83,208.63 -12.01,5.42 -53.53,18.36 -59.89,23.56z"></path>  </g> </g></svg>						</span>
-<span class="e-icon-list-text">Perpétuo</span>
-</li>
-</ul>
-</div>
-</div>
-<div class="el el-eaecfc5 wd-auto wd-mobile-inherit inf2 w w-heading">
-<div class="box">
-<h3 class="titulo e-size-default">Mercado de contrabaixo</h3>				</div>
-</div>
-<div class="el el-62fc4c4 wd-auto wd-mobile-auto inf3 w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Diego RandI</p>				</div>
-</div>
-<div class="el el-c7592a9 e-con-full inf4 e-flex e-con e-child">
-<div class="el el-9e26387 wd-initial wd-mobile-initial w w-progress">
-<div class="box">
-<span class="e-title" id="e-progress-bar-9e26387">
-Investimento			</span>
-<div aria-labelledby="e-progress-bar-9e26387" class="e-progress-wrapper" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40">
-<div class="e-progress-bar" style="--fim:40%">
-<span class="e-progress-text"></span>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-bf77f7c wd-initial wd-mobile-initial w w-progress">
-<div class="box">
-<span class="e-title" id="e-progress-bar-bf77f7c">
-ROI			</span>
-<div aria-labelledby="e-progress-bar-bf77f7c" class="e-progress-wrapper" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80">
-<div class="e-progress-bar" style="--fim:80%">
-<span class="e-progress-text"></span>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-bb222b3 wd-initial wd-mobile-initial w w-progress">
-<div class="box">
-<span class="e-title" id="e-progress-bar-bb222b3">
-Faturamento			</span>
-<div aria-labelledby="e-progress-bar-bb222b3" class="e-progress-wrapper" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90">
-<div class="e-progress-bar" style="--fim:90%">
-<span class="e-progress-text"></span>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-89ead91 wd-initial wd-mobile-inherit wd-laptop-initial inf5 w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Diego Randi é baixista e músico profissional há mais de 18 anos, tendo ensinado milhares de alunos pelo mundo. Já participou de grandes projetos de música, DVDs e gravações, mas encontrou seu verdadeiro caminho na educação musical. Em nossa parceria, geramos um faturamento superior a R$ 330.000,00. Combinando projetos de vendas contínuas e picos estratégicos, proporcionamos um crescimento constante e sustentável. Utilizamos estratégias validadas de vendas, garantindo resultados consistentes e maximizando o potencial do projeto do Diego Randi.
-</p>				</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="e-swiper-button e-swiper-button-prev" role="button" tabindex="0" aria-label="Anterior">
-<svg aria-hidden="true" class="e-font-icon-svg e-fas-arrow-left" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M257.5 445.1l-22.2 22.2c-9.4 9.4-24.6 9.4-33.9 0L7 273c-9.4-9.4-9.4-24.6 0-33.9L201.4 44.7c9.4-9.4 24.6-9.4 33.9 0l22.2 22.2c9.5 9.5 9.3 25-.4 34.3L136.6 216H424c13.3 0 24 10.7 24 24v32c0 13.3-10.7 24-24 24H136.6l120.5 114.8c9.8 9.3 10 24.8.4 34.3z"></path></svg>			</div>
-<div class="e-swiper-button e-swiper-button-next" role="button" tabindex="0" aria-label="Próximo">
-<svg aria-hidden="true" class="e-font-icon-svg e-fas-arrow-right" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M190.5 66.9l22.2-22.2c9.4-9.4 24.6-9.4 33.9 0L441 239c9.4 9.4 9.4 24.6 0 33.9L246.6 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.2-22.2c-9.5-9.5-9.3-25 .4-34.3L311.4 296H24c-13.3 0-24-10.7-24-24v-32c0-13.3 10.7-24 24-24h287.4L190.9 101.2c-9.8-9.3-10-24.8-.4-34.3z"></path></svg>			</div>
-<div class="swiper-pagination"></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-
-<!-- ===== Card Agência Get (texto digitado) ===== -->
-<div class="el el-397b6f3 e-flex e-con-boxed e-con e-parent">
-<div class="e-con-inner">
-<div class="el el-823a3dd e-con-full e-flex e-con e-child">
-<div class="el el-e48647a e-con-full e-flex e-con e-child">
-<div class="el el-c30ae6c e-con-full e-flex e-con e-child">
-<div class="el el-ef1be01 e-con-full e-flex e-con e-child">
-<div class="el el-8c00b64 w w-html">
-<div class="box">
-<div class="estrelasx" aria-hidden="true"><i></i><i></i><i></i></div>				</div>
-</div>
-</div>
-<div class="el el-5af2179 e-con-full e-flex e-con e-child">
-</div>
-<div class="el el-7981463 wd-initial bpa w w-image">
-<div class="box">
-<img loading="lazy" width="676" height="676" src="/assets/img/lp1.webp" alt="Agência Get" decoding="async">															</div>
-</div>
-</div>
-<div class="el el-5c0949c wd-auto wd-mobile-auto w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Agência Get</p>				</div>
-</div>
-<div class="el el-e33a1b7 e-con-full scroll-top2 e-flex e-con e-child">
-<div class="el el-28d3ebe w w-html">
-<div class="box">
-<h2>
-<a class="typewrite" data-frases="[&quot;Multiplicando resultados&quot;,&quot;Potencializando conhecimento&quot;]">
-<span class="wrap">Multiplicando resultados</span>
-</a>
-</h2>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-b91d219 e-con-full e-transform e-flex e-con e-child">
-<div class="el el-7b7ac73 e-con-full e-flex e-con e-child">
-</div>
-</div>
-</div>
-</div>
-</div>
-
-<!-- ===== Diferenciais (celular na mão) ===== -->
-<div class="el el-14ce270 e-con-full imersao e-flex e-con e-parent">
-<div class="el el-edea953 e-con-full e-flex e-con e-child">
-<div class="el el-5f27e41 wd-initial wd-mobile-auto texto3d w w-heading">
-<div class="box">
-<h2 class="titulo e-size-default">Conheça os nossos diferenciais</h2>				</div>
-</div>
-</div>
-<div class="el el-a7f4fe2 e-con-full scroll-top2 e-transform e-flex e-con e-child">
-<div class="el el-e776483 w w-image">
-<div class="box">
-<img loading="lazy" width="3508" height="2481" src="/assets/img/cll-4.webp" alt="" srcset="/assets/img/cll-4-800.webp 800w, /assets/img/cll-4.webp 1500w" sizes="(max-width:3508px) 100vw, 3508px" decoding="async">															</div>
-</div>
-<div class="el el-5ba03c3 e-transform e-arrows-position-inside w w-image-carousel">
-<div class="box">
-<div class="e-image-carousel-wrapper swiper" dir="ltr" data-carousel="stack" data-delay="1000" data-speed="3000" data-view="3">
-<div class="e-image-carousel swiper-wrapper" aria-live="off">
-<div class="swiper-slide"><figure class="swiper-slide-inner"><img src="/assets/img/car4.webp" alt="car4" width="1400" height="671" srcset="/assets/img/car4-800.webp 800w, /assets/img/car4.webp 1400w" sizes="(max-width:1400px) 100vw, 1400px" loading="lazy" decoding="async"></figure></div><div class="swiper-slide"><figure class="swiper-slide-inner"><img src="/assets/img/car3.webp" alt="car3" width="1400" height="671" srcset="/assets/img/car3-800.webp 800w, /assets/img/car3.webp 1400w" sizes="(max-width:1400px) 100vw, 1400px" loading="lazy" decoding="async"></figure></div><div class="swiper-slide"><figure class="swiper-slide-inner"><img src="/assets/img/car2.webp" alt="car2" width="1400" height="671" srcset="/assets/img/car2-800.webp 800w, /assets/img/car2.webp 1400w" sizes="(max-width:1400px) 100vw, 1400px" loading="lazy" decoding="async"></figure></div><div class="swiper-slide"><figure class="swiper-slide-inner"><img src="/assets/img/car1.webp" alt="car1" width="1400" height="671" srcset="/assets/img/car1-800.webp 800w, /assets/img/car1.webp 1400w" sizes="(max-width:1400px) 100vw, 1400px" loading="lazy" decoding="async"></figure></div>			</div>
-<div class="e-swiper-button e-swiper-button-prev" role="button" tabindex="0" aria-label="Anterior">
-<svg aria-hidden="true" class="e-font-icon-svg e-fas-arrow-left" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M257.5 445.1l-22.2 22.2c-9.4 9.4-24.6 9.4-33.9 0L7 273c-9.4-9.4-9.4-24.6 0-33.9L201.4 44.7c9.4-9.4 24.6-9.4 33.9 0l22.2 22.2c9.5 9.5 9.3 25-.4 34.3L136.6 216H424c13.3 0 24 10.7 24 24v32c0 13.3-10.7 24-24 24H136.6l120.5 114.8c9.8 9.3 10 24.8.4 34.3z"></path></svg>					</div>
-<div class="e-swiper-button e-swiper-button-next" role="button" tabindex="0" aria-label="Próximo">
-<svg aria-hidden="true" class="e-font-icon-svg e-fas-arrow-right" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M190.5 66.9l22.2-22.2c9.4-9.4 24.6-9.4 33.9 0L441 239c9.4 9.4 9.4 24.6 0 33.9L246.6 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.2-22.2c-9.5-9.5-9.3-25 .4-34.3L311.4 296H24c-13.3 0-24-10.7-24-24v-32c0-13.3 10.7-24 24-24h287.4L190.9 101.2c-9.8-9.3-10-24.8-.4-34.3z"></path></svg>					</div>
-</div>
-</div>
-</div>
-<div class="el el-d092f4d e-con-full e-flex e-con e-child">
-<div class="el el-697b37c w w-html">
-<div class="box">
-<div class="estrelasx" aria-hidden="true"><i></i><i></i><i></i></div>				</div>
-</div>
-</div>
-</div>
-</div>
-
-<!-- ===== Transição escuro > claro ===== -->
-<div class="el el-9b0df4e e-con-full brilho3 e-transform e-flex e-con e-parent">
-<div class="el el-850bdf4 brilho33 w w-image">
-<div class="box">
-<img loading="lazy" width="4136" height="1196" src="/assets/img/lpx2-1.webp" alt="" srcset="/assets/img/lpx2-1-800.webp 800w, /assets/img/lpx2-1.webp 2048w" sizes="(max-width:4136px) 100vw, 4136px" decoding="async">															</div>
-</div>
-</div>
-
-<!-- ===== Equipe ===== -->
-<div class="el el-e9d0c6b imersao2 e-flex e-con-boxed e-con e-parent" id="cards">
-<div class="e-con-inner">
-<div class="el el-6997184 e-con-full scroll-top2 e-flex e-con e-child" id="equipe">
-<div class="el el-c5b1148 e-flex e-con-boxed e-con e-child">
-<div class="e-con-inner">
-<div class="el el-8d6684b wd-initial texto3d w w-heading">
-<div class="box">
-<h2 class="titulo e-size-default">Não somos apenas uma equipe de marketing digital, somos seus parceiros de co-produção dedicados a maximizar os resultados do seu negócio.
-</h2>				</div>
-</div>
-<div class="el el-7e6900e wd-initial scroll-to w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Especializados em estratégias de marketing de alto impacto, tanto para lançamentos quanto para modelos perpétuos, ajudamos educadores e empreendedores a transformar conhecimento em negócios lucrativos e sustentáveis.
-</p>				</div>
-</div>
-</div>
-</div>
-<div class="el el-0b541fe e-flex e-con-boxed e-con e-child">
-<div class="e-con-inner">
-<div class="el el-308d208 e-con-full card gh e-flex e-con e-child">
-<div class="el el-8407cf7 e-con-full card-content e-flex e-con e-child">
-<div class="el el-ec8380b wd-initial w w-image">
-<div class="box">
-<img loading="lazy" width="1058" height="1108" src="/assets/img/f1.webp" alt="Davi Caputo" srcset="/assets/img/f1-800.webp 800w, /assets/img/f1.webp 1058w" sizes="(max-width:1058px) 100vw, 1058px" decoding="async">															</div>
-</div>
-<div class="el el-040afed e-flex e-con-boxed e-con e-child">
-<div class="e-con-inner">
-<div class="el el-a5d82e9 e-con-full e-flex e-con e-child">
-<div class="el el-945f846 wd-initial bio2 w w-image">
-<div class="box">
-<img loading="lazy" width="800" height="838" src="/assets/img/f1-978x1024.webp" alt="" srcset="/assets/img/f1-978x1024-800.webp 800w, /assets/img/f1-978x1024.webp 978w" sizes="(max-width:800px) 100vw, 800px" decoding="async">															</div>
-</div>
-<div class="el el-bd04e71 wd-initial bio w w-image">
-<div class="box">
-<img loading="lazy" width="800" height="838" src="/assets/img/f2-978x1024.webp" alt="Davi Caputo" srcset="/assets/img/f2-978x1024-800.webp 800w, /assets/img/f2-978x1024.webp 978w" sizes="(max-width:800px) 100vw, 800px" decoding="async">															</div>
-</div>
-<div class="el el-4f05c6c e-icon-list--layout-traditional e-list-item-link-full_width w w-icon-list">
-<div class="box">
-<ul class="e-icon-list-items">
-<li class="e-icon-list-item">
-<span class="e-icon-list-icon">
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xodm="http://www.corel.com/coreldraw/odm/2003" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd" viewBox="0.01 0 5059.76 5843.96"> <g id="Camada_x0020_1">  <metadata id="CorelCorpID_0Corel-Layer"></metadata>  <path class="fil0" d="M1751.49 3682.25c-7.45,7.85 -103.88,58.03 -122.57,71.19 -64.46,45.35 -125.68,98.8 -170.21,161.93 -28.89,40.96 -53.94,80 -72.72,125.5 -6.95,16.85 -15.65,28.56 -20.77,45.89 -10.37,35.12 -24.15,60.72 -30.25,100.98 -3.1,20.47 1.39,44.15 -4.9,63.14 -12.77,38.55 -8.96,122.99 -2.02,162.15 3.32,18.74 2.27,47.18 6.72,69.05 8.46,41.63 16.07,80.14 31.48,120.42 4.18,10.91 4.88,8 9.88,25.04 4.48,15.26 5.69,13.19 9.89,29.71 7.23,28.43 33.74,75.84 45.8,101.35 20.59,43.55 52.66,107.85 81.71,144.6 10.29,13.01 17.8,30.73 28.8,45.75l48.25 64.37c21.95,32.95 96.31,116.88 122.54,142.83l187.82 186.48c13.11,10.36 28.33,21.61 40.93,33.43l39.33 34.91c7.82,6.39 13.75,8.99 22.43,16.52 7.45,6.45 11.61,13.1 19.43,19.3l239.26 171.28c0.68,0.4 1.57,0.92 2.25,1.31 30.77,17.9 55.68,43.78 86.94,60.33l75.33 38.8c41.22,17.51 72.77,36.07 115.92,50.35 34.76,11.51 64.04,26.81 103.36,31.91 13.22,1.71 17.18,6.61 42.18,10.68 20.06,3.27 1.16,-1.47 13.41,6.05 17.35,10.64 106.77,13.3 132.39,19.48 52.85,12.74 154.5,5.47 212.66,-1.57 67.74,-8.18 59.35,0.75 131.88,-18.98 28.75,-7.82 63.96,-8.13 92.3,-17.75 40.91,-13.88 104.84,-27.55 150.54,-40.97l172.01 -54.24c19.12,-9.18 38.89,-11.19 79.13,-29.48 9.03,-4.11 2.59,-1.08 12.93,-4.22l102.68 -32.19c33.89,-8.89 163.22,-56.86 197.03,-64.36 45.28,-10.05 135,-45.69 171.44,-55.07 31.33,-8.06 55.37,-19.15 82.68,-30l53.13 -21.02c20.12,-7.15 33.36,-17.6 51.17,-23.03 21.7,-6.62 85.52,-35.46 103.29,-49.48 8.76,-6.9 11.21,-11.06 21.02,-17.73 8.77,-5.96 13.17,-6.74 22.79,-12.49l26.76 -18.79c56.66,-36.54 114.26,-84.42 162.35,-131.51l205.35 -261.24c3.03,-6.34 3.55,-5.81 8.07,-12.96 24.41,-38.62 44.77,-82.52 63.14,-123.63l32.16 -92.54c0.38,-0.85 0.74,-1.79 1.08,-2.69 0.35,-0.93 0.58,-1.9 0.9,-2.86 7.89,-23.74 16.88,-44.32 22.81,-71.99l14.45 -59.61c10.88,-28.97 17.27,-94.83 22.23,-129.67 10.14,-71.11 13.6,-216.85 4.12,-291.33 -3.33,-26.12 -6.97,-37.94 -8.26,-66.43 -1.04,-23.13 -7.05,-37.98 -10.98,-63.26 -2.9,-18.68 -5.22,-10.17 -9.52,-24.62 -3.55,-11.93 -1.45,-22.11 -4.99,-34.41 -10.74,-37.3 -20.57,-78.52 -35.09,-117.37l-72.76 -227.48c-6.04,-23.71 -12.85,-33.33 -18.72,-55.29 -12.86,-48.05 -31.5,-93.22 -46.48,-140.63 -14.74,-46.66 -35,-130.11 -55.44,-171.14 -11.82,-23.72 -38.63,-133.11 -52.47,-171.03 -3.18,-8.69 -1.04,-0.59 -4.89,-12.95l-15.24 -43.9c-3.06,-11.72 -6.13,-18.42 -9.27,-30l-31.16 -95.88c-2.03,-7.27 -1.66,-9.61 -4.34,-17.43l-65.96 -194.74c-14.51,-40.11 -40.09,-91.51 -66.42,-124.78 -7.23,-9.14 -9.59,-9.17 -16.88,-18.14 -39.25,-48.38 -85.54,-95.34 -144.92,-121.24 -20.91,-9.12 -24.25,-16.62 -47.5,-25.41 -71.97,-27.19 -108.12,-34.77 -191.88,-34.96l-7.07 -0.01c-40.14,-0.09 -81.04,4.41 -118.81,13.28 -14.65,3.44 -7.81,4.55 -18.06,8.69 -7.48,3.02 -12.49,2.5 -19.98,4.99 -72.35,24.08 -76.48,37.48 -121.42,65.53 -31.5,19.66 -34.23,28.46 -54.77,0.14l-23.57 -29.17c-44.39,-46.74 -56.09,-57.61 -110.47,-94.58 -53.2,-36.17 -122.04,-59.08 -185.02,-72.83 -11.89,-2.6 -23.39,-1.94 -35.85,-3.61 -38.78,-5.19 -97.11,-3.22 -137.84,2.98l-56.94 16.32c-17.81,6.79 -35.72,12.41 -56.03,18.74 -23.33,7.27 -75.77,37.85 -94.73,53.96 -103.77,88.16 -50.46,85.12 -123.37,44.58 -27.83,-15.48 -55.27,-38.83 -87.47,-46.88 -36.95,-9.23 -18.81,-11.4 -82.4,-21.47 -4.09,-0.65 -10.35,-3.47 -16.05,-6.25l-10.61 -3.92c-3.77,-0.71 -10.07,-0.8 -14.07,-0.92 -17.62,-0.53 -35.56,-0.66 -53.2,-0.76 -66.87,-0.38 -100.39,0.31 -161.4,20.44 -38.2,12.61 -54.44,17.08 -91.11,39.76 -13.16,8.14 -21.19,11.54 -34.09,19.27 -15.38,9.2 -14.48,18.44 -34.99,18.85 -0.6,-0.8 -1.3,-3.13 -1.53,-2.58l-4.96 -10.29c-2.18,-5.46 -3.44,-9.68 -5.45,-15.42l-50.97 -157.66c-6.27,-22.95 -15.14,-38.3 -21.04,-63.46 -12.07,-51.5 -41.84,-110.99 -52.39,-155.26 -7.11,-29.82 -19.68,-55.97 -21.24,-63.19 -8.26,-38.33 -21.37,-75.46 -34.45,-111.24l-14.88 -49.37c-4.46,-12.81 -7.06,-17.44 -12.61,-29 -14.45,-30.08 -24.65,-89.23 -41,-124.85 -7.43,-16.19 -3.77,-15.7 -8.98,-33.55 -6.22,-21.3 -16.2,-40.87 -25.69,-59.76 -9.9,-19.72 -19.78,-36.91 -31.51,-53.11 -5.82,-8.04 -12.37,-15.17 -18.95,-23.4 -6.49,-8.13 -14.22,-15.76 -18.73,-22.89 -38.42,-60.71 -109.76,-91.21 -169.61,-124.91 -50.87,-28.65 -59.06,-17.89 -93.3,-30.64 -54.7,-20.36 -137.47,-11.12 -192.8,-5.74 -34.58,3.36 -69.7,14.32 -96.12,27.85 -22.71,11.63 -54.19,20.01 -86.61,41.08l-26.22 19.67c-64.35,45.16 -118.36,109.02 -152.4,179.55l-14.2 28.04c-15.68,32.91 -35.51,137.8 -35.67,174.79 -0.2,46.26 2.69,106.48 18.02,148.97 7.17,19.86 11.81,42.38 19.65,61.47l46.05 145.08c2.31,7.26 2.1,10.36 4.68,16.81 19.33,48.4 33.14,106.53 50.52,158.18 7.24,21.52 15.12,40.9 21.88,62.37l20.88 63.72c3.39,11.17 5.19,21.17 8.39,31.44l31.96 94.49c8.87,22.47 10.53,47.38 31.06,96.3 6.22,14.83 4.13,19.45 8.93,34.19 8.66,26.58 58.05,166.27 61.94,189.05 5.24,30.66 38.84,101.04 42.99,121.26l61.52 193.66c7.86,22.03 9.98,40.95 19.63,62.03 6.87,15 5.06,15.91 10.53,31.45l29.94 97.94c6.06,17.1 4.72,12.32 9.16,34.38l31.5 91.6c5.51,22.08 14.28,41.19 21.04,63.49 3.47,11.43 6.86,19.16 10.33,32.3 4.12,15.58 7.17,16.12 11.12,30.46 5.86,21.32 18.16,42.64 19.27,65.32zm-200.73 -2050.57c-23.46,11.11 -52.76,52.6 -61.82,76.75 -40.05,106.8 36.16,212.13 65.72,337.01l35.8 105.54c27.97,80.16 49.03,164.3 77.69,244.66l20.12 68.61c3.24,8.1 2.07,8.21 4.56,17.51 5,18.67 14.5,29.03 19.57,50.08 7.07,29.37 17.99,53.92 24.21,82.5 3.41,15.69 6.34,9.7 9.57,25.62 6.21,30.57 1.77,6.9 8.85,25.62l28.65 80.24c6.24,14.85 12.58,39.52 16.84,53.94 5.83,19.73 10.68,32.84 19.25,51.13 8.54,18.22 9.55,38.85 15.49,59.29l96.33 295.29c7.97,38.16 36.25,90.44 43.58,137.54l4.46 0.27c0.01,-0 0.08,-0.28 0.2,-0.27 18.89,83.5 55.5,161.85 70.36,224.43l38.83 124.25c4.78,10.39 3.65,12.98 7.53,24.39l30.65 100.95c3.91,10 6.04,7.43 10.72,23.49l48.84 145.01c6.17,19.75 8.15,33.31 14.02,54.54l41.42 123.99c3.01,7.22 5.61,17.83 7.49,24.05 12.56,41.48 -0.76,93.82 -25.7,128.86 -48.26,67.79 -166.96,93.76 -245.01,14.87 -20.54,-20.76 -45.62,-87.41 -50.84,-112.68l-24.31 -66.59c-0.33,-0.73 -0.8,-1.64 -1.14,-2.35l-9.44 -25.18c-9.78,-30.03 -27.21,-109.41 -39.8,-130.45 -13.24,-0.78 -15.3,2.05 -22.65,6.69 -6.34,4.01 -12.53,7.71 -19.7,12.25 -38.52,24.38 -73.42,53.38 -98.15,92.01l-45.31 82.51c-3.31,6.61 -1.09,0.56 -5.05,8.64 -12.53,25.6 -20.7,60.42 -22.87,90.02 -2.05,27.97 -5.03,99.82 4.43,122.38 8.99,21.46 11.56,53.84 18.6,76.88 3.6,11.77 4.77,8.11 8.49,23.09l36.8 89.77c22.58,52.37 83.69,160.48 118.3,200.15 20.65,23.67 34.99,46.76 57.12,70.25l59.07 67.73c15.72,21.49 43.7,45.12 63.07,64.41 31.31,31.18 61.46,67.24 95.31,95.2 35.73,29.52 67.74,60.06 104.17,86.81 5.53,4.06 12.6,8.12 18.45,13.51 7.12,6.56 10.43,11.55 17.87,17.3l54.25 41.28c23.1,18.67 51.99,34.21 75.84,51.49l35.1 28.09c32.1,20.34 110.81,75.49 135.72,86.62 6.55,2.92 13.8,7.16 21.02,10.81 9.56,4.83 10.46,5.23 21.55,10.53 7.6,3.64 4.36,2.4 9.21,4.9l14.28 7.15c0.67,0.38 1.5,0.99 2.16,1.36l165.19 50.33c23.5,4.59 23.91,8.4 54.29,9.45 45.96,1.58 66.22,9.76 116.58,9.48 41.48,-0.23 77.38,-5.29 119.31,-8.54l208.48 -45.08c33.3,-8.33 60.23,-21.59 94.2,-31.81 16.25,-4.89 29.76,-10.77 47.14,-16.27l97.97 -29.9c47.97,-19.72 56.92,-16.63 98.63,-29.7 9.94,-3.12 5.53,-4.33 22.83,-8.94 15.7,-4.18 7.01,-2.45 20.66,-9.44 12.19,-6.25 33.71,-10.94 49.82,-14.44 24.56,-5.33 68.67,-24.53 95.57,-34.19 45.15,-16.22 90.19,-25.6 145.04,-46.11l96.83 -30.61c16.55,-5.88 31.3,-9.56 47.31,-16.3 15.09,-6.35 33.37,-9.44 47.92,-16.02 14.66,-6.63 29.75,-12.37 44.98,-18.69l150.73 -85.66c40.78,-29.07 78.57,-54.47 116.74,-91.97 54.88,-53.92 72.5,-73.78 117.92,-136.67 16.38,-22.68 38.12,-53.23 49.99,-77.01 5.25,-10.51 2.36,-12.1 9.07,-23.24 7.01,-11.64 8.91,-7.88 13.1,-17.97l18.65 -45.22c7.77,-14.59 11.93,-29.89 17.89,-46.18l38 -120.44c2.63,-9.95 2.1,-18.81 3.62,-29.15l20.78 -103.39c2.2,-123.14 2.68,-235.49 -30.81,-352.42l-16.5 -46.17c-2.73,-8.77 -3.75,-17.48 -6.32,-25.98 -2.56,-8.46 -5.11,-14.62 -7.64,-24.51 -8.61,-33.62 -21.29,-62.55 -31.97,-94.63 -10.32,-30.99 -15.54,-68.49 -29.08,-99.12 -19.66,-44.49 -27.44,-97.3 -47.31,-143.38l-30.75 -96.43c-11.16,-23.18 -39,-112.73 -47.58,-147.2l-155.62 -480.28c-3.41,-10.64 -3.72,-15.98 -6.74,-26.13 -4.53,-15.23 -3.8,-0.37 -9.93,-20.39 -10.76,-35.18 -15.63,-47.84 -34.27,-76.26 -15.28,-23.29 -20.09,-23.63 -44.82,-38.98 -36.83,-22.87 -49.49,-30.22 -95.82,-30.68 -9.93,-0.1 -50.76,3.7 -57.5,6.23l-13.08 7.57c-39.96,20.5 -62.25,42.7 -87.74,81.39 -16.41,24.91 -32.85,95.81 -17.38,132.92l48.39 141.64c3.21,8.59 3.61,16.72 6.57,26.11 16,50.7 10.13,117.31 -26.5,155.73 -22.38,23.47 -36.38,33.22 -63.84,45.85 -7.1,3.26 -6.25,1.99 -14.66,3.8 -19.54,4.21 -30.83,10.74 -57.32,7.38 -22.03,-2.8 -8.51,-3.71 -23.77,-7.99l-18.16 -2.98c-31.12,-8.18 -60.54,-35.39 -79.39,-59.75l-28.08 -65.8c-9.65,-52.9 -14.76,-45.47 -22.6,-73.57l-53.64 -169.54c-3.56,-9.98 -6.06,-12.92 -8.91,-22.41l-43.35 -150.49c-2.89,-15.46 -4.02,-10.77 -8.66,-20.87 -24.7,-53.75 -23.17,-89.82 -99.07,-127.17 -153.15,-75.38 -289.75,83.38 -253.88,204.51l21.71 73.68c16.99,32.18 52.49,170.57 72.78,212.97l29.56 98.53c2.2,11 2.21,51.63 0.41,62.93 -9.8,61.48 -66.92,123.15 -131.17,125.67 -39.88,1.56 -74.58,-1.34 -109.6,-19.78 -23.69,-12.49 -47.55,-44.94 -58.4,-68.64 -5.01,-10.95 -3.81,-13.03 -7.76,-24.52l-115.67 -346.1c-7.45,-20.82 -9.99,-45.52 -18.01,-64.19 -11.98,-27.87 -20.77,-65.73 -32.35,-94.58 -8.63,-21.5 -6.98,-25.01 -21.06,-42.52 -20.05,-24.95 -21.94,-29 -47.01,-48.3 -58.58,-45.12 -165.29,-37.39 -217.38,12.67 -49.46,47.53 -76.49,115.31 -55.31,185.51 5,16.58 10.21,34.59 14.48,49.76 3.33,11.85 10.6,35.95 15.84,47.41 5.52,12.05 12.84,34.55 15.92,47.81l37.35 121.82c10.77,19.25 17.67,48.09 25.65,69.21 21.9,57.92 30.47,97.66 11.52,158.12 -33.88,108.05 -181.67,126.7 -251.01,63.96 -10.97,-9.93 -20.35,-22.56 -28.22,-35.54 -37.13,-61.23 -71.9,-213.83 -98.22,-283.71 -3.06,-8.13 -7.38,-15.75 -9.32,-21.52 -3.46,-10.29 -3.87,-15.49 -7.45,-24.47l-14.35 -50.34c-5.58,-15.99 -4.06,-21.9 -10.27,-35.27 -0.37,-0.8 -0.86,-1.67 -1.2,-2.53l-2.95 -12.2c-7,-29.6 -24.4,-62.97 -33.11,-92.41 -16.93,-57.18 -50.16,-145.53 -61.62,-198.38 -4.08,-18.84 1.54,-9.1 -6.96,-23.3 -13.67,-22.85 -36.66,-119.85 -44.03,-132.75 -0.34,-0.58 -1,-1.38 -1.34,-1.97 -2.02,-3.44 -1.98,-2.99 -3.73,-6.52 -11.64,-23.49 -15.78,-47.68 -23.1,-72.29 -4.42,-14.85 -12.71,-32.13 -16.56,-46.76l-77.44 -241.15c-10.81,-33.06 -44.55,-119.24 -44.85,-146.47 -16.27,-11.01 -18.72,-45.83 -29.37,-73.7 -4.18,-10.94 -7.69,-26.55 -12.2,-36.56 -23.92,-53.18 -41.88,-141.31 -62.18,-185.82l-42.04 -56.03c-32.43,-28.48 -37.58,-23.74 -65.63,-34.08 -29.21,-10.77 -48.62,-14.35 -87.23,-6.93 -39.04,7.5 -43.75,20.41 -68.46,28.23zm-992.4 -1211.41c-15.18,3.83 -14.77,5.67 -29.39,9.72 -83.11,23.05 -150.23,157.58 -52.17,255.21l128.11 158.01c13.94,17.46 25.06,27.41 37.83,43.27l125.56 157.42c7,7.63 13.64,13.09 22.06,20.53 16.42,14.5 29.43,21.84 52.73,28.97 23.29,7.13 41.43,14.7 72.78,6.79 20.47,-5.16 28.51,-5.56 45.19,-14.65 0.38,-0.21 5.72,-3.1 6.91,-3.81 0.7,-0.41 1.61,-0.92 2.29,-1.34l4.33 -2.85c60.81,-41.43 84.04,-97.17 68.31,-170.52 -9.71,-45.28 -69.87,-107.49 -101.46,-142.32 -7.45,-8.22 -8.31,-14.7 -15.74,-23.33l-130.08 -155.61c-6.58,-10.68 -8.32,-13.49 -16.09,-23.09 -23.39,-28.92 -16.29,-12.6 -33.65,-36.66 -32.82,-45.45 -56.64,-85.76 -111.51,-103.42 -19.99,-6.43 -55.5,-7.49 -76.01,-2.32zm2046.36 14.78c-45.29,15.94 -36.91,3.5 -80.24,37.08l-156.15 129.74c-14.74,12.81 -27,26.07 -43.01,38.21l-149.82 119.06c-101.29,84.8 -94.23,207.22 4.95,271.94 24.98,16.3 79.54,23.45 121.64,10.9 52.83,-15.75 44.86,-17.38 87.36,-54.94l133.44 -109.87c39.36,-26.48 12.06,-6.47 45.55,-36.14l49.48 -38.79c60.74,-61.29 176.79,-101.16 166.91,-229.94 -1.26,-16.4 -12.5,-48.61 -20.31,-61.56 -19.92,-33.04 -52.95,-62.61 -89.75,-72.13 -19.68,-5.09 -46.78,-11.75 -70.07,-3.56zm-1017.63 -430.97c-29.15,10.03 -35.04,1.52 -72.17,34.3 -4.98,4.4 -12.67,10.58 -18.72,16.51 -54.23,53.22 -38.23,159.33 -53.54,229.32 -3.55,16.22 -3.08,49.32 -4.93,66.11 -5.32,48.1 -17.73,153.62 -18.84,197.42 -1.12,44.51 -18.3,76.79 -2.23,133.56 4.69,16.57 11.73,36.33 22.41,48.73 9.52,11.05 23.86,25.53 36.75,34.25 71.53,48.38 181.85,29.6 223.61,-50.47 25.21,-48.33 23.95,-98.62 25.98,-152.06 0.87,-22.86 6.67,-38.39 10.14,-58.01l23.33 -263.62c3.25,-83.4 16.13,-35.65 0.09,-130.42 -3.14,-18.54 -15.02,-33.4 -23.57,-47.06 -27.71,-44.25 -103.83,-73.87 -148.31,-58.56zm-1587.04 1579.05c0,21.04 -1.02,49.02 7.32,66.66 14.58,30.82 39.43,65.97 72.02,79.88 47.03,20.08 68.21,21.34 132.09,24.27 19.59,0.9 32.82,4.9 52.66,7.3 19.97,2.41 38.61,1.88 59.17,4.07l110.4 10.28c45.97,3.33 44.43,8.17 113.56,10.46 43.41,1.43 134.89,34.18 197.44,-37.36 27.82,-31.82 22.82,-22.81 35.05,-53.43 10.59,-26.52 9.36,-55.95 7.35,-84.11 -3.24,-45.37 -57.02,-115.59 -126.7,-121.21 -19.37,-1.56 -33.86,-5.94 -54.36,-8.55 -18.34,-2.34 -39.22,-1.94 -55.98,-3.82 -19.96,-2.25 -37.45,-5.79 -56.11,-7.48 -19.32,-1.75 -38.94,-0.17 -58.29,-2.48 -19.53,-2.33 -35.4,-7.18 -54.58,-8.49 -19.94,-1.36 -40.08,-0.82 -57.47,-2.91l-168.77 -17.9c-67.6,0.11 -154.8,59.44 -154.8,144.85zm1550.71 48.55c24.71,-7.81 29.41,-20.72 68.46,-28.23 38.62,-7.42 58.03,-3.84 87.23,6.93 28.04,10.34 33.2,5.61 65.63,34.08l42.04 56.03c20.3,44.51 38.26,132.64 62.18,185.82 4.51,10.01 8.02,25.63 12.2,36.56 10.65,27.86 13.11,62.68 29.37,73.7 -1.5,-27.88 -46.63,-141.69 -54.03,-176.43l-19.33 -53.93c-10.76,-39.56 -22.4,-75.37 -45.43,-106.55 -4.45,-6.02 -21.57,-20.59 -25.35,-23.9 -36.88,-32.23 -105.04,-55.74 -154.24,-40.04 -13.67,4.37 -60.37,13.08 -68.72,35.95z"></path> </g></svg>						</span>
-<span class="e-icon-list-text">Toque para interagir</span>
-</li>
-</ul>
-</div>
-</div>
-</div>
-<div class="el el-3e6f359 wd-auto t2 w w-heading">
-<div class="box">
-<h3 class="titulo e-size-default">Davi Caputo
-</h3>				</div>
-</div>
-<div class="el el-3d700a9 wd-initial t2 w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Co-founder | Gestor estratégico
-</p>				</div>
-</div>
-<div class="el el-fb9a33f wd-initial t2 w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Há mais de 4 anos atuando no marketing digital em diversos projetos de lançamentos e perpétuos, principalmente em áreas relacionadas a estratégia e gestão de anúncios online de alta performance.
-</p>				</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-b5c558e e-con-full card gh2 e-flex e-con e-child">
-<div class="el el-a0566dd e-con-full card-content e-flex e-con e-child">
-<div class="el el-dbeaa79 wd-initial w w-image">
-<div class="box">
-<img loading="lazy" width="908" height="952" src="/assets/img/f3.webp" alt="Victor Dumont" srcset="/assets/img/f3-800.webp 800w, /assets/img/f3.webp 908w" sizes="(max-width:908px) 100vw, 908px" decoding="async">															</div>
-</div>
-<div class="el el-1d1030c e-flex e-con-boxed e-con e-child">
-<div class="e-con-inner">
-<div class="el el-3c77a7f e-con-full e-flex e-con e-child">
-<div class="el el-520306e wd-initial bio2 w w-image">
-<div class="box">
-<img loading="lazy" width="800" height="839" src="/assets/img/f3.webp" alt="Victor Dumont" srcset="/assets/img/f3-800.webp 800w, /assets/img/f3.webp 908w" sizes="(max-width:800px) 100vw, 800px" decoding="async">															</div>
-</div>
-<div class="el el-e3f66b1 wd-initial bio w w-image">
-<div class="box">
-<img loading="lazy" width="800" height="839" src="/assets/img/f4.webp" alt="Victor Dumont" srcset="/assets/img/f4-800.webp 800w, /assets/img/f4.webp 908w" sizes="(max-width:800px) 100vw, 800px" decoding="async">															</div>
-</div>
-<div class="el el-48cbcbf e-icon-list--layout-traditional e-list-item-link-full_width w w-icon-list">
-<div class="box">
-<ul class="e-icon-list-items">
-<li class="e-icon-list-item">
-<span class="e-icon-list-icon">
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xodm="http://www.corel.com/coreldraw/odm/2003" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd" viewBox="0.01 0 5059.76 5843.96"> <g id="Camada_x0020_1">  <metadata id="CorelCorpID_0Corel-Layer"></metadata>  <path class="fil0" d="M1751.49 3682.25c-7.45,7.85 -103.88,58.03 -122.57,71.19 -64.46,45.35 -125.68,98.8 -170.21,161.93 -28.89,40.96 -53.94,80 -72.72,125.5 -6.95,16.85 -15.65,28.56 -20.77,45.89 -10.37,35.12 -24.15,60.72 -30.25,100.98 -3.1,20.47 1.39,44.15 -4.9,63.14 -12.77,38.55 -8.96,122.99 -2.02,162.15 3.32,18.74 2.27,47.18 6.72,69.05 8.46,41.63 16.07,80.14 31.48,120.42 4.18,10.91 4.88,8 9.88,25.04 4.48,15.26 5.69,13.19 9.89,29.71 7.23,28.43 33.74,75.84 45.8,101.35 20.59,43.55 52.66,107.85 81.71,144.6 10.29,13.01 17.8,30.73 28.8,45.75l48.25 64.37c21.95,32.95 96.31,116.88 122.54,142.83l187.82 186.48c13.11,10.36 28.33,21.61 40.93,33.43l39.33 34.91c7.82,6.39 13.75,8.99 22.43,16.52 7.45,6.45 11.61,13.1 19.43,19.3l239.26 171.28c0.68,0.4 1.57,0.92 2.25,1.31 30.77,17.9 55.68,43.78 86.94,60.33l75.33 38.8c41.22,17.51 72.77,36.07 115.92,50.35 34.76,11.51 64.04,26.81 103.36,31.91 13.22,1.71 17.18,6.61 42.18,10.68 20.06,3.27 1.16,-1.47 13.41,6.05 17.35,10.64 106.77,13.3 132.39,19.48 52.85,12.74 154.5,5.47 212.66,-1.57 67.74,-8.18 59.35,0.75 131.88,-18.98 28.75,-7.82 63.96,-8.13 92.3,-17.75 40.91,-13.88 104.84,-27.55 150.54,-40.97l172.01 -54.24c19.12,-9.18 38.89,-11.19 79.13,-29.48 9.03,-4.11 2.59,-1.08 12.93,-4.22l102.68 -32.19c33.89,-8.89 163.22,-56.86 197.03,-64.36 45.28,-10.05 135,-45.69 171.44,-55.07 31.33,-8.06 55.37,-19.15 82.68,-30l53.13 -21.02c20.12,-7.15 33.36,-17.6 51.17,-23.03 21.7,-6.62 85.52,-35.46 103.29,-49.48 8.76,-6.9 11.21,-11.06 21.02,-17.73 8.77,-5.96 13.17,-6.74 22.79,-12.49l26.76 -18.79c56.66,-36.54 114.26,-84.42 162.35,-131.51l205.35 -261.24c3.03,-6.34 3.55,-5.81 8.07,-12.96 24.41,-38.62 44.77,-82.52 63.14,-123.63l32.16 -92.54c0.38,-0.85 0.74,-1.79 1.08,-2.69 0.35,-0.93 0.58,-1.9 0.9,-2.86 7.89,-23.74 16.88,-44.32 22.81,-71.99l14.45 -59.61c10.88,-28.97 17.27,-94.83 22.23,-129.67 10.14,-71.11 13.6,-216.85 4.12,-291.33 -3.33,-26.12 -6.97,-37.94 -8.26,-66.43 -1.04,-23.13 -7.05,-37.98 -10.98,-63.26 -2.9,-18.68 -5.22,-10.17 -9.52,-24.62 -3.55,-11.93 -1.45,-22.11 -4.99,-34.41 -10.74,-37.3 -20.57,-78.52 -35.09,-117.37l-72.76 -227.48c-6.04,-23.71 -12.85,-33.33 -18.72,-55.29 -12.86,-48.05 -31.5,-93.22 -46.48,-140.63 -14.74,-46.66 -35,-130.11 -55.44,-171.14 -11.82,-23.72 -38.63,-133.11 -52.47,-171.03 -3.18,-8.69 -1.04,-0.59 -4.89,-12.95l-15.24 -43.9c-3.06,-11.72 -6.13,-18.42 -9.27,-30l-31.16 -95.88c-2.03,-7.27 -1.66,-9.61 -4.34,-17.43l-65.96 -194.74c-14.51,-40.11 -40.09,-91.51 -66.42,-124.78 -7.23,-9.14 -9.59,-9.17 -16.88,-18.14 -39.25,-48.38 -85.54,-95.34 -144.92,-121.24 -20.91,-9.12 -24.25,-16.62 -47.5,-25.41 -71.97,-27.19 -108.12,-34.77 -191.88,-34.96l-7.07 -0.01c-40.14,-0.09 -81.04,4.41 -118.81,13.28 -14.65,3.44 -7.81,4.55 -18.06,8.69 -7.48,3.02 -12.49,2.5 -19.98,4.99 -72.35,24.08 -76.48,37.48 -121.42,65.53 -31.5,19.66 -34.23,28.46 -54.77,0.14l-23.57 -29.17c-44.39,-46.74 -56.09,-57.61 -110.47,-94.58 -53.2,-36.17 -122.04,-59.08 -185.02,-72.83 -11.89,-2.6 -23.39,-1.94 -35.85,-3.61 -38.78,-5.19 -97.11,-3.22 -137.84,2.98l-56.94 16.32c-17.81,6.79 -35.72,12.41 -56.03,18.74 -23.33,7.27 -75.77,37.85 -94.73,53.96 -103.77,88.16 -50.46,85.12 -123.37,44.58 -27.83,-15.48 -55.27,-38.83 -87.47,-46.88 -36.95,-9.23 -18.81,-11.4 -82.4,-21.47 -4.09,-0.65 -10.35,-3.47 -16.05,-6.25l-10.61 -3.92c-3.77,-0.71 -10.07,-0.8 -14.07,-0.92 -17.62,-0.53 -35.56,-0.66 -53.2,-0.76 -66.87,-0.38 -100.39,0.31 -161.4,20.44 -38.2,12.61 -54.44,17.08 -91.11,39.76 -13.16,8.14 -21.19,11.54 -34.09,19.27 -15.38,9.2 -14.48,18.44 -34.99,18.85 -0.6,-0.8 -1.3,-3.13 -1.53,-2.58l-4.96 -10.29c-2.18,-5.46 -3.44,-9.68 -5.45,-15.42l-50.97 -157.66c-6.27,-22.95 -15.14,-38.3 -21.04,-63.46 -12.07,-51.5 -41.84,-110.99 -52.39,-155.26 -7.11,-29.82 -19.68,-55.97 -21.24,-63.19 -8.26,-38.33 -21.37,-75.46 -34.45,-111.24l-14.88 -49.37c-4.46,-12.81 -7.06,-17.44 -12.61,-29 -14.45,-30.08 -24.65,-89.23 -41,-124.85 -7.43,-16.19 -3.77,-15.7 -8.98,-33.55 -6.22,-21.3 -16.2,-40.87 -25.69,-59.76 -9.9,-19.72 -19.78,-36.91 -31.51,-53.11 -5.82,-8.04 -12.37,-15.17 -18.95,-23.4 -6.49,-8.13 -14.22,-15.76 -18.73,-22.89 -38.42,-60.71 -109.76,-91.21 -169.61,-124.91 -50.87,-28.65 -59.06,-17.89 -93.3,-30.64 -54.7,-20.36 -137.47,-11.12 -192.8,-5.74 -34.58,3.36 -69.7,14.32 -96.12,27.85 -22.71,11.63 -54.19,20.01 -86.61,41.08l-26.22 19.67c-64.35,45.16 -118.36,109.02 -152.4,179.55l-14.2 28.04c-15.68,32.91 -35.51,137.8 -35.67,174.79 -0.2,46.26 2.69,106.48 18.02,148.97 7.17,19.86 11.81,42.38 19.65,61.47l46.05 145.08c2.31,7.26 2.1,10.36 4.68,16.81 19.33,48.4 33.14,106.53 50.52,158.18 7.24,21.52 15.12,40.9 21.88,62.37l20.88 63.72c3.39,11.17 5.19,21.17 8.39,31.44l31.96 94.49c8.87,22.47 10.53,47.38 31.06,96.3 6.22,14.83 4.13,19.45 8.93,34.19 8.66,26.58 58.05,166.27 61.94,189.05 5.24,30.66 38.84,101.04 42.99,121.26l61.52 193.66c7.86,22.03 9.98,40.95 19.63,62.03 6.87,15 5.06,15.91 10.53,31.45l29.94 97.94c6.06,17.1 4.72,12.32 9.16,34.38l31.5 91.6c5.51,22.08 14.28,41.19 21.04,63.49 3.47,11.43 6.86,19.16 10.33,32.3 4.12,15.58 7.17,16.12 11.12,30.46 5.86,21.32 18.16,42.64 19.27,65.32zm-200.73 -2050.57c-23.46,11.11 -52.76,52.6 -61.82,76.75 -40.05,106.8 36.16,212.13 65.72,337.01l35.8 105.54c27.97,80.16 49.03,164.3 77.69,244.66l20.12 68.61c3.24,8.1 2.07,8.21 4.56,17.51 5,18.67 14.5,29.03 19.57,50.08 7.07,29.37 17.99,53.92 24.21,82.5 3.41,15.69 6.34,9.7 9.57,25.62 6.21,30.57 1.77,6.9 8.85,25.62l28.65 80.24c6.24,14.85 12.58,39.52 16.84,53.94 5.83,19.73 10.68,32.84 19.25,51.13 8.54,18.22 9.55,38.85 15.49,59.29l96.33 295.29c7.97,38.16 36.25,90.44 43.58,137.54l4.46 0.27c0.01,-0 0.08,-0.28 0.2,-0.27 18.89,83.5 55.5,161.85 70.36,224.43l38.83 124.25c4.78,10.39 3.65,12.98 7.53,24.39l30.65 100.95c3.91,10 6.04,7.43 10.72,23.49l48.84 145.01c6.17,19.75 8.15,33.31 14.02,54.54l41.42 123.99c3.01,7.22 5.61,17.83 7.49,24.05 12.56,41.48 -0.76,93.82 -25.7,128.86 -48.26,67.79 -166.96,93.76 -245.01,14.87 -20.54,-20.76 -45.62,-87.41 -50.84,-112.68l-24.31 -66.59c-0.33,-0.73 -0.8,-1.64 -1.14,-2.35l-9.44 -25.18c-9.78,-30.03 -27.21,-109.41 -39.8,-130.45 -13.24,-0.78 -15.3,2.05 -22.65,6.69 -6.34,4.01 -12.53,7.71 -19.7,12.25 -38.52,24.38 -73.42,53.38 -98.15,92.01l-45.31 82.51c-3.31,6.61 -1.09,0.56 -5.05,8.64 -12.53,25.6 -20.7,60.42 -22.87,90.02 -2.05,27.97 -5.03,99.82 4.43,122.38 8.99,21.46 11.56,53.84 18.6,76.88 3.6,11.77 4.77,8.11 8.49,23.09l36.8 89.77c22.58,52.37 83.69,160.48 118.3,200.15 20.65,23.67 34.99,46.76 57.12,70.25l59.07 67.73c15.72,21.49 43.7,45.12 63.07,64.41 31.31,31.18 61.46,67.24 95.31,95.2 35.73,29.52 67.74,60.06 104.17,86.81 5.53,4.06 12.6,8.12 18.45,13.51 7.12,6.56 10.43,11.55 17.87,17.3l54.25 41.28c23.1,18.67 51.99,34.21 75.84,51.49l35.1 28.09c32.1,20.34 110.81,75.49 135.72,86.62 6.55,2.92 13.8,7.16 21.02,10.81 9.56,4.83 10.46,5.23 21.55,10.53 7.6,3.64 4.36,2.4 9.21,4.9l14.28 7.15c0.67,0.38 1.5,0.99 2.16,1.36l165.19 50.33c23.5,4.59 23.91,8.4 54.29,9.45 45.96,1.58 66.22,9.76 116.58,9.48 41.48,-0.23 77.38,-5.29 119.31,-8.54l208.48 -45.08c33.3,-8.33 60.23,-21.59 94.2,-31.81 16.25,-4.89 29.76,-10.77 47.14,-16.27l97.97 -29.9c47.97,-19.72 56.92,-16.63 98.63,-29.7 9.94,-3.12 5.53,-4.33 22.83,-8.94 15.7,-4.18 7.01,-2.45 20.66,-9.44 12.19,-6.25 33.71,-10.94 49.82,-14.44 24.56,-5.33 68.67,-24.53 95.57,-34.19 45.15,-16.22 90.19,-25.6 145.04,-46.11l96.83 -30.61c16.55,-5.88 31.3,-9.56 47.31,-16.3 15.09,-6.35 33.37,-9.44 47.92,-16.02 14.66,-6.63 29.75,-12.37 44.98,-18.69l150.73 -85.66c40.78,-29.07 78.57,-54.47 116.74,-91.97 54.88,-53.92 72.5,-73.78 117.92,-136.67 16.38,-22.68 38.12,-53.23 49.99,-77.01 5.25,-10.51 2.36,-12.1 9.07,-23.24 7.01,-11.64 8.91,-7.88 13.1,-17.97l18.65 -45.22c7.77,-14.59 11.93,-29.89 17.89,-46.18l38 -120.44c2.63,-9.95 2.1,-18.81 3.62,-29.15l20.78 -103.39c2.2,-123.14 2.68,-235.49 -30.81,-352.42l-16.5 -46.17c-2.73,-8.77 -3.75,-17.48 -6.32,-25.98 -2.56,-8.46 -5.11,-14.62 -7.64,-24.51 -8.61,-33.62 -21.29,-62.55 -31.97,-94.63 -10.32,-30.99 -15.54,-68.49 -29.08,-99.12 -19.66,-44.49 -27.44,-97.3 -47.31,-143.38l-30.75 -96.43c-11.16,-23.18 -39,-112.73 -47.58,-147.2l-155.62 -480.28c-3.41,-10.64 -3.72,-15.98 -6.74,-26.13 -4.53,-15.23 -3.8,-0.37 -9.93,-20.39 -10.76,-35.18 -15.63,-47.84 -34.27,-76.26 -15.28,-23.29 -20.09,-23.63 -44.82,-38.98 -36.83,-22.87 -49.49,-30.22 -95.82,-30.68 -9.93,-0.1 -50.76,3.7 -57.5,6.23l-13.08 7.57c-39.96,20.5 -62.25,42.7 -87.74,81.39 -16.41,24.91 -32.85,95.81 -17.38,132.92l48.39 141.64c3.21,8.59 3.61,16.72 6.57,26.11 16,50.7 10.13,117.31 -26.5,155.73 -22.38,23.47 -36.38,33.22 -63.84,45.85 -7.1,3.26 -6.25,1.99 -14.66,3.8 -19.54,4.21 -30.83,10.74 -57.32,7.38 -22.03,-2.8 -8.51,-3.71 -23.77,-7.99l-18.16 -2.98c-31.12,-8.18 -60.54,-35.39 -79.39,-59.75l-28.08 -65.8c-9.65,-52.9 -14.76,-45.47 -22.6,-73.57l-53.64 -169.54c-3.56,-9.98 -6.06,-12.92 -8.91,-22.41l-43.35 -150.49c-2.89,-15.46 -4.02,-10.77 -8.66,-20.87 -24.7,-53.75 -23.17,-89.82 -99.07,-127.17 -153.15,-75.38 -289.75,83.38 -253.88,204.51l21.71 73.68c16.99,32.18 52.49,170.57 72.78,212.97l29.56 98.53c2.2,11 2.21,51.63 0.41,62.93 -9.8,61.48 -66.92,123.15 -131.17,125.67 -39.88,1.56 -74.58,-1.34 -109.6,-19.78 -23.69,-12.49 -47.55,-44.94 -58.4,-68.64 -5.01,-10.95 -3.81,-13.03 -7.76,-24.52l-115.67 -346.1c-7.45,-20.82 -9.99,-45.52 -18.01,-64.19 -11.98,-27.87 -20.77,-65.73 -32.35,-94.58 -8.63,-21.5 -6.98,-25.01 -21.06,-42.52 -20.05,-24.95 -21.94,-29 -47.01,-48.3 -58.58,-45.12 -165.29,-37.39 -217.38,12.67 -49.46,47.53 -76.49,115.31 -55.31,185.51 5,16.58 10.21,34.59 14.48,49.76 3.33,11.85 10.6,35.95 15.84,47.41 5.52,12.05 12.84,34.55 15.92,47.81l37.35 121.82c10.77,19.25 17.67,48.09 25.65,69.21 21.9,57.92 30.47,97.66 11.52,158.12 -33.88,108.05 -181.67,126.7 -251.01,63.96 -10.97,-9.93 -20.35,-22.56 -28.22,-35.54 -37.13,-61.23 -71.9,-213.83 -98.22,-283.71 -3.06,-8.13 -7.38,-15.75 -9.32,-21.52 -3.46,-10.29 -3.87,-15.49 -7.45,-24.47l-14.35 -50.34c-5.58,-15.99 -4.06,-21.9 -10.27,-35.27 -0.37,-0.8 -0.86,-1.67 -1.2,-2.53l-2.95 -12.2c-7,-29.6 -24.4,-62.97 -33.11,-92.41 -16.93,-57.18 -50.16,-145.53 -61.62,-198.38 -4.08,-18.84 1.54,-9.1 -6.96,-23.3 -13.67,-22.85 -36.66,-119.85 -44.03,-132.75 -0.34,-0.58 -1,-1.38 -1.34,-1.97 -2.02,-3.44 -1.98,-2.99 -3.73,-6.52 -11.64,-23.49 -15.78,-47.68 -23.1,-72.29 -4.42,-14.85 -12.71,-32.13 -16.56,-46.76l-77.44 -241.15c-10.81,-33.06 -44.55,-119.24 -44.85,-146.47 -16.27,-11.01 -18.72,-45.83 -29.37,-73.7 -4.18,-10.94 -7.69,-26.55 -12.2,-36.56 -23.92,-53.18 -41.88,-141.31 -62.18,-185.82l-42.04 -56.03c-32.43,-28.48 -37.58,-23.74 -65.63,-34.08 -29.21,-10.77 -48.62,-14.35 -87.23,-6.93 -39.04,7.5 -43.75,20.41 -68.46,28.23zm-992.4 -1211.41c-15.18,3.83 -14.77,5.67 -29.39,9.72 -83.11,23.05 -150.23,157.58 -52.17,255.21l128.11 158.01c13.94,17.46 25.06,27.41 37.83,43.27l125.56 157.42c7,7.63 13.64,13.09 22.06,20.53 16.42,14.5 29.43,21.84 52.73,28.97 23.29,7.13 41.43,14.7 72.78,6.79 20.47,-5.16 28.51,-5.56 45.19,-14.65 0.38,-0.21 5.72,-3.1 6.91,-3.81 0.7,-0.41 1.61,-0.92 2.29,-1.34l4.33 -2.85c60.81,-41.43 84.04,-97.17 68.31,-170.52 -9.71,-45.28 -69.87,-107.49 -101.46,-142.32 -7.45,-8.22 -8.31,-14.7 -15.74,-23.33l-130.08 -155.61c-6.58,-10.68 -8.32,-13.49 -16.09,-23.09 -23.39,-28.92 -16.29,-12.6 -33.65,-36.66 -32.82,-45.45 -56.64,-85.76 -111.51,-103.42 -19.99,-6.43 -55.5,-7.49 -76.01,-2.32zm2046.36 14.78c-45.29,15.94 -36.91,3.5 -80.24,37.08l-156.15 129.74c-14.74,12.81 -27,26.07 -43.01,38.21l-149.82 119.06c-101.29,84.8 -94.23,207.22 4.95,271.94 24.98,16.3 79.54,23.45 121.64,10.9 52.83,-15.75 44.86,-17.38 87.36,-54.94l133.44 -109.87c39.36,-26.48 12.06,-6.47 45.55,-36.14l49.48 -38.79c60.74,-61.29 176.79,-101.16 166.91,-229.94 -1.26,-16.4 -12.5,-48.61 -20.31,-61.56 -19.92,-33.04 -52.95,-62.61 -89.75,-72.13 -19.68,-5.09 -46.78,-11.75 -70.07,-3.56zm-1017.63 -430.97c-29.15,10.03 -35.04,1.52 -72.17,34.3 -4.98,4.4 -12.67,10.58 -18.72,16.51 -54.23,53.22 -38.23,159.33 -53.54,229.32 -3.55,16.22 -3.08,49.32 -4.93,66.11 -5.32,48.1 -17.73,153.62 -18.84,197.42 -1.12,44.51 -18.3,76.79 -2.23,133.56 4.69,16.57 11.73,36.33 22.41,48.73 9.52,11.05 23.86,25.53 36.75,34.25 71.53,48.38 181.85,29.6 223.61,-50.47 25.21,-48.33 23.95,-98.62 25.98,-152.06 0.87,-22.86 6.67,-38.39 10.14,-58.01l23.33 -263.62c3.25,-83.4 16.13,-35.65 0.09,-130.42 -3.14,-18.54 -15.02,-33.4 -23.57,-47.06 -27.71,-44.25 -103.83,-73.87 -148.31,-58.56zm-1587.04 1579.05c0,21.04 -1.02,49.02 7.32,66.66 14.58,30.82 39.43,65.97 72.02,79.88 47.03,20.08 68.21,21.34 132.09,24.27 19.59,0.9 32.82,4.9 52.66,7.3 19.97,2.41 38.61,1.88 59.17,4.07l110.4 10.28c45.97,3.33 44.43,8.17 113.56,10.46 43.41,1.43 134.89,34.18 197.44,-37.36 27.82,-31.82 22.82,-22.81 35.05,-53.43 10.59,-26.52 9.36,-55.95 7.35,-84.11 -3.24,-45.37 -57.02,-115.59 -126.7,-121.21 -19.37,-1.56 -33.86,-5.94 -54.36,-8.55 -18.34,-2.34 -39.22,-1.94 -55.98,-3.82 -19.96,-2.25 -37.45,-5.79 -56.11,-7.48 -19.32,-1.75 -38.94,-0.17 -58.29,-2.48 -19.53,-2.33 -35.4,-7.18 -54.58,-8.49 -19.94,-1.36 -40.08,-0.82 -57.47,-2.91l-168.77 -17.9c-67.6,0.11 -154.8,59.44 -154.8,144.85zm1550.71 48.55c24.71,-7.81 29.41,-20.72 68.46,-28.23 38.62,-7.42 58.03,-3.84 87.23,6.93 28.04,10.34 33.2,5.61 65.63,34.08l42.04 56.03c20.3,44.51 38.26,132.64 62.18,185.82 4.51,10.01 8.02,25.63 12.2,36.56 10.65,27.86 13.11,62.68 29.37,73.7 -1.5,-27.88 -46.63,-141.69 -54.03,-176.43l-19.33 -53.93c-10.76,-39.56 -22.4,-75.37 -45.43,-106.55 -4.45,-6.02 -21.57,-20.59 -25.35,-23.9 -36.88,-32.23 -105.04,-55.74 -154.24,-40.04 -13.67,4.37 -60.37,13.08 -68.72,35.95z"></path> </g></svg>						</span>
-<span class="e-icon-list-text">Toque para interagir</span>
-</li>
-</ul>
-</div>
-</div>
-</div>
-<div class="el el-e52f169 wd-auto t2 w w-heading">
-<div class="box">
-<h3 class="titulo e-size-default">Victor Dumont
-</h3>				</div>
-</div>
-<div class="el el-26699d1 wd-initial t2 w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Co-founder | Gestor de Projetos Digitais
-</p>				</div>
-</div>
-<div class="el el-9d2064b wd-initial t2 w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Trabalha há 4 anos no mercado digital, focando na gestão de processos e de pessoas. Criando estratégias de marketing de alto impacto para lançamentos e perpétuos. Se dedica a potencializar os resultados de educadores, permitindo que se concentrem na criação de conteúdo enquanto a equipe cuida das vendas e do marketing.
-</p>				</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-
-<!-- ===== Chamada final e chat ===== -->
-<div class="el el-c98cc90 e-flex e-con-boxed e-con e-parent" id="cta">
-<div class="e-con-inner">
-<div class="el el-e17c8c8 e-con-full e-flex e-con e-child">
-<div class="el el-ae4c7d0 w w-image">
-<div class="box">
-<img loading="lazy" width="22012" height="5871" src="/assets/img/squad-1.svg" alt="" decoding="async">															</div>
-</div>
-<div class="el el-63a0025 e-align-center wd-auto scroll-top2 e-icon-list--layout-traditional e-list-item-link-full_width w w-icon-list">
-<div class="box">
-<ul class="e-icon-list-items">
-<li class="e-icon-list-item">
-<span class="e-icon-list-icon">
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xodm="http://www.corel.com/coreldraw/odm/2003" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd" viewBox="-0.02 0 1899.31 1960.87"> <g id="Camada_x0020_1">  <metadata id="CorelCorpID_0Corel-Layer"></metadata>  <g id="_1905594028128">   <path class="fil0" d="M720.94 1219.08c175.95,56.41 295.42,107.68 409.9,254.45 97.83,125.43 147.43,297.06 178.11,487.34l2.85 -5.97c0.2,-0.61 0.47,-1.36 0.67,-2.05l25.71 -130.64c9.89,-44.35 22.42,-87.14 36.83,-129.24 74.85,-218.71 193.88,-340.55 399.46,-431.59 30.73,-13.61 119.33,-40.08 124.82,-43.1l-112.43 -42.77c-89.96,-39.98 -168.69,-91.89 -237.44,-158.91 -65.55,-63.89 -121.06,-150.02 -160.32,-233.46 -29.89,-63.55 -53.79,-135.71 -70.36,-205.69 -1.44,-6.08 -2.43,-10.76 -3.8,-16.72 -0.48,-2.06 -1.54,-6.75 -2.21,-8.54 -4.56,-12.14 -0.6,-2.95 -4.1,-7.83 -18.45,104.42 -74.39,252.91 -132.03,339.04 -31.01,46.35 -34.71,49.68 -67.77,90.88 -22.87,28.5 -50.45,54.14 -78.31,77.7 -88.56,74.92 -182.21,125.55 -294.9,160.25l-14.69 6.88z"></path>   <path class="fil0" d="M-0 1543.09c18.56,12.78 131.54,26.57 216.79,136.04 50.86,65.31 78.16,159.41 94.88,258.63 2.79,-4.69 1.36,-1.29 3.21,-7.76 0.74,-2.55 1.26,-5.97 1.74,-8.64 1.24,-6.9 2.28,-13.07 3.55,-19.77 6.3,-33.17 16.27,-74.93 27.31,-105.46 47.96,-132.63 127.22,-205.94 259.98,-246.26l11.77 -3.99c6.97,-3.06 3.25,-1.46 5.33,-2.8 -16.3,-9.97 -62.51,-19.76 -114.48,-52.43 -70.68,-44.44 -119.61,-105.49 -156.04,-181.49 -19.08,-39.83 -29.09,-80.01 -40.96,-125.46 -15.4,41.81 -13.94,64.7 -41.5,124.68 -20.12,43.8 -39.79,72.24 -65.4,103.37 -35.95,43.68 -92.64,84.88 -145.34,107.91 -15.62,6.82 -48.84,16.34 -60.86,23.42z"></path>   <path class="fil0" d="M46.89 356.33c34.94,16.88 56.09,12.79 123.64,51.89 35.99,20.84 73.45,55.54 94.42,84.53 25.76,35.6 43.64,68.17 60.33,116.15 22.69,65.2 23.82,109.12 34.55,142.94 5.11,-12.12 10.84,-53.9 15.04,-71.7 17.79,-75.55 36.88,-125.42 79.74,-186.21 12.65,-17.94 25.71,-29.43 41.25,-45.73 11.47,-12.04 34.83,-27.09 51.34,-38.13 35.1,-23.48 80.62,-39.46 125.97,-52.95 -9.37,-8.11 -98.63,-30.93 -161.99,-87.58 -64.27,-57.48 -103.27,-117.94 -131.5,-203.49 -5.94,-18.01 -12.42,-51.74 -19.18,-66.05l-9.76 31.92c-9.13,34.07 -18.58,60.43 -33.13,92.22 -44.43,97.04 -114.37,165.11 -210.83,208.63 -12.01,5.42 -53.53,18.36 -59.89,23.56z"></path>  </g> </g></svg>						</span>
-<span class="e-icon-list-text">Está pronto (a) para começar ?</span>
-</li>
-</ul>
-</div>
-</div>
-<div class="el el-34754ff wd-initial texto3d w w-heading">
-<div class="box">
-<h2 class="titulo e-size-default">Converse com um especialista para entender sobre o seu perfil e seus objetivos:
-</h2>				</div>
-</div>
-<div class="el el-2b729ef wd-initial wd-mobile-inherit wd-laptop-initial scroll-top2 w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Clique no botão abaixo e dê o primeiro passo para transformar seu conhecimento em um negócio escalável, com alta lucratividade:
-</p>				</div>
-</div>
-</div>
-<div class="el el-a65d837 e-con-full e-flex e-con e-child">
-<div class="el el-3a56836 e-con-full e-flex e-con e-child">
-<div class="el el-9a8e9e0 e-con-full e-flex e-con e-child">
-<div class="el el-dbb41cf wd-inherit w w-html">
-<div class="box">
-<iframe src="https://typebot.co/my-typebot-nuoh630" style="border: none; width: 100%; height: 600px" loading="lazy" title="Converse com a Agência Get"></iframe>				</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-
-<!-- ===== Rodapé ===== -->
-<div class="el el-d0f3c7a e-flex e-con-boxed e-con e-parent">
-<div class="e-con-inner">
-<div class="el el-3a29463 e-con-full e-flex e-con e-child">
-<div class="el el-aa438e8 e-con-full e-flex e-con e-child">
-<div class="el el-3fdda75 wd-initial wd-laptop-initial w w-heading">
-<div class="box">
-<p class="titulo e-size-default">✦ Um negócio sólido ✦ Um negócio lucrativo ✦ Um negócio exponencial ✦ Com a Get</p>				</div>
-</div>
-</div>
-<div class="el el-7a4f4dd w-divider--view-line_icon wd-inherit e-view-default w-divider--element-align-center w w-divider">
-<div class="box">
-<div class="e-divider">
-<span class="e-divider-separator">
-<div class="e-icon e-divider__element">
-<svg aria-hidden="true" class="e-font-icon-svg e-fas-circle" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"></path></svg></div>
-</span>
-</div>
-</div>
-</div>
-<div class="el el-ceeffd1 e-con-full e-flex e-con e-child">
-<div class="el el-a22b642 e-con-full e-flex e-con e-child">
-<div class="el el-53af247 wd-initial w w-image">
-<div class="box">
-<img loading="lazy" width="676" height="676" src="/assets/img/lp1.webp" alt="Agência Get" decoding="async">															</div>
-</div>
-<div class="el el-9631f8c wd-auto wd-mobile-inherit wd-laptop-initial op w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Agência GET</p>				</div>
-</div>
-<div class="el el-abfadcd wd-auto wd-mobile-inherit wd-laptop-auto op w w-heading">
-<div class="box">
-<p class="titulo e-size-default">CNPJ: 48.443.299/0001-85
-</p>				</div>
-</div>
-<div class="el el-6089f4b wd-auto wd-mobile-inherit wd-laptop-auto op w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Criando novas realidades através da educação</p>				</div>
-</div>
-</div>
-<div class="el el-eaf62e4 e-con-full e-flex e-con e-child">
-<div class="el el-fed748e e-align-justify w w-button">
-<div class="box">
-<div class="e-button-wrapper">
-<a class="e-button e-button-link e-size-sm" href="#home">
-<span class="e-button-content-wrapper">
-<span class="e-button-icon">
-<svg aria-hidden="true" class="e-font-icon-svg e-fas-arrow-up" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M34.9 289.5l-22.2-22.2c-9.4-9.4-9.4-24.6 0-33.9L207 39c9.4-9.4 24.6-9.4 33.9 0l194.3 194.3c9.4 9.4 9.4 24.6 0 33.9L413 289.4c-9.5 9.5-25 9.3-34.3-.4L264 168.6V456c0 13.3-10.7 24-24 24h-32c-13.3 0-24-10.7-24-24V168.6L69.2 289.1c-9.3 9.8-24.8 10-34.3.4z"></path></svg>			</span>
-<span class="e-button-text">Voltar ao topo</span>
-</span>
-</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-3bb0d05 w w-html">
-<div class="box">
-<div id="anoAtual" class="anoAtual"><span id="ano">2026</span> © Todos os direitos reservados</div>
-</div>
-</div>
-<div class="el el-4eb3491 w-divider--view-line_icon wd-inherit e-view-default w-divider--element-align-center w w-divider">
-<div class="box">
-<div class="e-divider">
-<span class="e-divider-separator">
-<div class="e-icon e-divider__element">
-<svg aria-hidden="true" class="e-font-icon-svg e-fas-circle" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"></path></svg></div>
-</span>
-</div>
-</div>
-</div>
-</div>
-<div class="el el-b4be338 e-con-full e-flex e-con e-child">
-<div class="el el-50e44d5 e-con-full e-flex e-con e-child">
-<div class="el el-ed86241 e-con-full e-flex e-con e-child">
-<div class="el el-9305a25 wd-auto w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Get</p>				</div>
-</div>
-<div class="el el-35527a9 wd-auto wd-mobile-inherit wd-laptop-auto op w w-heading">
-<div class="box">
-<p class="titulo e-size-default"><a href="#home">Home</a></p>				</div>
-</div>
-<div class="el el-50e0a9e wd-auto wd-mobile-inherit wd-laptop-auto op w w-heading">
-<div class="box">
-<p class="titulo e-size-default"><a href="https://wa.me/553899034066?text=Ol%C3%A1%20!%20Gostaria%20de%20trabalhar%20com%20a%20Ag%C3%AAncia%20Get%20!" target="_blank" rel="noopener">Trabalhe conosco</a></p>				</div>
-</div>
-<div class="el el-0eadb8d wd-auto wd-mobile-inherit wd-laptop-auto op w w-heading">
-<div class="box">
-<p class="titulo e-size-default"><a href="#cta">Quero ser expert
-</a></p>				</div>
-</div>
-</div>
-<div class="el el-a01a75f e-con-full e-flex e-con e-child">
-<div class="el el-b71ad03 wd-auto w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Contato</p>				</div>
-</div>
-<div class="el el-add2ad7 wd-auto wd-mobile-inherit wd-laptop-auto op w w-heading">
-<div class="box">
-<p class="titulo e-size-default"><a href="mailto:contato@agenciaget.com">contato@agenciaget.com
-</a></p>				</div>
-</div>
-<div class="el el-41eceeb wd-auto wd-mobile-inherit wd-laptop-auto op w w-heading">
-<div class="box">
-<p class="titulo e-size-default"><a href="https://wa.me/553899034066" target="_blank" rel="noopener">(38) 9903-4066</a></p>				</div>
-</div>
-</div>
-</div>
-<a class="el el-a49d469 e-con-full e-flex e-con e-child">
-<div class="el el-fea5f23 wd-auto w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Agência Get</p>				</div>
-</div>
-<div class="el el-f4f55d5 wd-auto wd-mobile-inherit wd-laptop-auto w w-heading">
-<div class="box">
-<p class="titulo e-size-default">Belo Horizonte, MG.
-</p>				</div>
-</div>
-<div class="el el-27ac725 wd-initial w w-image">
-<div class="box">
-<img loading="lazy" width="800" height="306" src="/assets/img/loca-1024x392.webp" alt="" srcset="/assets/img/loca-1024x392-800.webp 800w, /assets/img/loca-1024x392.webp 1024w" sizes="(max-width:800px) 100vw, 800px" decoding="async">															</div>
-</div>
-</a>
-</div>
-<div class="el el-bc243cd lightb e-con-full e-flex e-con e-child">
-<div class="el el-0ca4bd2 wd-auto w w-heading">
-<div class="box">
-<p class="titulo e-size-default"><a href="#cta">Comece Já</a></p>				</div>
-</div>
-<div class="el el-0426f1a e-con-full e-flex e-con e-child">
-<div class="el el-196df38 w w-html">
-<div class="box">
-<div class="estrelasx" aria-hidden="true"><i></i><i></i><i></i></div>				</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="cursorp" aria-hidden="true"></div><div class="cursor" aria-hidden="true">COMEÇAR AGORA</div></div>
+<section class="final" data-cena="2"><div class="preso"><div class="convite"><h2>O próximo topo<br>é o seu.</h2><a class="bt" href="https://wa.me/553899034066?text=Sou%20especialista%20e%20quero%20conhecer%20o%20trabalho%20da%20Ag%C3%AAncia%20GET." target="_blank" rel="noopener">Falar com a GET</a></div>
+<footer><span>© <span data-ano>2026</span> Agência GET. CNPJ 48.443.299/0001-85</span><a href="mailto:contato@agenciaget.com">contato@agenciaget.com</a><a href="https://wa.me/553899034066" target="_blank" rel="noopener">(38) 9903-4066</a><span>Belo Horizonte, MG</span></footer></div></section>
 </main>
-</body>
-</html>
+<script src="/hero.js"></script><script src="/site.js"></script></body></html>

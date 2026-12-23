@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://agenciaget.com/sitemap.xml
+Sitemap: https://www.agenciaget.com/sitemap.xml

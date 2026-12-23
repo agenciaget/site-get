@@ -1,27 +1,26 @@
-# Site da Agência Get
+# Site da Agência GET
 
-Versão estática (HTML, CSS e JavaScript puro) do site que rodava em WordPress + Elementor.
-Não há build nem dependências: a Vercel publica a pasta como está.
+Página única em HTML, CSS e JavaScript puro, publicada em https://www.agenciaget.com.
+Não há build nem dependências: a Vercel publica a pasta como está a cada envio para a `main`.
 
 ## Estrutura
 
 | Arquivo | O que tem |
 |---|---|
-| `index.html` | Todo o conteúdo. Cada seção começa com um comentário, ex.: `<!-- ===== Cases ===== -->` |
-| `assets/css/style.css` | Estilos. O fim do arquivo reúne os ajustes de desempenho e efeitos |
-| `assets/js/main.js` | Interações: carrosséis, textos animados, jornada, menu, chat |
-| `assets/img`, `assets/fonts` | Imagens e fontes (Questrial e Figtree) |
-| `vercel.json` | Cache e redirecionamentos |
-| `nova/` | Hero do site novo, em teste no endereço `/nova` (fora do Google até ser aprovada) |
+| `index.html` | Todo o texto, os estilos e a tela de carregamento |
+| `hero.js` | Cenas em 3D (montanha, logo girando, final) e a rolagem com inércia |
+| `site.js` | Demonstrações das doze áreas, números, gráfico de lançamento e perpétuo |
+| `img/`, `figtree.woff2` | Imagens e fonte |
+| `img/compartilhar.jpg` | Imagem que aparece ao enviar o link no WhatsApp e nas redes |
+| `vercel.json` | Redirecionamentos e cache |
+| `assets/` | Arquivos do site anterior. A página atual não usa nada daqui |
 
 ## Como editar
 
 - **Texto:** procure a frase em `index.html` e troque.
-- **Estilo de um bloco:** veja a classe `el-xxxxxxx` no HTML e procure por ela no CSS.
-- **Números do topo:** altere `data-count` (e o texto) em `index.html`.
-- **Barras dos cases:** altere `--fim` em `index.html`.
-- **Texto digitado:** altere `data-frases` em `index.html`.
-- **Chat:** o ID do Typebot aparece em `index.html` (iframe) e no fim de `main.js` (bolha).
+- **Valores dos lançamentos:** lista `valores` em `index.html`. `data-valor` é a altura do pico, em mil reais.
+- **Mensagem do WhatsApp:** links `wa.me` em `index.html` (o texto vem depois de `?text=`).
+- **Anos de agência:** contam sozinhos a partir de `data-desde`.
 
 ## Rodar no computador
 
@@ -30,3 +29,7 @@ npx serve .
 ```
 
 Abrir o `index.html` com dois cliques não funciona: os caminhos começam em `/`.
+
+## Versões anteriores
+
+- Site anterior na raiz e página nova em `/nova`: commit `10cabf2`.
